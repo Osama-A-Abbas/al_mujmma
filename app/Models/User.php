@@ -19,8 +19,16 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
+        'phone',
         'email',
         'password',
+        'account_status',
+        'otp_generated',
+        'otp_entered',
+        'otp_expires_at',
+        'location_id',
+        'user_type_id',
+        'wallet_id',
     ];
 
     /**
