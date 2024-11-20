@@ -6,6 +6,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
 
 class User extends Authenticatable
 {
@@ -53,4 +56,17 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    //Relations
+    // A User belongs to a specific UserType
+public function user_type(): BelongsTo
+{
+    return $this->belongsTo(UserType::class);
+}
+
+    // A User HasOne collector
+public function collector(): HasOne
+{
+    return $this->hasOne(Collector::class);
+}
 }

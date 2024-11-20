@@ -13,13 +13,11 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-
-            $table->unsignedBigInteger('user_type_id')->nullable(); // the id of the type - to know what is the user -
-            $table->foreign('user_type_id')->references('id')->on('user_types');
+            //fk to user_types table is added in another meigration
+            //2024_11_20_043814_add_user_type_id_to_users_table.php
 
             //$table->unsignedBigInteger('wallet_id')->nullable(); // the id of the type - to know what is the user -
             //$table->foreign('wallet_id')->references('id')->on('wallets');
-
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
