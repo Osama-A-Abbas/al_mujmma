@@ -23,7 +23,8 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            //
+            $table->dropForeign(['user_type_id']);
+            $table->dropColumn('user_type_id');
         });
     }
 };

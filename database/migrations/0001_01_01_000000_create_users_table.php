@@ -13,22 +13,20 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            //fk to user_types table is added in another meigration
-            //2024_11_20_043814_add_user_type_id_to_users_table.php
-
-            //$table->unsignedBigInteger('wallet_id')->nullable(); // the id of the type - to know what is the user -
-            //$table->foreign('wallet_id')->references('id')->on('wallets');
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('phone', 10);
-            $table->enum('account_status', ['active', 'inactive', 'suspended'])->default('active');
+            //$table->enum('account_status', ['active', 'inactive', 'suspended'])->default('active');
             $table->integer('otp_generated')->nullable();
             $table->integer('otp_entered')->nullable();
             $table->timestamp('otp_expires_at')->nullable();
             $table->rememberToken();
             $table->timestamps();
+            //FK: user_type_id  ✔✔
+            //FK: wallet_id    XX
+            //FK: status_id   ✔✔
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

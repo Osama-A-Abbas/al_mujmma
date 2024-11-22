@@ -23,6 +23,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             UserTypeSeeder::class,
             //UserSeeder::class,
+            StatusSeeder::class,
+            StatusTypeSeeder::class,
         ]);
     }
 }

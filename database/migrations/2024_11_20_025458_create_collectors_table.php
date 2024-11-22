@@ -17,11 +17,10 @@ return new class extends Migration
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->date('date_of_birth');
             $table->string('identification_number', 10);
-            $table->integer('completed_orders')->nullable();
-            $table->integer('canceled_orders')->nullable;
-            //fk to collector_market_details table is added in another meigration
-            //2024_11_20_043500_add_collector_market_detail_id_to_collectors_table.php
-            $table->string('collector_work_status');
+            $table->integer('completed_orders')->nullable()->default(0);
+            $table->integer('canceled_orders')->nullable()->default(0);
+            //FK: market_id ✔✔
+            $table->boolean('is_ready_to_collect')->default('0'); // 1 = True => receive orders, 0 = False => does not receive orders
             $table->timestamps();
         });
     }

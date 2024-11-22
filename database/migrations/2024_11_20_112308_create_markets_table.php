@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('markets', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('user_id')->nullable(); // the id of the type - to know what is the user -
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+            $table->string('market_name');
+            $table->string('market_branch');
+            $table->text('logo');//file
+            $table->text('commercial_register');//file
+            $table->boolean('is_ready_to_receive_orders')->default('0'); // 1 = True => The market store is launched and ready to receive orders from , 0 = False=> The market store is hidden and does not receive orders
+            //  !!! نحتاج نضيف متغير يحدد وضع الماركت في التعامل مع الطلبات - هل هو قادر على التجميع ام لا!!!!
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('markets');
+    }
+};

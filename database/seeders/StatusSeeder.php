@@ -1,0 +1,178 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+class StatusSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        DB::table('statuses')->insert([
+            // user_account_status
+            [
+                'status_name' => 'active',
+                'status_description' => 'The user account is active and usable.',
+                'status_type_id' => 1, // user_account_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'inactive',
+                'status_description' => 'The user account is inactive and cannot be used.',
+                'status_type_id' => 1, // user_account_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'suspended',
+                'status_description' => 'The user account is suspended due to violations or other reasons.',
+                'status_type_id' => 1, // user_account_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'under_revision',
+                'status_description' => 'The user account is suspended due to violations or other reasons.',
+                'status_type_id' => 1, // user_account_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            // session_status
+            [
+                'status_name' => 'active',
+                'status_description' => 'The session is currently active.',
+                'status_type_id' => 2, // session_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'expired',
+                'status_description' => 'The session has expired and is no longer valid.',
+                'status_type_id' => 2, // session_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+
+            // shopping_cart_status
+            [
+                'status_name' => 'open',
+                'status_description' => 'The shopping cart is open for adding items.',
+                'status_type_id' => 3, // shopping_cart_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'closed',
+                'status_description' => 'The shopping cart has been checked out or abandoned.',
+                'status_type_id' => 3, // shopping_cart_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+
+            // payment_status
+            [
+                'status_name' => 'pending',
+                'status_description' => 'The payment is pending and has not been processed.',
+                'status_type_id' => 4, // payment_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'completed',
+                'status_description' => 'The payment has been successfully processed.',
+                'status_type_id' => 4, // payment_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'failed',
+                'status_description' => 'The payment attempt has failed.',
+                'status_type_id' => 4, // payment_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+
+            // order_status
+            [
+                'status_name' => 'pending',
+                'status_description' => 'The order is awaiting confirmation.',
+                'status_type_id' => 5, // order_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'processed',
+                'status_description' => 'The order is being prepared.',
+                'status_type_id' => 5, // order_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'shipped',
+                'status_description' => 'The order has been shipped.',
+                'status_type_id' => 5, // order_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'delivered',
+                'status_description' => 'The order has been delivered to the customer.',
+                'status_type_id' => 5, // order_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+
+            // delivery_status
+            [
+                'status_name' => 'in_transit',
+                'status_description' => 'The delivery is currently in transit.',
+                'status_type_id' => 6, // delivery_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'delivered',
+                'status_description' => 'The package has been delivered successfully.',
+                'status_type_id' => 6, // delivery_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'failed',
+                'status_description' => 'The delivery attempt has failed.',
+                'status_type_id' => 6, // delivery_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+
+            // card_status
+            [
+                'status_name' => 'active',
+                'status_description' => 'The card is active and can be used for transactions.',
+                'status_type_id' => 7, // card_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'inactive',
+                'status_description' => 'The card is inactive and cannot be used.',
+                'status_type_id' => 7, // card_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'blocked',
+                'status_description' => 'The card has been blocked due to security reasons.',
+                'status_type_id' => 7, // card_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ]);
+    }
+}

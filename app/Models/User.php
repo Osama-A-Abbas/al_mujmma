@@ -3,6 +3,8 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+use App\Observers\UserObserver;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -15,6 +17,16 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        User::observe(UserObserver::class);
+
+    }
+
+
     /**
      * The attributes that are mass assignable.
      *
@@ -25,13 +37,13 @@ class User extends Authenticatable
         'phone',
         'email',
         'password',
-        'account_status',
         'otp_generated',
         'otp_entered',
         'otp_expires_at',
-        'location_id',
+        //'location_id',
         'user_type_id',
-        'wallet_id',
+        'status_id',
+        //'wallet_id',
     ];
 
     /**
@@ -40,8 +52,8 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $hidden = [
-        'password',
-        'remember_token',
+        //'password',
+       // 'remember_token',
     ];
 
     /**
@@ -57,16 +69,31 @@ class User extends Authenticatable
         ];
     }
 
-    //Relations
+    /*******************************************************************************
+                                    RELATIONS
+    *******************************************************************************/
     // A User belongs to a specific UserType
-public function user_type(): BelongsTo
+    public function user_type(): BelongsTo
 {
     return $this->belongsTo(UserType::class);
 }
 
     // A User HasOne collector
-public function collector(): HasOne
+    public function collector(): HasOne
 {
-    return $this->hasOne(Collector::class);
+    return $this->hasOne(Collector::class, 'user_id');
 }
+
+    // A User HasOne market
+    public function market(): HasOne
+{
+    return $this->hasOne(Market::class, 'user_id');
+}
+
+    // A User belongs to a specific Status
+    public function status(): BelongsTo
+{
+    return $this->belongsTo(Status::class, 'status_id');
+}
+
 }

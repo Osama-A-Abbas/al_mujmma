@@ -12,9 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('collectors', function (Blueprint $table) {
-            // The FK of the collector_market_details table
-            $table->unsignedBigInteger('collector_market_detail_id')->nullable();
-            $table->foreign('collector_market_detail_id')->references('id')->on('collector_market_details')->onDelete('cascade');
+            $table->unsignedBigInteger('market_id')->nullable();
+            $table->foreign('market_id')->references('id')->on('markets');
+            $table->text('work_prove_document')->nullable();
         });
     }
 
@@ -24,9 +24,8 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('collectors', function (Blueprint $table) {
-            // Drop the foreign key constraint and the column if the migration is rolled back
-            $table->dropForeign(['collector_market_detail_id']);
-            $table->dropColumn('collector_market_detail_id');
+            $table->dropForeign(['market_id']);
+            $table->dropColumn('market_id');
         });
     }
 };

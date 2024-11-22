@@ -8,29 +8,42 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Collector extends Model
 {
-
+    //fillable fields that can be mass assigned from the request
     protected $fillable = [
-        'user_id',
+        //'user_id',
         'date_of_birth',
         'identification_number',
         'completed_orders',
         'canceled_orders',
-        'collector_work_status',
-        'collector_market_detail_id',
+        'is_ready_to_collect', // True => receive orders, False => does not receive orders
+        'market_id',
+        'work_prove_document',
     ];
 
+
+    //hidden fields that won't be returned
     protected $hidden = [
-        'user_id',
-        'collector_market_detail_id',
+        //'user_id',
+       // 'identification_number',
     ];
+
+    protected $casts = [
+        'is_ready_to_collect' => 'boolean', // true - false
+    ];
+
+    /*******************************************************************************
+                                    RELATIONS
+    *******************************************************************************/
+    // A Collector belongs to one specific User
     public function user(): BelongsTo
 {
     return $this->belongsTo(User::class, 'user_id');
 }
 
-    public function collectorMarketDetail(): HasOne
+
+    public function market(): BelongsTo
 {
-    return $this->hasOne(CollectorMarketDetail::class, 'collector_market_detail_id');
+    return $this->belongsTo(Market::class, 'market_id');
 }
 
 }
