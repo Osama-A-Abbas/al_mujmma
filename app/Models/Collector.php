@@ -3,11 +3,15 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Collector extends Model
 {
+    use HasFactory; // enable factory for this model
+
+
     //fillable fields that can be mass assigned from the request
     protected $fillable = [
         //'user_id',

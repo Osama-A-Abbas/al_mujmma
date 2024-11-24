@@ -6,9 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
 
 class Market extends Model
 {
+    use HasFactory; // enable factory for this model
     //fillable fields that can be mass assigned from the request
     protected $fillable = [
         //'user_id',

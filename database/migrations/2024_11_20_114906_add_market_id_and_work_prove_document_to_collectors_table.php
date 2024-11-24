@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::table('collectors', function (Blueprint $table) {
             $table->unsignedBigInteger('market_id')->nullable();
             $table->foreign('market_id')->references('id')->on('markets');
+            $table->index('market_id'); // Adds an index manually for performance.
             $table->text('work_prove_document')->nullable();
         });
     }

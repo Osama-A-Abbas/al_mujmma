@@ -13,8 +13,11 @@ return new class extends Migration
     {
         Schema::create('markets', function (Blueprint $table) {
             $table->id();
+
             $table->unsignedBigInteger('user_id')->nullable(); // the id of the type - to know what is the user -
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+            $table->index('user_id'); // Adds an index manually for performance.
+
             $table->string('market_name');
             $table->string('market_branch');
             $table->text('logo');//file
