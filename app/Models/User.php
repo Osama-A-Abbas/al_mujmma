@@ -10,12 +10,13 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Laravel\Sanctum\HasApiTokens;
 
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, HasApiTokens;
 
 
     protected static function boot()
@@ -40,10 +41,11 @@ class User extends Authenticatable
         'otp_generated',
         'otp_entered',
         'otp_expires_at',
-        //'location_id',
         'user_type_id',
         'status_id',
         //'wallet_id',
+        //'address_id',
+
     ];
 
     /**

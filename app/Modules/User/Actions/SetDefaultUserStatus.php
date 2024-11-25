@@ -1,7 +1,6 @@
 <?php
 
-namespace App\Actions\UserModule;
-
+namespace App\Modules\User\Actions;
 use App\Models\User;
 
 class SetDefaultUserStatus

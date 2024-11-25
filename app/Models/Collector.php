@@ -17,11 +17,11 @@ class Collector extends Model
         //'user_id',
         'date_of_birth',
         'identification_number',
+        'work_prove_document',
+        'market_id',
         'completed_orders',
         'canceled_orders',
         'is_ready_to_collect', // True => receive orders, False => does not receive orders
-        'market_id',
-        'work_prove_document',
     ];
 
 

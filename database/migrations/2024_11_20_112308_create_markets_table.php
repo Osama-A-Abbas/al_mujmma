@@ -20,8 +20,9 @@ return new class extends Migration
 
             $table->string('market_name');
             $table->string('market_branch');
-            $table->text('logo');//file
-            $table->text('commercial_register');//file
+            $table->text('market_logo');//file
+            $table->string('commercial_register_number')->nullable()->unique();//file
+            $table->text('commercial_register_document');//file
             $table->boolean('is_ready_to_receive_orders')->default('0'); // 1 = True => The market store is launched and ready to receive orders from , 0 = False=> The market store is hidden and does not receive orders
             //  !!! نحتاج نضيف متغير يحدد وضع الماركت في التعامل مع الطلبات - هل هو قادر على التجميع ام لا!!!!
             $table->timestamps();

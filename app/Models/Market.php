@@ -17,8 +17,9 @@ class Market extends Model
         //'user_id',
         'market_name',
         'market_branch',
-        'logo',
-        'commercial_register',
+        'market_logo',
+        'commercial_register_number',
+        'commercial_register_document',
         'is_ready_to_receive_orders', // boolean
     ];
 
