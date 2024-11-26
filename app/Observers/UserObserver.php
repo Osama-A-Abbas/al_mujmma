@@ -4,7 +4,7 @@ namespace App\Observers;
 
 use App\Jobs\Auth\SendOtpEmail;
 use App\Models\User;
-use App\Modules\User\Actions\SetDefaultUserStatus;
+use App\Modules\User\Auth\Actions\SetDefaultUserStatus;
 class UserObserver
 {
     protected $setDefaultUserStatus; // A variable that will hold the constructor SetDefaultUserStatus so use the methods in this calss

@@ -1,25 +1,30 @@
 <?php
 
-namespace App\Modules\User\Services\Auth;
+namespace App\Modules\User\Auth\Services;
 
 use App\Http\Requests\Auth\RegisterUserRequest;
+use App\Modules\User\Auth\Actions\CreateRegisteredUser;
+use App\Modules\User\Auth\Actions\CreateRegisteredCollector;
+
 use App\Jobs\SendOtpEmail;
 use App\Modules\General\Services\OtpService;
-use App\Modules\User\Actions\CreateRegisteredUser;
 use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+
 
 class RegisterService
 {
 
     protected $createRegisteredUser;
-    protected $hasher;
+    protected $createRegisteredCollector;
     protected $otpService;
-    public function __construct(CreateRegisteredUser $createRegisteredUser, OtpService $otpService)
+
+    public function __construct(CreateRegisteredUser $createRegisteredUser, OtpService $otpService, CreateRegisteredCollector $createRegisteredCollector)
     {
         $this->createRegisteredUser = $createRegisteredUser; //ACTION CLASS
         $this->otpService = $otpService;
+        $this->createRegisteredCollector = $createRegisteredCollector;
     }
     public function register(RegisterUserRequest $request)
     {
@@ -40,12 +45,12 @@ class RegisterService
             }
 
 
-            // Handle additional info for different user types
-            // if ($request->user_type_id == 2) {
-            //     $this->handleCollectorAdditionalInfo($user, $request);
-            // } elseif ($request->user_type_id == 3) {
-            //     $this->handleMarketAdditionalInfo($user, $request);
-            // }
+            // Handle additional Registration info for different user types
+             if ($request->user_type_id == 2) {
+                $this->createRegisteredCollector->execute($user, $request);
+             } elseif ($request->user_type_id == 3) {
+                // $this->handleMarketAdditionalInfo($user, $request);
+             }
 
 
             // Commit the transaction after user is successfully created
@@ -54,7 +59,8 @@ class RegisterService
             //Respond with sucess message, return a json response
             return response()->json([
                 'message' => 'Account created successfully. Please check your email for the OTP.',
-                'user' => $user
+                'user' => $user,
+                
             ], 201);
 
         } catch (\Exception $e) {
@@ -78,6 +84,5 @@ class RegisterService
             'message' => 'Something went wrong while creating the account. Please try again later'
         ], 500); // 500 Internal Server Error
     }
-
 
 }

@@ -84,10 +84,11 @@ class RegisterUserRequest extends FormRequest
             'identification_number' => [
                 'required',
                 'digits:10',
-                Rule::startsWith(['1', '2']),
+                'regex:/^[12]\d{9}$/',  // The regular expression ensures that the number starts with 1 or 2, followed by 9 digits
             ],
-            'work_prove_document' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
-            'market_id' => 'required|exists:markets,id',
+            'work_prove_document' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            'identification_card_document' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            'market_id' => 'nullable|exists:markets,id',
         ];
     }
 
@@ -110,14 +111,12 @@ class RegisterUserRequest extends FormRequest
             'commercial_register_number' => [
                 'required',
                 'digits:10',
-                Rule::startsWith('700'),
+                'regex:/^700\d{7}$/',  // The regex ensures that the number starts with 700, followed by 7 digits
             ],
             'commercial_register_document' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
             'market_logo' => 'required|file|mimes:jpg,jpeg,png|max:1024',
         ];
     }
-
-
 
 
     /**

@@ -1,5 +1,5 @@
 <?php
-namespace App\Modules\User\Actions;
+namespace App\Modules\User\Auth\Actions;
 
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
