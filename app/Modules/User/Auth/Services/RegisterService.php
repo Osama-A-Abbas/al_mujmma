@@ -6,6 +6,10 @@ use App\Http\Requests\Auth\RegisterUserRequest;
 use App\Modules\User\Auth\Actions\CreateRegisteredUser;
 use App\Modules\User\Auth\Actions\CreateRegisteredCollector;
 
+//testing!!!!!
+use App\Modules\User\Auth\Actions\CreateRegisteredCollector2;
+
+
 use App\Jobs\SendOtpEmail;
 use App\Modules\General\Services\OtpService;
 use Exception;
@@ -17,14 +21,14 @@ class RegisterService
 {
 
     protected $createRegisteredUser;
-    protected $createRegisteredCollector;
+    protected $createRegisteredCollector2;
     protected $otpService;
 
-    public function __construct(CreateRegisteredUser $createRegisteredUser, OtpService $otpService, CreateRegisteredCollector $createRegisteredCollector)
+    public function __construct(CreateRegisteredUser $createRegisteredUser, OtpService $otpService, CreateRegisteredCollector2 $createRegisteredCollector2)
     {
         $this->createRegisteredUser = $createRegisteredUser; //ACTION CLASS
         $this->otpService = $otpService;
-        $this->createRegisteredCollector = $createRegisteredCollector;
+        $this->createRegisteredCollector2 = $createRegisteredCollector2;
     }
     public function register(RegisterUserRequest $request)
     {
@@ -48,7 +52,7 @@ class RegisterService
 
             // Handle additional Registration info for different user types
              if ($request->user_type_id == 2) {
-                $this->createRegisteredCollector->execute($user, $request);
+                $this->createRegisteredCollector2->execute($user, $request);
              } elseif ($request->user_type_id == 3) {
                 // $this->handleMarketAdditionalInfo($user, $request);
              }
