@@ -11,7 +11,7 @@ use App\Modules\General\Services\OtpService;
 use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-
+use Symfony\Component\HttpFoundation\File\Exception\FileException;
 
 class RegisterService
 {
@@ -31,7 +31,7 @@ class RegisterService
         try {
 
             // Start a database transaction to ensure atomicity
-            DB::beginTransaction();
+           // DB::beginTransaction();
 
             //Create a new registered user
             $user = $this->createRegisteredUser->execute($request);
@@ -44,6 +44,7 @@ class RegisterService
                 throw new Exception('Failed to save user.');
             }
 
+            //DB::commit();
 
             // Handle additional Registration info for different user types
              if ($request->user_type_id == 2) {
@@ -54,13 +55,12 @@ class RegisterService
 
 
             // Commit the transaction after user is successfully created
-             DB::commit();
 
             //Respond with sucess message, return a json response
             return response()->json([
                 'message' => 'Account created successfully. Please check your email for the OTP.',
                 'user' => $user,
-                
+
             ], 201);
 
         } catch (\Exception $e) {
@@ -81,8 +81,11 @@ class RegisterService
         Log::error('Error creating user or sending OTP email: ' . $e->getMessage() . ' in ' . $e->getFile() . ' on line ' . $e->getLine());
         // Respond with an error message
         return response()->json([
-            'message' => 'Something went wrong while creating the account. Please try again later'
-        ], 500); // 500 Internal Server Error
+            'message' => $e instanceof FileException
+                ? 'File upload failed. Please try again.'
+                : 'Something went wrong while creating the account. Please try again later.',
+        ], 500);
+
     }
 
 }
