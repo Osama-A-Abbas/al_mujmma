@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\General\Actions;
+namespace App\Modules\General\Services;
 
 use App\Models\User;
 

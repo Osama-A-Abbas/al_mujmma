@@ -54,8 +54,10 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $hidden = [
-        //'password',
-       // 'remember_token',
+        'password',
+        'updated_at',
+        'created_at'
+       //'remember_token',
     ];
 
     /**

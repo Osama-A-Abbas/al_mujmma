@@ -1,6 +1,5 @@
-/* The above class `OtpMail` is a Mailable class in Laravel used for sending OTP codes via email. */
 <?php
-
+/* The above class `OtpMail` is a Mailable class in Laravel used for sending OTP codes via email. */
 namespace App\Mail;
 
 use Illuminate\Bus\Queueable;

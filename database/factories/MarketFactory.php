@@ -22,8 +22,9 @@ class MarketFactory extends Factory
             'user_id' => \App\Models\User::factory(),
             'market_name' => $this->faker->company(),
             'market_branch' => $this->faker->city(),
-            'logo' => $this->faker->imageUrl(),
-            'commercial_register' => $this->faker->imageUrl(),
+            'market_logo' => $this->faker->imageUrl(),
+            'commercial_register_number' => $this->faker->unique()->numerify('700#######'),
+            'commercial_register_document' => $this->faker->imageUrl(),
             'is_ready_to_receive_orders' => $this->faker->boolean(),
         ];
     }
