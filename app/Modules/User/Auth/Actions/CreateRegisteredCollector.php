@@ -24,12 +24,6 @@ class CreateRegisteredCollector
        // $collector->work_prove_document = $request->work_prove_document;
         //$collector->save();
 
-        HandleCollectorFilesUpload::dispatch(
-            $collector,
-            $request->file('identification_card_document'),
-            $request->file('work_prove_document')
-        );
-
     }
 
         private function storeFile($file, $path)

@@ -83,6 +83,7 @@ class RegisterUserRequest extends FormRequest
             ],
             'identification_number' => [
                 'required',
+                'unique:collectors,identification_number',
                 'digits:10',
                 'regex:/^[12]\d{9}$/',  // The regular expression ensures that the number starts with 1 or 2, followed by 9 digits
             ],
@@ -141,6 +142,8 @@ class RegisterUserRequest extends FormRequest
             'identification_number.required' => 'Identification number is required.',
             'identification_number.digits' => 'Identification number must be exactly 10 digits.',
             'identification_number.starts_with' => 'Identification number must start with 1 or 2.',
+            'identification_number.unique' => 'Identification number must be unique.',
+            //'identification_number.required' => 'Identification number must start with 1 or 2.',
             'market_name.required' => 'Market name is required.',
             'market_branch.required' => 'Market branch is required.',
             'commercial_register_number.required' => 'Commercial register number is required.',
