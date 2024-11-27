@@ -1,5 +1,5 @@
 <?php
-namespace App\Modules\User\Actions;
+namespace App\Modules\User\Auth\Actions;
 
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
@@ -14,7 +14,7 @@ class CreateRegisteredUser
         $user->email = $request->email;
         $user->password = Hash::make($request->password); // Directly using facade hasher
         $user-> user_type_id = $request->user_type_id;
-        // $user->save();
+        $user->save();
         return $user;
     }
 }

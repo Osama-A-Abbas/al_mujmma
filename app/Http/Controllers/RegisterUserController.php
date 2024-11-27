@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Auth\RegisterUserRequest;
-use App\Modules\User\Services\Auth\RegisterService;
+use App\Modules\User\Auth\Services\RegisterService;
 use Illuminate\Http\Request;
 
 class RegisterUserController extends Controller
