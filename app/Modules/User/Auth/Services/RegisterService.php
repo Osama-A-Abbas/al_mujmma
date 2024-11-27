@@ -35,7 +35,7 @@ class RegisterService
         try {
 
             // Start a database transaction to ensure atomicity
-           // DB::beginTransaction();
+             DB::beginTransaction();
 
             //Create a new registered user
             $user = $this->createRegisteredUser->execute($request);
@@ -44,18 +44,18 @@ class RegisterService
             $this->otpService->setOtpForUser($user);
 
             // save the user to the database
-            if (!$user->save()) {
-                throw new Exception('Failed to save user.');
-            }
+            // if (!$user->save()) {
+            //     throw new Exception('Failed to save user.');
+            // }
 
-            //DB::commit();
+            DB::commit();
 
             // Handle additional Registration info for different user types
-             if ($request->user_type_id == 2) {
+            if ($request->user_type_id == 2) {
                 $this->createRegisteredCollector2->execute($user, $request);
-             } elseif ($request->user_type_id == 3) {
+                // } elseif ($request->user_type_id == 3) {
                 // $this->handleMarketAdditionalInfo($user, $request);
-             }
+            }
 
 
             // Commit the transaction after user is successfully created
@@ -66,7 +66,6 @@ class RegisterService
                 'user' => $user,
 
             ], 201);
-
         } catch (\Exception $e) {
 
             // Rollback the transaction if an error occurs
@@ -78,18 +77,14 @@ class RegisterService
     }
 
 
- // Handle registration errors by logging the exception and returning an error response.
+    // Handle registration errors by logging the exception and returning an error response.
     private function handleRegistrationError(Exception $e)
     {
         //Log the error for debugging
         Log::error('Error creating user or sending OTP email: ' . $e->getMessage() . ' in ' . $e->getFile() . ' on line ' . $e->getLine());
         // Respond with an error message
         return response()->json([
-            'message' => $e instanceof FileException
-                ? 'File upload failed. Please try again.'
-                : 'Something went wrong while creating the account. Please try again later.',
-        ], 500);
-
+            'message' => 'Something went wrong while creating the account. Please try again later'
+        ], 500); // 500 Internal Server Error
     }
-
 }
