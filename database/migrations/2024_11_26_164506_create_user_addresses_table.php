@@ -15,11 +15,12 @@ return new class extends Migration
             $table->id();
 
             $table->unsignedBigInteger(column: 'user_id')->nullable(); // the id of the type - to know what is the user -
-            $table->foreign('user_id')->references(columns: 'id')->on('users')->constrained('users')->onDelete('cascade');
+            $table->foreign('user_id')->references( 'id')->on('users')->constrained('users')->onDelete('cascade');
             $table->index(columns: 'user_id'); // Adds an index manually for performance.
 
-            $table->boolean('is_defualt');
-            $table->timestamp('created_at')->nullable();
+            $table->boolean('is_default');
+            
+            $table->timestamps();
         });
     }
 
@@ -31,7 +32,7 @@ return new class extends Migration
         Schema::table('user_addresses', function (Blueprint $table) {
             // Drop foreign key constraints
             $table->dropForeign(['user_id']);  // Drop the foreign key constraint on 'user_id'
-            $table->dropForeign(['address_id']);  // Drop the foreign key constraint on 'address_id'
+            $table->dropForeign(['address_id']);
         });
 
         Schema::dropIfExists('user_addresses');
