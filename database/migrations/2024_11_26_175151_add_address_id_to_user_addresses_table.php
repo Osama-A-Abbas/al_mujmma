@@ -12,10 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('user_addresses', function (Blueprint $table) {
-            $table->unsignedBigInteger(column: 'address_id')->nullable(); // the id of the type - to know what is the user -
-            $table->foreign('address_id')->references(columns: 'id')->on('user_addresses')->constrained('user_addresses')->onDelete('cascade');
-            $table->index(columns: 'address_id'); // Adds an index manually for performance.
+            // Add address_id column for storing the address reference
+            $table->unsignedBigInteger('address_id')->nullable(); 
+
+            // Set foreign key reference to addresses table
+            $table->foreign('address_id')->references('id')->on('addresses')->onDelete('cascade');
             
+            // Add index on address_id for performance
+            $table->index('address_id');
         });
     }
 
@@ -25,6 +29,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('user_addresses', function (Blueprint $table) {
+            // Drop foreign key constraint and the address_id column
             $table->dropForeign(['address_id']);
             $table->dropColumn('address_id');
         });
