@@ -1,12 +1,14 @@
 <?php
-namespace App\Modules\User\Auth\Actions;
+namespace App\Http\Controllers\Users\User\UserServicesAndActions;
 
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+//use App\Http\Requests\User\CreateUserRequest;
+use App\Http\Requests\Auth\RegisterUserRequest;
 
-class CreateRegisteredUser
+class CreateUser
 {
-    public function execute($request): User
+    public function execute(RegisterUserRequest $request): User
     {
         $user = new User;
         $user->name = $request->name;

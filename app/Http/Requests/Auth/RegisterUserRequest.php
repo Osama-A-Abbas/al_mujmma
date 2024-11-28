@@ -16,7 +16,7 @@ class RegisterUserRequest extends FormRequest
 
 
 
-/*
+    /*
  * Get the validation rules that apply to the registration request.
  * The rules vary based on the user type:
  * - Base rules are always applied.
@@ -49,9 +49,18 @@ class RegisterUserRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'phone' => 'required|digits:10',
-            'password' => 'required|string|min:8',
+            'email' => 'required|email|unique:users,email|max:255',
+            'phone' => 'required|string|regex:/^[1-9]\d{11}$/',
+            'password' => [
+                'required',
+                'string',
+                'min:8',
+                'max:24',
+                'regex:/[A-Z]/',       // Uppercase
+                'regex:/[a-z]/',       // Lowercase
+                'regex:/[0-9]/',       // Number
+                'regex:/[@$!%*?&#]/',  // Special char
+            ],
             'user_type_id' => 'required|exists:user_types,id',
             'status_id' => 'nullable|exists:statuses,id',
         ];
@@ -123,7 +132,7 @@ class RegisterUserRequest extends FormRequest
     /**
      * Returns an array of error messages for the fields in the request.
      * The key is the field name and the value is the error message.
-    */
+     */
     public function messages(): array
     {
         return [
@@ -133,8 +142,12 @@ class RegisterUserRequest extends FormRequest
             'email.unique' => 'This email is already registered.',
             'phone.required' => 'Phone number is required.',
             'phone.digits' => 'Phone number must be exactly 10 digits.',
+            'phone.regex' => 'Phone number must be in international format (e.g., 9661234567).',
+            'password.regex' => 'Password must include at least one uppercase letter, one number, and one special character.',
             'password.required' => 'Password is required.',
             'password.min' => 'Password must be at least 8 characters.',
+            'password.max' => 'Password must not exceed 24 characters.',
+            'status_id.exists' => 'Status does not exist.',
             'user_type_id.required' => 'User type is required.',
             'user_type_id.exists' => 'The selected user type is invalid.',
             'date_of_birth.required' => 'Date of birth is required for collectors.',
@@ -151,6 +164,8 @@ class RegisterUserRequest extends FormRequest
             'commercial_register_number.starts_with' => 'Commercial register number must start with 700.',
             'commercial_register_document.required' => 'Commercial register document is required.',
             'commercial_register_document.mimes' => 'Commercial register document must be a PDF, JPG, JPEG, or PNG file.',
+            'commercial_register_number.regex' => 'Commercial register number must start with 700 and be exactly 10 digits.',
+
             'commercial_register_document.max' => 'Commercial register document size must not exceed 2MB.',
             'market_logo.required' => 'Market logo is required.',
             'market_logo.mimes' => 'Market logo must be a JPG or PNG file.',
@@ -158,12 +173,3 @@ class RegisterUserRequest extends FormRequest
         ];
     }
 }
-
-
-
-
-
-
-
-
-

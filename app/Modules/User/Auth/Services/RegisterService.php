@@ -4,7 +4,7 @@ namespace App\Modules\User\Auth\Services;
 
 use App\Http\Requests\Auth\RegisterUserRequest;
 use App\Modules\User\Auth\Actions\CreateRegisteredUser;
-use App\Modules\User\Auth\Actions\CreateRegisteredCollector;
+use App\Http\Controllers\Users\User\UserServicesAndActions\CreateUser;
 
 //testing!!!!!
 use App\Modules\User\Auth\Actions\CreateRegisteredCollector2;
@@ -20,13 +20,13 @@ use Symfony\Component\HttpFoundation\File\Exception\FileException;
 class RegisterService
 {
 
-    protected $createRegisteredUser;
+    protected $createUser;
     protected $createRegisteredCollector2;
     protected $otpService;
 
-    public function __construct(CreateRegisteredUser $createRegisteredUser, OtpService $otpService, CreateRegisteredCollector2 $createRegisteredCollector2)
+    public function __construct(CreateUser $createUser, OtpService $otpService, CreateRegisteredCollector2 $createRegisteredCollector2)
     {
-        $this->createRegisteredUser = $createRegisteredUser; //ACTION CLASS
+        $this->createUser = $createUser; //ACTION CLASS
         $this->otpService = $otpService;
         $this->createRegisteredCollector2 = $createRegisteredCollector2;
     }
@@ -38,7 +38,7 @@ class RegisterService
              DB::beginTransaction();
 
             //Create a new registered user
-            $user = $this->createRegisteredUser->execute($request);
+            $user = $this->createUser->execute($request);
 
             // Generate OTP and set expiration time using OtpService class
             $this->otpService->setOtpForUser($user);
