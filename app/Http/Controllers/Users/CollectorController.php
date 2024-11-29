@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Controllers\Users\User;
+namespace App\Http\Controllers\Users;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
-class UserController extends Controller
+class CollectorController extends Controller
 {
     /**
      * Display a listing of the resource.

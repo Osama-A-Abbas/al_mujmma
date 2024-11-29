@@ -1,34 +1,28 @@
 <?php
 
-namespace App\Modules\User\Auth\Services;
+namespace App\Services\General\Auth;
 
 use App\Http\Requests\Auth\RegisterUserRequest;
-use App\Modules\User\Auth\Actions\CreateRegisteredUser;
-use App\Http\Controllers\Users\User\UserServicesAndActions\CreateUser;
+use App\Services\User\CreateUser;
+use App\Services\Collector\CreateCollector;
+use App\Services\General\OTP\OtpService;
 
-//testing!!!!!
-use App\Modules\User\Auth\Actions\CreateRegisteredCollector2;
-
-
-use App\Jobs\SendOtpEmail;
-use App\Modules\General\Services\OtpService;
 use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Symfony\Component\HttpFoundation\File\Exception\FileException;
 
 class RegisterService
 {
 
     protected $createUser;
-    protected $createRegisteredCollector2;
+    protected $createCollector;
     protected $otpService;
 
-    public function __construct(CreateUser $createUser, OtpService $otpService, CreateRegisteredCollector2 $createRegisteredCollector2)
+    public function __construct(CreateUser $createUser, OtpService $otpService, CreateCollector $createCollector)
     {
         $this->createUser = $createUser; //ACTION CLASS
         $this->otpService = $otpService;
-        $this->createRegisteredCollector2 = $createRegisteredCollector2;
+        $this->createCollector = $createCollector;
     }
     public function register(RegisterUserRequest $request)
     {
@@ -44,15 +38,15 @@ class RegisterService
             $this->otpService->setOtpForUser($user);
 
             // save the user to the database
-            // if (!$user->save()) {
-            //     throw new Exception('Failed to save user.');
-            // }
+             if (!$user->save()) {
+                 throw new Exception('Failed to save user.');
+            }
 
             DB::commit();
 
             // Handle additional Registration info for different user types
             if ($request->user_type_id == 2) {
-                $this->createRegisteredCollector2->execute($user, $request);
+                $this->createCollector->execute($user, $request);
                 // } elseif ($request->user_type_id == 3) {
                 // $this->handleMarketAdditionalInfo($user, $request);
             }

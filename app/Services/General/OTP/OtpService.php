@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\General\Services;
+namespace App\Services\General\OTP;
 
 use App\Models\User;
 
@@ -21,7 +21,7 @@ class OtpService {
     {
         $user->otp_generated = $this->generateOtp();
         $user->otp_expires_at = $this->generateOtpExpiry();
-        //$user->save();
+        //$user->save();  !!!generated otp is not saved here, remeber to save it when ever you call it!!!
         return $user;
     }
     public function verifyOtp(){}

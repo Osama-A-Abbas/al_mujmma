@@ -1,6 +1,6 @@
 <?php
+namespace App\Services\Collector;
 
-namespace App\Modules\User\Auth\Actions;
 
 use App\Models\Collector;
 use App\Models\User;
@@ -9,8 +9,21 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use App\Http\Requests\Auth\RegisterUserRequest;
 
-class CreateRegisteredCollector2
+class CreateCollector  //store method in CollectorController
 {
+    /**
+     * Create a new collector and save it to the database.
+     *
+     * The method attempts to create a new collector and save it to the database.
+     * If the creation is successful, the method returns a JSON response with a success message.
+     *
+     * Otherwise, the method logs the exception for debugging, rolls back the database transaction,
+     * and returns a JSON response with a failure message and a 500 status code.
+     *
+     * @param User $user The user who is registering to be a collector.
+     * @param RegisterUserRequest $request The request containing the collector registration data.
+     * @return \Illuminate\Http\JsonResponse
+     */
     public function execute(User $user, RegisterUserRequest $request)
     {
         try {
@@ -38,6 +51,8 @@ class CreateRegisteredCollector2
         }
     }
 
+
+
     /**
      * Create a new collector record.
      */
@@ -47,11 +62,19 @@ class CreateRegisteredCollector2
             'user_id' => $user->id,
             'date_of_birth' => $request->date_of_birth,
             'identification_number' => $request->identification_number,
+            //'market_id' => $request->market_id,   // Solve this issue later
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        //   لما الكوليكتر يسجل, المفترض يدخل معلومات الماركت الي يشتغل فيه في حالة كان تابع لماركت, كيف راح يدخلها وفين تتخزن؟
+        //    FK: market_id الفكرة ان المفترض معلومات الماركت تكون موجودة عندنا في جدول الماركت, وبكذا ما يحتاج نخزن المعلومات مرة ثانية, يكفي نربطها ب
+        //    GOT NO IDEA YET بس كذا لازم تحصل عملية فلترة ومقارنة في الفرونت والباك...كيف؟
+        ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
         ]);
         $collector->save();
 
         return $collector;
     }
+
 
     /**
      * Handle the upload of collector files and update the collector with file paths.
@@ -79,6 +102,7 @@ class CreateRegisteredCollector2
         ]);
     }
 
+
     /**
      * Store a file in the specified directory and return the storage path.
      */
@@ -88,39 +112,3 @@ class CreateRegisteredCollector2
         return $file->storeAs($directory, $filename);
     }
 }
-
-
-
-
- // DO IT LATER -- using Job & queue...
-        // // Temporarily store the file in the session or a temporary location
-        // $filePath = $request->file('identification_card_document')->store('temporary');
-        // // Dispatch the file upload to a queue with the collector ID and file path
-        // HandleCollectorFilesUpload::dispatch($collector->id, $filePath);
-
-
-// DB::beginTransaction();
-
-// // Create a new instance of the Collector model and fill its attributes from the request
-// $collector = new Collector;
-// $collector->user_id = $user->id;
-// $collector->date_of_birth = $request->date_of_birth;
-// $collector->identification_number = $request->identification_number;
-// $collector->save(); // Save collector to generate the ID
-
-
-// ///////   Handle Collector file upload     \\\\\\\\\\\
-
-// // Generate filename with timestamp and store file
-// $filename = $collector->id . '_' . time() . '.' . $request->file('identification_card_document')->getClientOriginalExtension();
-// // Store file in the correct folder without the redundant "private/"
-// $path = $request->file('identification_card_document')
-//     ->storeAs("Collector/identification_cards/{$collector->id}", $filename);
-// // Log the file path for debugging or tracking
-// Log::info('File uploaded to: ' . $path);
-
-// // Save the file path in the collector record
-// $collector->identification_card_document = $path;
-// $collector->save();
-
-// DB::commit();
