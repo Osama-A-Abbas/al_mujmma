@@ -14,10 +14,11 @@ class Collector extends Model
 
     //fillable fields that can be mass assigned from the request
     protected $fillable = [
-        //'user_id',
+        'user_id',
         'date_of_birth',
         'identification_number',
         'work_prove_document',
+        'identification_card_document',
         'market_id',
         'completed_orders',
         'canceled_orders',
@@ -28,7 +29,11 @@ class Collector extends Model
     //hidden fields that won't be returned
     protected $hidden = [
         //'user_id',
-       // 'identification_number',
+        // 'identification_number',
+        //'identification_card_document',
+        //'work_prove_document',
+
+
     ];
 
     protected $casts = [
@@ -51,3 +56,4 @@ class Collector extends Model
 }
 
 }
+//UPDATED HEREERERE

@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Modules\User\Services\Auth;
+namespace App\Services\General\Auth;
 
 use App\Http\Requests\Auth\RegisterUserRequest;
-use App\Jobs\SendOtpEmail;
-use App\Modules\General\Services\OtpService;
-use App\Modules\User\Actions\CreateRegisteredUser;
+use App\Services\User\CreateUser;
+use App\Services\Collector\CreateCollector;
+use App\Services\General\OTP\OtpService;
+
 use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -13,50 +14,52 @@ use Illuminate\Support\Facades\Log;
 class RegisterService
 {
 
-    protected $createRegisteredUser;
-    protected $hasher;
+    protected $createUser;
+    protected $createCollector;
     protected $otpService;
-    public function __construct(CreateRegisteredUser $createRegisteredUser, OtpService $otpService)
+
+    public function __construct(CreateUser $createUser, OtpService $otpService, CreateCollector $createCollector)
     {
-        $this->createRegisteredUser = $createRegisteredUser; //ACTION CLASS
+        $this->createUser = $createUser; //ACTION CLASS
         $this->otpService = $otpService;
+        $this->createCollector = $createCollector;
     }
     public function register(RegisterUserRequest $request)
     {
         try {
 
             // Start a database transaction to ensure atomicity
-            DB::beginTransaction();
+             DB::beginTransaction();
 
             //Create a new registered user
-            $user = $this->createRegisteredUser->execute($request);
+            $user = $this->createUser->execute($request);
 
             // Generate OTP and set expiration time using OtpService class
             $this->otpService->setOtpForUser($user);
 
             // save the user to the database
-            if (!$user->save()) {
-                throw new Exception('Failed to save user.');
+             if (!$user->save()) {
+                 throw new Exception('Failed to save user.');
+            }
+
+            DB::commit();
+
+            // Handle additional Registration info for different user types
+            if ($request->user_type_id == 2) {
+                $this->createCollector->execute($user, $request);
+                // } elseif ($request->user_type_id == 3) {
+                // $this->handleMarketAdditionalInfo($user, $request);
             }
 
 
-            // Handle additional info for different user types
-            // if ($request->user_type_id == 2) {
-            //     $this->handleCollectorAdditionalInfo($user, $request);
-            // } elseif ($request->user_type_id == 3) {
-            //     $this->handleMarketAdditionalInfo($user, $request);
-            // }
-
-
             // Commit the transaction after user is successfully created
-             DB::commit();
 
             //Respond with sucess message, return a json response
             return response()->json([
                 'message' => 'Account created successfully. Please check your email for the OTP.',
-                'user' => $user
-            ], 201);
+                'user' => $user,
 
+            ], 201);
         } catch (\Exception $e) {
 
             // Rollback the transaction if an error occurs
@@ -68,7 +71,7 @@ class RegisterService
     }
 
 
- // Handle registration errors by logging the exception and returning an error response.
+    // Handle registration errors by logging the exception and returning an error response.
     private function handleRegistrationError(Exception $e)
     {
         //Log the error for debugging
@@ -78,6 +81,4 @@ class RegisterService
             'message' => 'Something went wrong while creating the account. Please try again later'
         ], 500); // 500 Internal Server Error
     }
-
-
 }
