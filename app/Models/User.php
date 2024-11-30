@@ -11,7 +11,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Laravel\Sanctum\HasApiTokens;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 
 class User extends Authenticatable
@@ -97,8 +97,9 @@ class User extends Authenticatable
 {
     return $this->belongsTo(Status::class, 'status_id');
 }
-    public function userAddresses(): HasMany
-    {
-        return $this->hasMany(UserAddress::class, 'user_id');
-    }
+    public function addresses()
+{
+    return $this->hasMany(Address::class);  // A user can have many addresses
+}
+
 }
