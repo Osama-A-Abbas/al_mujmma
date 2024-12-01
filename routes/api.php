@@ -24,9 +24,9 @@ require __DIR__.'/auth.php';
 
 //Route::apiResource('addresses', controller: AddressController::class); // CRUD routes for addresses
 Route::post('addresses/store',  action: [AddressController::class, 'store']); // CRUD routes for addresses
-Route::get('addresses/show',  action: [AddressController::class, 'show']); // CRUD routes for addresses
-Route::put('addresses/update',  action: [AddressController::class, 'update']); // CRUD routes for addresses
-Route::delete('addresses/destroy',  action: [AddressController::class, 'destroy']); // CRUD routes for addresses
+Route::get('addresses/show/{user_id}',  action: [AddressController::class, 'show']); // CRUD routes for addresses
+Route::put('addresses/update/{user_id}/{id}',  action: [AddressController::class, 'update']); // CRUD routes for addresses
+Route::delete('addresses/destroy/{user_id/{id}}',  action: [AddressController::class, 'destroy']); // CRUD routes for addresses
 
 
     // Consolidated UserAddressController routes
