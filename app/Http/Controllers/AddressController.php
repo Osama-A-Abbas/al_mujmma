@@ -20,6 +20,7 @@ class AddressController extends Controller
             'unit_number' => 'required|integer',
             'street_number' => 'required|integer',
             'address_line_1' => 'required|string',
+            'address_line_2' => 'nullable|string',
             'city' => 'required|string',
             'region' => 'required|string',
             'postal_code' => 'required|string',
