@@ -17,6 +17,7 @@ class RegisterController extends Controller
         $this->RegisterService = $RegisterService;
     }
 
+
     /**
      * Store a newly created resource in storage.
      */
