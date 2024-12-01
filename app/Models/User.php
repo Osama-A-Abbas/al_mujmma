@@ -47,7 +47,6 @@ class User extends Authenticatable
         'status_id',
         //'wallet_id',
         //'address_id',
-
     ];
 
     /**

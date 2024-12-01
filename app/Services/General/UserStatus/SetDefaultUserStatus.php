@@ -1,6 +1,7 @@
 <?php
 
-namespace App\Modules\User\Actions;
+namespace App\Services\General\UserStatus;
+
 use App\Models\User;
 
 // THIS class is used in UserObserver to set default user status while a use is being created (creating event)

@@ -3,8 +3,9 @@
 namespace App\Observers;
 
 use App\Jobs\Auth\SendOtpEmail;
+
 use App\Models\User;
-use App\Modules\User\Actions\SetDefaultUserStatus;
+use App\Services\General\UserStatus\SetDefaultUserStatus;
 class UserObserver
 {
     protected $setDefaultUserStatus; // A variable that will hold the constructor SetDefaultUserStatus so use the methods in this calss
@@ -13,6 +14,7 @@ class UserObserver
     public function __construct(SetDefaultUserStatus $setDefaultUserStatus)
     {
         $this->setDefaultUserStatus = $setDefaultUserStatus; // action class the has only 1 method 'execute'
+
     }
 
     /**
@@ -29,6 +31,7 @@ class UserObserver
     public function created(User $user): void
     {
         // Queue the job to send OTP email
+
         SendOtpEmail::dispatch($user->email, $user->otp_generated);
 
         // Queue the job to create a wallet
