@@ -121,10 +121,12 @@ class RegisterUserRequest extends FormRequest
             'commercial_register_number' => [
                 'required',
                 'digits:10',
+                'unique:markets,commercial_register_number',
                 'regex:/^700\d{7}$/',  // The regex ensures that the number starts with 700, followed by 7 digits
             ],
             'commercial_register_document' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
-            'market_logo' => 'required|file|mimes:jpg,jpeg,png|max:1024',
+            'market_logo' => 'required|file|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'number_of_collectors' => 'nullable|integer|min:0|max:500',
         ];
     }
 
@@ -162,9 +164,10 @@ class RegisterUserRequest extends FormRequest
             'commercial_register_number.required' => 'Commercial register number is required.',
             'commercial_register_number.digits' => 'Commercial register number must be exactly 10 digits.',
             'commercial_register_number.starts_with' => 'Commercial register number must start with 700.',
+            'commercial_register_number.regex' => 'Commercial register number must start with 700 and be exactly 10 digits.',
+            'commercial_register_number.unique' => 'Commercial register number must be unique.',
             'commercial_register_document.required' => 'Commercial register document is required.',
             'commercial_register_document.mimes' => 'Commercial register document must be a PDF, JPG, JPEG, or PNG file.',
-            'commercial_register_number.regex' => 'Commercial register number must start with 700 and be exactly 10 digits.',
 
             'commercial_register_document.max' => 'Commercial register document size must not exceed 2MB.',
             'market_logo.required' => 'Market logo is required.',

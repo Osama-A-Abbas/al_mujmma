@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use App\Http\Requests\Auth\RegisterUserRequest;
-use App\Services\General\FileSystem\StoreFile;
 class CreateCollector  //store method in CollectorController
 {
     /**
@@ -34,6 +33,7 @@ class CreateCollector  //store method in CollectorController
 
             // Step 2: Handle file uploads and update collector with file paths
             $this->handleCollectorFileUploads($collector, $request);
+
 
             DB::commit();
 
@@ -83,12 +83,12 @@ class CreateCollector  //store method in CollectorController
     {
         $identificationCardPath = $this->storeFile(
             $request->file('identification_card_document'),
-            "Collector/identification_cards/{$collector->id}"
+            "Collectors/identification_cards/{$collector->id}"
         );
 
         $workProvePath = $this->storeFile(
             $request->file('work_prove_document'),
-            "Collector/work_proves/{$collector->id}"
+            "Collectors/work_proves/{$collector->id}"
         );
 
         // Log uploaded paths for debugging

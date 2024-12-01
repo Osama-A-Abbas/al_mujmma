@@ -20,9 +20,10 @@ return new class extends Migration
 
             $table->string('market_name');
             $table->string('market_branch');
-            $table->text('market_logo');//file
-            $table->string('commercial_register_number')->nullable()->unique();//file
-            $table->text('commercial_register_document');//file
+            $table->text('market_logo')->nullable();//file
+            $table->string('commercial_register_number', 10)->unique();
+            $table->text('commercial_register_document')->nullable();//file
+            $table->unsignedInteger ('number_of_collectors')->nullable()->default(0); // unsignedInteger = store only POSTIVE integers
             $table->boolean('is_ready_to_receive_orders')->default('0'); // 1 = True => The market store is launched and ready to receive orders from , 0 = False=> The market store is hidden and does not receive orders
             //  !!! نحتاج نضيف متغير يحدد وضع الماركت في التعامل مع الطلبات - هل هو قادر على التجميع ام لا!!!!
             $table->timestamps();
