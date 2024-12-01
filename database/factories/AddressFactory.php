@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
 use App\Models\Address;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -23,6 +24,8 @@ class AddressFactory extends Factory
             'region' => $this->faker->stateAbbr,
             'postal_code' => $this->faker->postcode,
             'location_google_maps' => $this->faker->url,
+            'user_id' => User::factory(), // Get a random user
+
         ];
     }
 }

@@ -2,9 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Relations\HasMany;
+//use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Address extends Model
 {
@@ -14,6 +15,7 @@ class Address extends Model
 
     // Define any fillable fields if needed
     protected $fillable = [
+        'user_id',
         'unit_number',
         'street_number',
         'address_line_1',
@@ -22,11 +24,14 @@ class Address extends Model
         'region',
         'postal_code',
         'location_google_maps',
+        
     ];
 
+    // Define the belongsTo relationship
 
-    public function userAddresses(): HasMany
+    public function user()
     {
-        return $this->hasMany(UserAddress::class, 'address_id'); //how to create join or bifet user addresses see it 
+        return $this->belongsTo(User::class);  // Address belongs to a User
     }
+
 }
