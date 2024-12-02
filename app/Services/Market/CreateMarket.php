@@ -11,6 +11,19 @@ use Exception;
 
 class CreateMarket
 {
+    /**
+     * Register a new market.
+     *
+     * The method attempts to create a new market, save it to the database, and handle file uploads if present.
+     * If the creation and file uploads are successful, the method returns a JSON response with a success message.
+     *
+     * Otherwise, the method logs the exception for debugging, rolls back the database transaction,
+     * and returns a JSON response with a failure message and a 500 status code.
+     *
+     * @param User $user The user who is registering a market.
+     * @param RegisterUserRequest $request The request containing the market registration data.
+     * @return \Illuminate\Http\JsonResponse
+     */
     public function execute(User $user, RegisterUserRequest $request)
     {
         try {
@@ -50,6 +63,7 @@ class CreateMarket
         }
     }
 
+
     /**
      * Create a new market record.
      */
@@ -68,6 +82,7 @@ class CreateMarket
 
         return $market;
     }
+
 
     /**
      * Handle the upload of market files and update the market with file paths.
@@ -105,6 +120,7 @@ class CreateMarket
         ]);
     }
 
+    
     /**
      * Store a file in the specified directory and return the storage path.
      */

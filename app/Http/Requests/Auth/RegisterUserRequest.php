@@ -97,6 +97,7 @@ class RegisterUserRequest extends FormRequest
                 'regex:/^[12]\d{9}$/',  // The regular expression ensures that the number starts with 1 or 2, followed by 9 digits
             ],
             'identification_card_document' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            
             'work_prove_document' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:2048',
             'market_id' => 'nullable|exists:markets,id',
         ];
