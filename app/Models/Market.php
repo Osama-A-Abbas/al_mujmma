@@ -14,13 +14,15 @@ class Market extends Model
     use HasFactory; // enable factory for this model
     //fillable fields that can be mass assigned from the request
     protected $fillable = [
-        //'user_id',
+        'user_id',
         'market_name',
         'market_branch',
-        'market_logo',
+        'number_of_collectors',
         'commercial_register_number',
-        'commercial_register_document',
-        'is_ready_to_receive_orders', // boolean
+        'commercial_register_document', //file
+        'market_logo', //file
+        'is_ready_to_receive_orders', // boolean // MUST CREATE A FUNCTION FOR THIS
+
     ];
 
     //hidden fields that won't be returned

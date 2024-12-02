@@ -5,6 +5,8 @@ namespace App\Services\General\Auth;
 use App\Http\Requests\Auth\RegisterUserRequest;
 use App\Services\User\CreateUser;
 use App\Services\Collector\CreateCollector;
+use App\Services\Market\CreateMarket;
+
 use App\Services\General\OTP\OtpService;
 
 use Exception;
@@ -16,13 +18,15 @@ class RegisterService
 
     protected $createUser;
     protected $createCollector;
+    protected $createMarket;
     protected $otpService;
 
-    public function __construct(CreateUser $createUser, OtpService $otpService, CreateCollector $createCollector)
+    public function __construct(CreateUser $createUser, OtpService $otpService, CreateCollector $createCollector, CreateMarket $createMarket)
     {
         $this->createUser = $createUser; //ACTION CLASS
-        $this->otpService = $otpService;
         $this->createCollector = $createCollector;
+        $this->createMarket = $createMarket;
+        $this->otpService = $otpService;
     }
     public function register(RegisterUserRequest $request)
     {
@@ -37,21 +41,21 @@ class RegisterService
             // Generate OTP and set expiration time using OtpService class
             $this->otpService->setOtpForUser($user);
 
-            // save the user to the database
-             if (!$user->save()) {
-                 throw new Exception('Failed to save user.');
+            if (!$user->save()) {
+                throw new Exception('Failed to save user');
             }
-
-            DB::commit();
-
+            
             // Handle additional Registration info for different user types
             if ($request->user_type_id == 2) {
                 $this->createCollector->execute($user, $request);
-                // } elseif ($request->user_type_id == 3) {
-                // $this->handleMarketAdditionalInfo($user, $request);
+            }
+            if ($request->user_type_id == 3) {
+                $this->createMarket->execute($user, $request);
             }
 
 
+
+           DB::commit();
             // Commit the transaction after user is successfully created
 
             //Respond with sucess message, return a json response

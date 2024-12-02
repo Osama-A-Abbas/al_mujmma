@@ -14,7 +14,7 @@ class UserObserver
     public function __construct(SetDefaultUserStatus $setDefaultUserStatus)
     {
         $this->setDefaultUserStatus = $setDefaultUserStatus; // action class the has only 1 method 'execute'
-
+    
     }
 
     /**
