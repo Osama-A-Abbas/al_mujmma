@@ -109,6 +109,6 @@ class CreateCollector  //store method in CollectorController
     private function storeFile($file, string $directory): string
     {
         $filename = Str::random(20) . '_' . time() . '.' . $file->getClientOriginalExtension();
-        return $file->storeAs($directory, $filename);
+        return $file->storeAs($directory, $filename, 'public');
     }
 }
