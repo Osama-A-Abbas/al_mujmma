@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Services\Market;
 
 use App\Models\Market;
@@ -14,13 +15,7 @@ class CreateMarket
     /**
      * Register a new market.
      *
-     * The method attempts to create a new market, save it to the database, and handle file uploads if present.
-     * If the creation and file uploads are successful, the method returns a JSON response with a success message.
-     *
-     * Otherwise, the method logs the exception for debugging, rolls back the database transaction,
-     * and returns a JSON response with a failure message and a 500 status code.
-     *
-     * @param User $user The user who is registering a market.
+     * @param User $user The user registering the market.
      * @param RegisterUserRequest $request The request containing the market registration data.
      * @return \Illuminate\Http\JsonResponse
      */
@@ -29,31 +24,20 @@ class CreateMarket
         try {
             DB::beginTransaction();
 
-            // Step 1: Create and save market
-            Log::info('Starting market creation process');
-
+            // Step 1: Create and save the market
+            Log::info('Starting market creation process.');
             $market = $this->createMarket($user, $request);
-
             Log::info('Market created: ', ['market' => $market]);
 
-            // Step 2: Handle file uploads if files are present
-            if ($request->hasFile('market_logo') && $request->hasFile('commercial_register_document')) {
-                Log::info('Handling market file uploads');
-                $this->handleMarketFileUploads($market, $request);
-            } else {
-                Log::info('Market file uploads not processed, missing files');
-            }
-
-            // Save market with or without files
-            $market->save();
+            // Step 2: Handle file uploads
+            $this->handleFileUploads($market, $request);
 
             DB::commit();
 
             return response()->json(['message' => 'Market registered successfully.']);
-
         } catch (\Exception $e) {
             DB::rollBack();
-            // Log the exception for debugging
+
             Log::error('Error registering market: ' . $e->getMessage(), [
                 'file' => $e->getFile(),
                 'line' => $e->getLine(),
@@ -63,9 +47,12 @@ class CreateMarket
         }
     }
 
-
     /**
      * Create a new market record.
+     *
+     * @param User $user
+     * @param RegisterUserRequest $request
+     * @return Market
      */
     private function createMarket(User $user, RegisterUserRequest $request): Market
     {
@@ -77,59 +64,61 @@ class CreateMarket
             'number_of_collectors' => $request->number_of_collectors,
         ]);
 
-        // Save the market initially
         $market->save();
 
         return $market;
     }
 
-
     /**
-     * Handle the upload of market files and update the market with file paths.
+     * Handle file uploads for the market.
+     *
+     * @param Market $market
+     * @param RegisterUserRequest $request
      */
-    private function handleMarketFileUploads(Market $market, RegisterUserRequest $request): void
+    private function handleFileUploads(Market $market, RegisterUserRequest $request): void
     {
-        // Initialize paths for files
-        $commercialRegisterDocumentPath = null;
-        $marketLogoPath = null;
+        // File key to directory mapping
+        $fileMappings = [
+            'commercial_register_document' => 'commercial_register_document',
+            'market_logo' => 'market_logo',
+        ];
 
-        // Handle file upload for commercial register document
-        if ($request->hasFile('commercial_register_document')) {
-            $commercialRegisterDocumentPath = $this->storeFile(
-                $request->file('commercial_register_document'),
-                "Markets/commercial_register_document/{$market->id}"
-            );
+        foreach ($fileMappings as $fileKey => $directory) {
+            $this->handleFileUpload($market, $request, $fileKey, "Markets/{$directory}/{$market->id}");
         }
-
-        // Handle file upload for market logo
-        if ($request->hasFile('market_logo')) {
-            $marketLogoPath = $this->storeFile(
-                $request->file('market_logo'),
-                "Markets/market_logo/{$market->id}"
-            );
-        }
-
-        // Log the paths for debugging
-        Log::info('commercial_register_document uploaded to: ' . $commercialRegisterDocumentPath);
-        Log::info('market_logo uploaded to: ' . $marketLogoPath);
-
-        // Update the market with the file paths if files were uploaded
-        $market->update([
-            'commercial_register_document' => $commercialRegisterDocumentPath,
-            'market_logo' => $marketLogoPath,
-        ]);
     }
 
+    /**
+     * Handle a single file upload and update the market with the file path.
+     *
+     * @param Market $market
+     * @param RegisterUserRequest $request
+     * @param string $fileKey
+     * @param string $directory
+     */
+    private function handleFileUpload(Market $market, RegisterUserRequest $request, string $fileKey, string $directory): void
+    {
+        if ($request->hasFile($fileKey)) {
+            $path = $this->storeFile($request->file($fileKey), $directory);
+
+            Log::info(ucwords(str_replace('_', ' ', $fileKey)) . " uploaded to: {$path}");
+
+            $market->update([$fileKey => $path]);
+        } else {
+            Log::info(ucwords(str_replace('_', ' ', $fileKey)) . ' not uploaded (optional).');
+        }
+    }
 
     /**
      * Store a file in the specified directory and return the storage path.
+     *
+     * @param \Illuminate\Http\UploadedFile $file
+     * @param string $directory
+     * @return string
      */
     private function storeFile($file, string $directory): string
     {
-        // Generate a unique filename for the file
         $filename = Str::random(20) . '_' . time() . '.' . $file->getClientOriginalExtension();
-
-        // Store the file in the specified directory
         return $file->storeAs($directory, $filename, 'public');
     }
 }
