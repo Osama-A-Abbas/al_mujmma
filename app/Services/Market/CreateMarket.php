@@ -119,6 +119,7 @@ class CreateMarket
     private function storeFile($file, string $directory): string
     {
         $filename = Str::random(20) . '_' . time() . '.' . $file->getClientOriginalExtension();
+        // Store the file in the specified directory
         return $file->storeAs($directory, $filename, 'public');
     }
 }
