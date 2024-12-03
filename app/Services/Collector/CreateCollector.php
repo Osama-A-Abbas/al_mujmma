@@ -1,6 +1,6 @@
 <?php
-namespace App\Services\Collector;
 
+namespace App\Services\Collector;
 
 use App\Models\Collector;
 use App\Models\User;
@@ -8,19 +8,14 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use App\Http\Requests\Auth\RegisterUserRequest;
-class CreateCollector  //store method in CollectorController
+
+class CreateCollector
 {
     /**
      * Create a new collector and save it to the database.
      *
-     * The method attempts to create a new collector and save it to the database.
-     * If the creation is successful, the method returns a JSON response with a success message.
-     *
-     * Otherwise, the method logs the exception for debugging, rolls back the database transaction,
-     * and returns a JSON response with a failure message and a 500 status code.
-     *
-     * @param User $user The user who is registering to be a collector.
-     * @param RegisterUserRequest $request The request containing the collector registration data.
+     * @param User $user
+     * @param RegisterUserRequest $request
      * @return \Illuminate\Http\JsonResponse
      */
     public function execute(User $user, RegisterUserRequest $request)
@@ -28,12 +23,11 @@ class CreateCollector  //store method in CollectorController
         try {
             DB::beginTransaction();
 
-            // Step 1: Create and save collector
+            // Step 1: Create and save the collector
             $collector = $this->createCollector($user, $request);
 
-            // Step 2: Handle file uploads and update collector with file paths
-            $this->handleCollectorFileUploads($collector, $request);
-
+            // Step 2: Handle file uploads
+            $this->handleFileUploads($collector, $request);
 
             DB::commit();
 
@@ -41,7 +35,6 @@ class CreateCollector  //store method in CollectorController
         } catch (\Exception $e) {
             DB::rollBack();
 
-            // Log the exception for debugging
             Log::error('Error registering collector: ' . $e->getMessage(), [
                 'file' => $e->getFile(),
                 'line' => $e->getLine(),
@@ -51,10 +44,12 @@ class CreateCollector  //store method in CollectorController
         }
     }
 
-
-
     /**
      * Create a new collector record.
+     *
+     * @param User $user
+     * @param RegisterUserRequest $request
+     * @return Collector
      */
     private function createCollector(User $user, RegisterUserRequest $request): Collector
     {
@@ -62,69 +57,66 @@ class CreateCollector  //store method in CollectorController
             'user_id' => $user->id,
             'date_of_birth' => $request->date_of_birth,
             'identification_number' => $request->identification_number,
-            //'market_id' => $request->market_id,   // Solve this issue later
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
-        //   لما الكوليكتر يسجل, المفترض يدخل معلومات الماركت الي يشتغل فيه في حالة كان تابع لماركت, كيف راح يدخلها وفين تتخزن؟
-        //    FK: market_id الفكرة ان المفترض معلومات الماركت تكون موجودة عندنا في جدول الماركت, وبكذا ما يحتاج نخزن المعلومات مرة ثانية, يكفي نربطها ب
-        //    GOT NO IDEA YET بس كذا لازم تحصل عملية فلترة ومقارنة في الفرونت والباك...كيف؟
-        ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
         ]);
+
         $collector->save();
 
         return $collector;
     }
 
-
     /**
-     * Handle the upload of collector files and update the collector with file paths.
+     * Handle file uploads for the collector.
+     *
+     * @param Collector $collector
+     * @param RegisterUserRequest $request
      */
-    private function handleCollectorFileUploads(Collector $collector, RegisterUserRequest $request): void
+    private function handleFileUploads(Collector $collector, RegisterUserRequest $request): void
     {
-        // Check and upload identification card document
-        if ($request->hasFile('identification_card_document')) {
-            $identificationCardPath = $this->storeFile(
-                $request->file('identification_card_document'),
-                "Collectors/identification_cards/{$collector->id}"
-            );
+        // Define file key to directory mapping
+        $fileMappings = [
+            'identification_card_document' => 'identification_cards',
+            'work_prove_document' => 'work_proves',
+        ];
 
-            // Log uploaded path for debugging
-            Log::info('Identification card uploaded to: ' . $identificationCardPath);
-
-            // Update the collector with the file path
-            $collector->update([
-                'identification_card_document' => $identificationCardPath,
-            ]);
-        } else {
-            Log::warning('Identification card document not uploaded.');
-        }
-
-        // Check and upload work prove document (optional)
-        if ($request->hasFile('work_prove_document')) {
-            $workProvePath = $this->storeFile(
-                $request->file('work_prove_document'),
-                "Collectors/work_proves/{$collector->id}"
-            );
-
-            // Log uploaded path for debugging
-            Log::info('Work prove uploaded to: ' . $workProvePath);
-
-            // Update the collector with the file path
-            $collector->update([
-                'work_prove_document' => $workProvePath,
-            ]);
-        } else {
-            Log::info('Work prove document not uploaded (optional).');
+        foreach ($fileMappings as $fileKey => $directory) {
+            $this->handleFileUpload($collector, $request, $fileKey, $directory);
         }
     }
 
+    /**
+     * Handle a single file upload and update the collector.
+     *
+     * @param Collector $collector
+     * @param RegisterUserRequest $request
+     * @param string $fileKey
+     * @param string $directory
+     */
+    private function handleFileUpload(Collector $collector, RegisterUserRequest $request, string $fileKey, string $directory): void
+    {
+        if ($request->hasFile($fileKey)) {
+            $path = $this->storeFile(
+                $request->file($fileKey),
+                "Collectors/{$directory}/{$collector->id}"
+            );
+
+            Log::info(ucwords(str_replace('_', ' ', $fileKey)) . " uploaded to: {$path}");
+
+            $collector->update([$fileKey => $path]);
+        } else {
+            Log::info(ucwords(str_replace('_', ' ', $fileKey)) . ' not uploaded (optional).');
+        }
+    }
 
     /**
      * Store a file in the specified directory and return the storage path.
+     *
+     * @param \Illuminate\Http\UploadedFile $file
+     * @param string $directory
+     * @return string
      */
     private function storeFile($file, string $directory): string
     {
         $filename = Str::random(20) . '_' . time() . '.' . $file->getClientOriginalExtension();
-        return $file->storeAs($directory, $filename);
+        return $file->storeAs($directory, $filename, 'public');
     }
 }

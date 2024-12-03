@@ -120,7 +120,7 @@ class CreateMarket
         ]);
     }
 
-    
+
     /**
      * Store a file in the specified directory and return the storage path.
      */
@@ -130,6 +130,6 @@ class CreateMarket
         $filename = Str::random(20) . '_' . time() . '.' . $file->getClientOriginalExtension();
 
         // Store the file in the specified directory
-        return $file->storeAs($directory, $filename);
+        return $file->storeAs($directory, $filename, 'public');
     }
 }
