@@ -79,7 +79,7 @@ class RegisterUserRequest extends FormRequest
     private function collectorRules(): array
     {
         return [
-            //e.g of correct date: 2000-01-01
+            // Required for all collector type users
             'date_of_birth' => [
                 'required',
                 'date',
@@ -94,14 +94,34 @@ class RegisterUserRequest extends FormRequest
                 'required',
                 'unique:collectors,identification_number',
                 'digits:10',
-                'regex:/^[12]\d{9}$/',  // The regular expression ensures that the number starts with 1 or 2, followed by 9 digits
+                'regex:/^[12]\d{9}$/',  // Ensures it starts with 1 or 2 followed by 9 digits
             ],
             'identification_card_document' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
 
-            'work_prove_document' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:2048',
-            'market_id' => 'nullable|exists:markets,id',
+            // Optional but must come together
+            'work_prove_document' => [
+                'nullable',
+                'file',
+                'mimes:pdf,jpg,jpeg,png',
+                'max:2048',
+                function ($attribute, $value, $fail) {
+                    if (request()->hasFile('work_prove_document') && !request()->input('market_id')) {
+                        $fail('The market_id field is required when work_prove_document is provided.');
+                    }
+                },
+            ],
+            'market_id' => [
+                'nullable',
+                'exists:markets,id',
+                function ($attribute, $value, $fail) {
+                    if ($value && !request()->hasFile('work_prove_document')) {
+                        $fail('The work_prove_document field is required when market_id is provided.');
+                    }
+                },
+            ],
         ];
     }
+
 
 
 

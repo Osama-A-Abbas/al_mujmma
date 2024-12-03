@@ -81,25 +81,41 @@ class CreateCollector  //store method in CollectorController
      */
     private function handleCollectorFileUploads(Collector $collector, RegisterUserRequest $request): void
     {
-        $identificationCardPath = $this->storeFile(
-            $request->file('identification_card_document'),
-            "Collectors/identification_cards/{$collector->id}"
-        );
+        // Check and upload identification card document
+        if ($request->hasFile('identification_card_document')) {
+            $identificationCardPath = $this->storeFile(
+                $request->file('identification_card_document'),
+                "Collectors/identification_cards/{$collector->id}"
+            );
 
-        $workProvePath = $this->storeFile(
-            $request->file('work_prove_document'),
-            "Collectors/work_proves/{$collector->id}"
-        );
+            // Log uploaded path for debugging
+            Log::info('Identification card uploaded to: ' . $identificationCardPath);
 
-        // Log uploaded paths for debugging
-        Log::info('Identification card uploaded to: ' . $identificationCardPath);
-        Log::info('Work prove uploaded to: ' . $workProvePath);
+            // Update the collector with the file path
+            $collector->update([
+                'identification_card_document' => $identificationCardPath,
+            ]);
+        } else {
+            Log::warning('Identification card document not uploaded.');
+        }
 
-        // Update the collector with the file paths
-        $collector->update([
-            'identification_card_document' => $identificationCardPath,
-            'work_prove_document' => $workProvePath,
-        ]);
+        // Check and upload work prove document (optional)
+        if ($request->hasFile('work_prove_document')) {
+            $workProvePath = $this->storeFile(
+                $request->file('work_prove_document'),
+                "Collectors/work_proves/{$collector->id}"
+            );
+
+            // Log uploaded path for debugging
+            Log::info('Work prove uploaded to: ' . $workProvePath);
+
+            // Update the collector with the file path
+            $collector->update([
+                'work_prove_document' => $workProvePath,
+            ]);
+        } else {
+            Log::info('Work prove document not uploaded (optional).');
+        }
     }
 
 
