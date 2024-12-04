@@ -4,23 +4,27 @@ namespace App\Http\Controllers\MyAuth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterUserRequest;
+use App\Models\User;
 use App\Services\General\Auth\RegisterService;
 use Illuminate\Http\Request;
 use App\Services\General\Auth\LoginService;
 use App\Services\General\Auth\LogoutService;
+use App\Services\General\OTP\OtpService;
 class AuthController extends Controller
 {
 
     protected $registerService;
     protected $loginService;
     protected $logoutService;
+    protected $otpService;
 
      // AuthController constructor.
-    public function __construct(RegisterService $registerService, LoginService $loginService, LogoutService $logoutService)
+    public function __construct(RegisterService $registerService, LoginService $loginService, LogoutService $logoutService, OtpService $otpService)
     {
         $this->registerService = $registerService;
         $this->loginService = $loginService;
         $this->logoutService = $logoutService;
+        $this->otpService = $otpService;
 
     }
 
@@ -41,5 +45,10 @@ class AuthController extends Controller
     public function logout(Request $request)
     {
         return $this->logoutService->logout($request);
+    }
+
+    public function verifyOtp(Request $request)
+    {
+        return $this->otpService->verifyOtp($request);
     }
 }
