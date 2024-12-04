@@ -4,15 +4,21 @@ namespace App\Http\Controllers\Users;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Services\User\IndexUsers;
 
 class UserController extends Controller
 {
+    protected $indexUsers;
+    public function __construct(IndexUsers $indexUsers)
+    {
+        $this->indexUsers = $indexUsers;
+    }
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        //
+        return $this->indexUsers->execute();
     }
 
     /**

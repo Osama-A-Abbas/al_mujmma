@@ -13,4 +13,6 @@ require __DIR__.'/auth.php';
 
 require __DIR__.'/my-auth.php';
 
+require __DIR__.'/Users/user-routes.php';
+
 

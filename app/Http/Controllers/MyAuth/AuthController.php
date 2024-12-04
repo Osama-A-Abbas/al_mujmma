@@ -35,13 +35,11 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        return $this->registerService->register($request);
-
+        return $this->loginService->login($request);
     }
 
     public function logout(Request $request)
     {
-
+        return $this->logoutService->logout($request);
     }
-
 }
