@@ -6,6 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Services\General\OTP\OtpService;
 use Laravel\Sanctum\HasApiTokens;
+use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Resources\User\UserOtpResource;
+use App\Models\User;
 
 class LoginService
 {
@@ -16,34 +19,17 @@ class LoginService
         $this->otpService = $otpService;
     }
 
-    public function login(Request $request)
+    public function login(LoginRequest $request)
     {
-        $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
-        ]);
 
-        if (!Auth::attempt($credentials)) {
+        if (!Auth::attempt($request->validated())) { // the validated function will applay the rules defined in the LoginRequest, if you pass the request directly *IT WONT WORK!!*
             return response()->json(['message' => 'Invalid credentials'], 401);
         }
 
         $user = Auth::user();
 
-        $this->otpService->setOtpForUser($user);
+        $this->otpService->generateAndSaveOtpForLogin($user);
 
-        //$token = $user->createToken('API Token')->plainTextToken;
-
-
-        // return response()->json([
-        //     'message' => 'Login successful',
-        //     'token' => $token,
-        //     'user' => $user,
-        // ]);
-
-          return response()->json([
-            'message' => 'Please enter the OTP code sent to your email',
-            'user' => $user,
-        ]);
+        return new UserOtpResource($user);
     }
-
 }

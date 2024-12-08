@@ -20,7 +20,7 @@ class OtpService
         return now()->addMinutes(10); // OTP expires in 10 minutes
     }
 
-    public function setOtpForUser(User $user): User
+    public function setOtpForUserWithoutSaving (User $user): User
     {
         $user->otp_generated = $this->generateOtp();
         $user->otp_expires_at = $this->generateOtpExpiry();
@@ -28,7 +28,7 @@ class OtpService
         return $user;
     }
 
-    public function setLogInOtp(User $user): User
+    public function generateAndSaveOtpForLogin(User $user): User
     {
         $user->otp_generated = $this->generateOtp();
         $user->otp_expires_at = $this->generateOtpExpiry();
@@ -40,39 +40,32 @@ class OtpService
     public function verifyOtp(Request $request)
     {
         try {
-            $request->validate([
-                'email' => 'required|email',
-                'otp_entered' => 'required|numeric',
-            ]);
-
             $user = User::where('email', $request->email)->first();
 
-            //$user->otp_entered = intval($request->otp_entered);
-            $user->otp_entered = $request->otp_entered;
-
-            //$userOtp = $user->otp_generated;
-            $user->save();
-
-            if ($request->otp_entered == $user->otp_generated) {
-                $token = $user->createToken('API Token')->plainTextToken;
-
-                return response()->json([
-                    'message' => 'Login successful',
-                    'token' => $token,
-                    'user' => $user,
-                ]);
-            } else {
-                return response()->json([
-                    'message' => 'Invalid or expired OTP',
-                    'otp_generated' => $user->otp_generated,
-                    'otp_entered' => $user->otp_entered
-                ], 401);
+            if (!$user) {
+                return response()->json(['message' => 'User not found'], 404);
             }
+
+            if (now()->greaterThan($user->otp_expires_at)) { // Check if OTP is expired
+                return response()->json(['message' => 'OTP has expired'], 401);
+            }
+
+            if ($request->otp_entered != $user->otp_generated) {
+                return response()->json(['message' => 'Invalid OTP'], 401);
+            }
+
+            // OTP is valid, generate token and return success response
+            $token = $user->createToken('API Token')->plainTextToken;
+
+            return response()->json([
+                'message' => 'Login successful',
+                'token' => $token,
+                'user' => $user,
+            ]);
         } catch (\Throwable $th) {
-            // Catch other errors
             return response()->json([
                 'status' => false,
-                'message' => $th->getMessage()
+                'message' => $th->getMessage(),
             ], 500);
         }
     }

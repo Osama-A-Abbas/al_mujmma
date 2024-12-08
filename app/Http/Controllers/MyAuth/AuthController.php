@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use App\Services\General\Auth\LoginService;
 use App\Services\General\Auth\LogoutService;
 use App\Services\General\OTP\OtpService;
+use App\Http\Requests\Auth\LoginRequest;
 class AuthController extends Controller
 {
 
@@ -37,7 +38,7 @@ class AuthController extends Controller
         return $this->registerService->register($request);
     }
 
-    public function login(Request $request)
+    public function login(LoginRequest $request)
     {
         return $this->loginService->login($request);
     }

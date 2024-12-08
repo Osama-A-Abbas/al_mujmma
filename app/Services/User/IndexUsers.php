@@ -11,6 +11,6 @@ class IndexUsers
     {
         $users = User::paginate(10);
 
-        return UserIndexResource::collection($users);
+        return UserIndexResource::collection($users); // when receiving multiple resources, use collection
     }
 }
