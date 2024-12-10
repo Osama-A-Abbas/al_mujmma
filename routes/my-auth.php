@@ -3,7 +3,8 @@ use App\Http\Controllers\MyAuth\AuthController;
 use Illuminate\Support\Facades\Route;
 
 
-Route::post('/register', [AuthController::class, 'store']);
+//Route::post('/register', [AuthController::class, 'store']); //rate limiter not applied
+Route::post('/register', [AuthController::class, 'store'])->middleware('throttle:register'); // rate limiter applied
 
 
 //Route::post('/login', [AuthController::class, 'login']); // rate limiter not applied

@@ -37,6 +37,10 @@ class RouteServiceProvider extends ServiceProvider
     {
         Log::info('Configuring rate limiter...');
 
+        RateLimiter::for('register', function (Request $request) {
+            return Limit::perMinute(5)->by($request->ip());
+        });
+
         RateLimiter::for('verifyOtp', function (Request $request) {
             return Limit::perMinute(5)->by($request->ip());
         });

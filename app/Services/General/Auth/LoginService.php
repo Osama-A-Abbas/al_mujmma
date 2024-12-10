@@ -31,7 +31,9 @@ class LoginService
         $user = Auth::user();
 
         // Revoke all existing tokens
-        $user->tokens()->delete();
+        $user->tokens()->delete();  // this line solves the multiple token issue /// NO ERROR HERE!! only VScode issue
+
+        // Generate OTP and set expiration time and save them in the users_table
         $this->otpService->generateAndSaveOtpForLogin($user);
 
         // Return user data and OTP details

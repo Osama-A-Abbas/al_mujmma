@@ -23,7 +23,7 @@ class OtpService
      */
     public function generateOtpExpiry(): \DateTime
     {
-        return now()->addMinutes(10); // OTP expires in 10 minutes
+        return now()->addMinutes(5); // OTP expires in 10 minutes
     }
 
     /**
@@ -81,7 +81,7 @@ class OtpService
             }
 
             // Revoke all existing tokens
-             $user->tokens()->delete();
+            $user->tokens()->delete(); // this line solves the multiple token issue
 
             // OTP is valid, generate token and return success response
             $token = $user->createToken('API Token')->plainTextToken;
