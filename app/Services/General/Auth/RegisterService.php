@@ -39,12 +39,12 @@ class RegisterService
             $user = $this->createUser->execute($request);
 
             // Generate OTP and set expiration time using OtpService class
-            $this->otpService->setOtpForUser($user);
+            $this->otpService->setOtpForUserWithoutSaving($user);
 
             if (!$user->save()) {
                 throw new Exception('Failed to save user');
             }
-            
+
             // Handle additional Registration info for different user types
             if ($request->user_type_id == 2) {
                 $this->createCollector->execute($user, $request);

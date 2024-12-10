@@ -4,7 +4,7 @@ namespace App\Services\General\UserStatus;
 
 use App\Models\User;
 
-// THIS class is used in UserObserver to set default user status while a use is being created (creating event)
+// THIS class is used in UserObserver to set default user status while a user is being created (creating event)
 class SetDefaultUserStatus
 {
 // ACTION CLASS which contains only 1 method called execute which does a specific action or logic
