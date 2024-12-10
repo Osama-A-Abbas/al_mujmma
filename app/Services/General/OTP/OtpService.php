@@ -86,6 +86,7 @@ class OtpService
             // OTP is valid, generate token and return success response
             $token = $user->createToken('API Token')->plainTextToken;
 
+            
             return response()->json([
                 'message' => 'Login successful',
                 'token' => $token,
