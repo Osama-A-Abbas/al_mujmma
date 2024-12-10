@@ -18,7 +18,7 @@ class OtpService
 
     /**
      * Set the OTP expiry time (default: 10 minutes).
-     * 
+     *
      * @return \DateTime
      */
     public function generateOtpExpiry(): \DateTime
@@ -28,7 +28,7 @@ class OtpService
 
     /**
      * Set OTP for user without saving it to the database.
-     * 
+     *
      * @param User $user
      * @return User
      */
@@ -42,7 +42,7 @@ class OtpService
 
     /**
      * Generate and save OTP for login, and dispatch email to the user.
-     * 
+     *
      * @param User $user
      * @return User
      */
@@ -59,11 +59,11 @@ class OtpService
 
      /**
      * Verify OTP entered by the user.
-     * 
+     *
      * @param Request $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function verifyOtp(VerifyOtpRequest $request) // check to remove OTP after verifying 
+    public function verifyOtp(VerifyOtpRequest $request) // check to remove OTP after verifying
     {
         try {
             $user = User::where('email', $request->email)->first();
@@ -96,22 +96,3 @@ class OtpService
         }
     }
 }
-
-    // public function verifyOtp(User $user, Request $request)
-    // {
-
-    //     if($request->otp_entered ==  $user->otp_generated && $user->email == $request->email){
-
-    //         $token = $user->createToken('API Token')->plainTextToken;
-
-    //         return response()->json([
-    //             'message' => 'Login successful',
-    //             'token' => $token,
-    //             'user' => $user,
-    //         ]);
-    //     }else{
-    //         return response()->json([
-    //             'message' => 'Invalid OTP',
-    //         ]);
-    //     }
-    // }

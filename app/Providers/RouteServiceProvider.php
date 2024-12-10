@@ -32,8 +32,8 @@ class RouteServiceProvider extends ServiceProvider
         // Booted phase: Executed after the provider has been fully booted
         $this->app->booted(function () {
             // Rate limiter or other post-bootstrap actions
-            RateLimiter::for('verifyOtp', function (VerifyOtpRequest $request) {
-                return Limit::perMinute(2)->by($request->ip());
+            RateLimiter::for('verifyOtp', function (Request $request) {
+                return Limit::perMinute(1)->by($request->ip());
             });
         });
     }
