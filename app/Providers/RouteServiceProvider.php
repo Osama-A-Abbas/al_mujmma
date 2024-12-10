@@ -2,39 +2,50 @@
 
 namespace App\Providers;
 
-use App\Http\Requests\Auth\VerifyOtpRequest;
-use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Log;
 
 class RouteServiceProvider extends ServiceProvider
 {
+
+    public function boot()
+    {
+        $this->configureRateLimiting();
+
+        // Other route definitions...
+        Route::middleware('api')
+            ->prefix('api')
+            ->group(base_path('routes/api.php'));
+    }
+
     /**
      * Register services.
      */
     public function register(): void
     {
-        // Register any additional services if necessary
+        //
     }
 
     /**
-     * Bootstrap services.
+     * Configure rate limiting.
      */
-    public function boot()
+    protected function configureRateLimiting(): void
     {
-        // Booting phase: Executed before the provider is fully booted
-        $this->app->booting(function () {
-            // Can perform actions before booting
-            logger('Booting the service provider');
+        Log::info('Configuring rate limiter...');
+
+        RateLimiter::for('verifyOtp', function (Request $request) {
+            return Limit::perMinute(5)->by($request->ip());
         });
 
-        // Booted phase: Executed after the provider has been fully booted
-        $this->app->booted(function () {
-            // Rate limiter or other post-bootstrap actions
-            RateLimiter::for('verifyOtp', function (Request $request) {
-                return Limit::perMinute(1)->by($request->ip());
-            });
+        RateLimiter::for('login', function (Request $request) {
+            return Limit::perMinute(5)->by($request->ip());
         });
+
+        Log::info('Rate limiter configured successfully.');
     }
+
 }

@@ -22,14 +22,19 @@ class LoginService
     public function login(LoginRequest $request)
     {
 
+        // Attempt authentication
         if (!Auth::attempt($request->validated())) { // the validated function will applay the rules defined in the LoginRequest, if you pass the request directly *IT WONT WORK!!*
             return response()->json(['message' => 'Invalid credentials'], 401);
         }
 
+        // Get the authenticated user
         $user = Auth::user();
 
+        // Revoke all existing tokens
+        $user->tokens()->delete();
         $this->otpService->generateAndSaveOtpForLogin($user);
 
+        // Return user data and OTP details
         return new UserOtpResource($user);
     }
 }

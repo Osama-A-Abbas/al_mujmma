@@ -61,7 +61,7 @@ class RegisterUserRequest extends FormRequest
                 'regex:/[0-9]/',       // Number
                 'regex:/[@$!%*?&#]/',  // Special char
             ],
-            'user_type_id' => 'required|exists:user_types,id',
+            'user_type_id' => 'required|exists:user_types,id|digits:1',
             'status_id' => 'nullable|exists:statuses,id',
         ];
     }

@@ -80,6 +80,9 @@ class OtpService
                 return response()->json(['message' => 'Invalid OTP'], 401); // 401 for invalid OTP
             }
 
+            // Revoke all existing tokens
+             $user->tokens()->delete();
+
             // OTP is valid, generate token and return success response
             $token = $user->createToken('API Token')->plainTextToken;
 

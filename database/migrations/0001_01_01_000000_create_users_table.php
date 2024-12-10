@@ -24,9 +24,9 @@ return new class extends Migration
             $table->timestamp('otp_expires_at')->nullable();
             $table->rememberToken();
             $table->timestamps();
-            //FK: user_type_id  ✔✔
-            //FK: wallet_id    XX
-            //FK: status_id   ✔✔
+            //FK: user_type_id  ✔✔ //added in later migration!
+            //FK: wallet_id    XX  //WILL BE added in later migration!!
+            //FK: status_id   ✔✔  //added in later migration!
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
