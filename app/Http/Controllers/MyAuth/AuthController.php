@@ -11,6 +11,8 @@ use App\Services\General\Auth\LoginService;
 use App\Services\General\Auth\LogoutService;
 use App\Services\General\OTP\OtpService;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Requests\Auth\VerifyOtpRequest;
+
 class AuthController extends Controller
 {
 
@@ -48,7 +50,7 @@ class AuthController extends Controller
         return $this->logoutService->logout($request);
     }
 
-    public function verifyOtp(Request $request)
+    public function verifyOtp(VerifyOtpRequest $request)
     {
         return $this->otpService->verifyOtp($request);
     }

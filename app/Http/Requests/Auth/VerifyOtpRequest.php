@@ -1,5 +1,5 @@
 <?php
-
+// App\Http\Requests\Auth\VerifyOtpRequest;
 namespace App\Http\Requests\Auth;
 
 use Illuminate\Foundation\Http\FormRequest;
@@ -32,12 +32,12 @@ class VerifyOtpRequest extends FormRequest
 public function messages(): array
     {
         return [
-            'email.required' => 'Email is required for registration.',
-            'email.email' => 'A valid email address is required.',
-            'email.exists' => 'The email must be registered first to Login.',
-            'otp_entered.required' => 'OTP is required.',
-            'otp_entered.numeric' => 'OTP must be numeric.',
-            'otp_entered.digits' => 'OTP must be 4 digits.',
+            'email.required' => 'The email field is required for OTP verification.',
+            'email.email' => 'Please provide a valid email address.',
+            'email.exists' => 'This email address is not registered. Please check or register first.',
+            'otp_entered.required' => 'OTP is required to proceed with login.',
+            'otp_entered.numeric' => 'OTP should be numeric.',
+            'otp_entered.digits' => 'OTP must be exactly 4 digits.',
         ];
     }
 }
