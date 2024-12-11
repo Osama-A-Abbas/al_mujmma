@@ -3,16 +3,22 @@
 namespace App\Http\Controllers\Users;
 
 use App\Http\Controllers\Controller;
+use App\Services\Collector\IndexCollector;
 use Illuminate\Http\Request;
 
 class CollectorController extends Controller
 {
+    protected $indexCollector;
+    public function __construct(IndexCollector $indexCollector)
+    {
+        $this->indexCollector = $indexCollector;
+    }
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        //
+        return $this->indexCollector->execute();
     }
 
     /**

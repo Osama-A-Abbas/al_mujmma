@@ -53,15 +53,15 @@ class CreateCollector
      */
     private function createCollector(User $user, RegisterUserRequest $request): Collector
     {
-        $collector = new Collector([
-            'user_id' => $user->id,
-            'date_of_birth' => $request->date_of_birth,
+        $collector = new Collector([  // 1- Create a new instance of the Collector model and save it in the varible $collector
+            'user_id' => $user->id,   //2- the $user is passed from the previous function, and here we take that specific user's id and store it in the FK user_id in the collectors_table
+            'date_of_birth' => $request->date_of_birth, // 3- get the other info from the request...
             'identification_number' => $request->identification_number,
         ]);
 
-        $collector->save();
+        $collector->save(); // save this collector
 
-        return $collector;
+        return $collector;  // return this collector in which we have just saved
     }
 
     /**
@@ -77,7 +77,7 @@ class CreateCollector
             'identification_card_document' => 'identification_cards',
             'work_prove_document' => 'work_proves',
         ];
-
+        //loop through the file mappings, and use the handleFileUpload method to deal with the actual upload
         foreach ($fileMappings as $fileKey => $directory) {
             $this->handleFileUpload($collector, $request, $fileKey, $directory);
         }

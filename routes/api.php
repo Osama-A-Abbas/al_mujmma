@@ -15,4 +15,5 @@ require __DIR__.'/my-auth.php';
 
 require __DIR__.'/Users/user-routes.php';
 
+require __DIR__.'/Users/collector-routes.php';
 
