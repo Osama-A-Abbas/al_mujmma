@@ -87,9 +87,10 @@ class OtpService
             // OTP is valid, generate token and return success response
             $token = $user->createToken('API Token')->plainTextToken;
 
-              // Start session and store user data
-                Session::put('user_id', $user->id); // Storing the user ID
-                Session::put('user_type_id', $user->user_type_id); // Storing the user_type_id or other necessary data if applicable
+                // Start session and store user data
+                // Session::put('user_id', $user->id); // Storing the user ID
+                // Session::put('user_type_id', $user->user_type_id); // Storing the user_type_id or other necessary data if applicable
+                //Log::info('Configuring rate limiter...');
 
 
             return response()->json([
@@ -97,6 +98,7 @@ class OtpService
                 'token' => $token,
                 'user' => $user,
             ]);
+
         } catch (\Throwable $th) {
             return response()->json([
                 'status' => false,

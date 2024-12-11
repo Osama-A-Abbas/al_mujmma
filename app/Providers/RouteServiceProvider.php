@@ -35,7 +35,9 @@ class RouteServiceProvider extends ServiceProvider
      */
     protected function configureRateLimiting(): void
     {
-        Log::info('Configuring rate limiter...');
+        // Logs show useful information. when running the command tail * -f storage/logs/laravel.log *
+        // uncomment them if any issue appears with the rate limiter.
+        //Log::info('Configuring rate limiter...');
 
         RateLimiter::for('register', function (Request $request) {
             return Limit::perMinute(5)->by($request->ip());
@@ -49,7 +51,7 @@ class RouteServiceProvider extends ServiceProvider
             return Limit::perMinute(5)->by($request->ip());
         });
 
-        Log::info('Rate limiter configured successfully.');
+        //Log::info('Rate limiter configured successfully.');
     }
 
 }

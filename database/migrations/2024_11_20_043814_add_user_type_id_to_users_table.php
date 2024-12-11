@@ -15,7 +15,6 @@ return new class extends Migration
             $table->unsignedBigInteger('user_type_id')->nullable(); // the id of the type - to know what is the user -
             $table->foreign('user_type_id')->references('id')->on('user_types');
             $table->index('user_type_id'); // Adds an index manually for performance.
-
         });
     }
 

@@ -62,7 +62,7 @@ class RegisterUserRequest extends FormRequest
                 'regex:/[@$!%*?&#]/',  // Special char
             ],
             'user_type_id' => 'required|exists:user_types,id|digits:1',
-            'status_id' => 'nullable|exists:statuses,id',
+            'status_id' => 'nullable|in:1,2,3,4',
         ];
     }
 
@@ -163,6 +163,7 @@ class RegisterUserRequest extends FormRequest
             'email.required' => 'Email is required for registration.',
             'email.email' => 'A valid email address is required.',
             'email.unique' => 'This email is already registered.',
+            
             'phone.required' => 'Phone number is required.',
             'phone.digits' => 'Phone number must be exactly 10 digits.',
             'phone.regex' => 'Phone number must be in international format (e.g., 9661234567).',
@@ -170,11 +171,15 @@ class RegisterUserRequest extends FormRequest
             'password.required' => 'Password is required.',
             'password.min' => 'Password must be at least 8 characters.',
             'password.max' => 'Password must not exceed 24 characters.',
-            'status_id.exists' => 'Status does not exist.',
+
+            'status_id.in' => 'Invalid User status.',
+
             'user_type_id.required' => 'User type is required.',
             'user_type_id.exists' => 'The selected user type is invalid.',
+
             'date_of_birth.required' => 'Date of birth is required for collectors.',
             'date_of_birth.date' => 'Date of birth must be a valid date.',
+
             'identification_number.required' => 'Identification number is required.',
             'identification_number.digits' => 'Identification number must be exactly 10 digits.',
             'identification_number.starts_with' => 'Identification number must start with 1 or 2.',
@@ -182,6 +187,7 @@ class RegisterUserRequest extends FormRequest
             'identification_number.required' => 'Identification number must start with 1 or 2.',
             'market_name.required' => 'Market name is required.',
             'market_branch.required' => 'Market branch is required.',
+
             'commercial_register_number.required' => 'Commercial register number is required.',
             'commercial_register_number.digits' => 'Commercial register number must be exactly 10 digits.',
             'commercial_register_number.starts_with' => 'Commercial register number must start with 700.',
@@ -189,8 +195,8 @@ class RegisterUserRequest extends FormRequest
             'commercial_register_number.unique' => 'Commercial register number must be unique.',
             'commercial_register_document.required' => 'Commercial register document is required.',
             'commercial_register_document.mimes' => 'Commercial register document must be a PDF, JPG, JPEG, or PNG file.',
-
             'commercial_register_document.max' => 'Commercial register document size must not exceed 2MB.',
+
             'market_logo.required' => 'Market logo is required.',
             'market_logo.mimes' => 'Market logo must be a JPG or PNG file.',
             'market_logo.max' => 'Market logo size must not exceed 1MB.',
