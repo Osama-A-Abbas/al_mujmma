@@ -62,7 +62,7 @@ class RegisterUserRequest extends FormRequest
                 'regex:/[@$!%*?&#]/',  // Special char
             ],
             'user_type_id' => 'required|exists:user_types,id|digits:1',
-            'status_id' => 'nullable|in:1,2,3,4',
+            'status_id' => 'nullable|in:1,2,3',
         ];
     }
 
@@ -163,7 +163,7 @@ class RegisterUserRequest extends FormRequest
             'email.required' => 'Email is required for registration.',
             'email.email' => 'A valid email address is required.',
             'email.unique' => 'This email is already registered.',
-            
+
             'phone.required' => 'Phone number is required.',
             'phone.digits' => 'Phone number must be exactly 10 digits.',
             'phone.regex' => 'Phone number must be in international format (e.g., 9661234567).',

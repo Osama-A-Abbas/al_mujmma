@@ -3,7 +3,6 @@
 namespace App\Services\Collector;
 
 use App\Http\Resources\Collector\CollectorIndexResource;
-use App\Http\Resources\User\UserIndexResource;
 use App\Models\Collector;
 
 class IndexCollector

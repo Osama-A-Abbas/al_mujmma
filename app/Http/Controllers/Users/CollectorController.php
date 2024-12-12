@@ -3,8 +3,12 @@
 namespace App\Http\Controllers\Users;
 
 use App\Http\Controllers\Controller;
+use App\Models\Collector;
+use App\Policies\CollectorPolicy;
 use App\Services\Collector\IndexCollector;
 use Illuminate\Http\Request;
+
+
 
 class CollectorController extends Controller
 {
@@ -13,20 +17,19 @@ class CollectorController extends Controller
     {
         $this->indexCollector = $indexCollector;
     }
+
+    protected $policies = [
+        Collector::class => CollectorPolicy::class,
+    ];
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        return $this->indexCollector->execute();
-    }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
+        $this->authorize('viewAll', Collector::class); // Authorize based on the Collector model
+        return $this->indexCollector->execute();
     }
 
     /**
