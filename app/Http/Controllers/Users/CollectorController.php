@@ -21,17 +21,16 @@ class CollectorController extends Controller
         $this->indexCollector = $indexCollector;
     }
 
-    protected $policies = [
-        Collector::class => CollectorPolicy::class,
-    ];
+    // protected $policies = [
+    //     Collector::class => CollectorPolicy::class,
+    // ];
 
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-
-        $this->authorize('viewAll', Collector::class); // Authorize based on the Collector model
+        // $this->authorize('viewAll', Collector::class); // Authorize based on the Collector Policy !!IGNORE FOR NOW!!
         return $this->indexCollector->execute();
     }
 
