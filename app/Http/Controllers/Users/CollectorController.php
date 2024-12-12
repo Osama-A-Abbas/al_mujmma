@@ -6,12 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Models\Collector;
 use App\Policies\CollectorPolicy;
 use App\Services\Collector\IndexCollector;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
 
 
 class CollectorController extends Controller
 {
+    use AuthorizesRequests;
+
     protected $indexCollector;
     public function __construct(IndexCollector $indexCollector)
     {

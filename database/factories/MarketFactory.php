@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -9,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class MarketFactory extends Factory
 {
-    //protected $model = \App\Models\Market::class; // Explicitly link the Market model
+    protected $model = \App\Models\Market::class; // Explicitly link the Market model
 
     /**
      * Define the model's default state.
@@ -19,7 +20,9 @@ class MarketFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id' => \App\Models\User::factory(),
+            'user_id' => User::factory()->state([
+                'user_type_id' => 3 // this uses the User Factory class, but allow for customization to some fields
+            ]),
             'market_name' => $this->faker->company(),
             'market_branch' => $this->faker->city(),
             'market_logo' => $this->faker->imageUrl(),
