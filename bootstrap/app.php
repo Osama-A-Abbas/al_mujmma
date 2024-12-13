@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Middleware\EnsureSessionActive;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use App\Http\Middleware\Admin\AdminOnly;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -17,9 +19,12 @@ return Application::configure(basePath: dirname(__DIR__))
             \Illuminate\Routing\Middleware\ThrottleRequests::class,
         ]);
 
+        // Custome middleware are registered here ⬇
         $middleware->alias([
             'verified' => \App\Http\Middleware\EnsureEmailIsVerified::class,
             'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
+            'session.active' => EnsureSessionActive::class,
+            'admin.only' => AdminOnly::class, // AdminOnly middleware
         ]);
 
         //

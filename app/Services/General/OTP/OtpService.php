@@ -6,6 +6,7 @@ use App\Http\Requests\Auth\VerifyOtpRequest;
 use App\Jobs\Auth\SendOtpEmail;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session; // Import Session
 
 //create the functions you want to use in the controller here, then just call the functions from the controller
 class OtpService
@@ -86,12 +87,18 @@ class OtpService
             // OTP is valid, generate token and return success response
             $token = $user->createToken('API Token')->plainTextToken;
 
-            
+                // Start session and store user data
+                // Session::put('user_id', $user->id); // Storing the user ID
+                // Session::put('user_type_id', $user->user_type_id); // Storing the user_type_id or other necessary data if applicable
+                //Log::info('Configuring rate limiter...');
+
+
             return response()->json([
                 'message' => 'Login successful',
                 'token' => $token,
                 'user' => $user,
             ]);
+
         } catch (\Throwable $th) {
             return response()->json([
                 'status' => false,

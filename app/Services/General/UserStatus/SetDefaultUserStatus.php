@@ -14,7 +14,8 @@ class SetDefaultUserStatus
             1 => 1, // customer -> active
             2 => 4, // collector -> under revision
             3 => 4, // market -> under revision
-            4 => 4, // admin -> under revision
+            4 => 1,  //admin -> under revision
+        //!!ADMIN status is CHAHGED TO ACTIVE FOR TESTING!!
         ];
 
         // Default to Suspended (status_id = 2) for unrecognized user_type_id

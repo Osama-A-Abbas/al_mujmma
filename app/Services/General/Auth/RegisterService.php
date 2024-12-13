@@ -21,6 +21,16 @@ class RegisterService
     protected $createMarket;
     protected $otpService;
 
+    /**
+     * Constructor
+     *
+     * @param CreateUser $createUser
+     * @param OtpService $otpService
+     * @param CreateCollector $createCollector
+     * @param CreateMarket $createMarket
+     *
+     * @return void
+     */
     public function __construct(CreateUser $createUser, OtpService $otpService, CreateCollector $createCollector, CreateMarket $createMarket)
     {
         $this->createUser = $createUser; //ACTION CLASS
@@ -28,6 +38,20 @@ class RegisterService
         $this->createMarket = $createMarket;
         $this->otpService = $otpService;
     }
+
+
+    /**
+     * Register a new user and handle additional registration information based on user type.
+     *
+     * This function manages the registration process by creating a new user,
+     * generating an OTP, and handling specific information for collectors and markets.
+     * It ensures atomicity by using a database transaction.
+     *
+     * @param RegisterUserRequest $request The request containing the registration data.
+     * @return \Illuminate\Http\JsonResponse The response indicating success or failure of the registration process.
+     *
+     * @throws \Exception If there is an error during the registration process.
+     */
     public function register(RegisterUserRequest $request)
     {
         try {
@@ -46,10 +70,10 @@ class RegisterService
             }
 
             // Handle additional Registration info for different user types
-            if ($request->user_type_id == 2) {
+            if ($request->user_type_id == 2) { // collector registration
                 $this->createCollector->execute($user, $request);
             }
-            if ($request->user_type_id == 3) {
+            if ($request->user_type_id == 3) { // market registration
                 $this->createMarket->execute($user, $request);
             }
 

@@ -9,7 +9,11 @@ class IndexUsers
 {
     public function execute()
     {
-        $users = User::paginate(10);
+
+        // USE ONE OF THE FOLLOWING OR CREATE A SEPERATE FUNCTION FOR EACH
+        $users = User::paginate(10); // return paginated users
+
+       // $users = User::all(); // return all users
 
         return UserIndexResource::collection($users); // when receiving multiple resources, use collection
     }

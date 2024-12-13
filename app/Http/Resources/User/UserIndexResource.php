@@ -19,7 +19,7 @@ class UserIndexResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'user_id'=>$this->user_id,
+            'user_id'=>$this->id,
             'name'=>$this->name,
             'phone'=>$this->phone,
             'email'=>$this->email,
