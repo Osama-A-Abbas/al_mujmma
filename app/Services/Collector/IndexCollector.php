@@ -11,9 +11,9 @@ class IndexCollector
     {
 
         // USE ONE OF THE FOLLOWING OR CREATE A SEPERATE FUNCTION FOR EACH
-        //$collecotr = Collector::paginate(10); // return a specific number of Collectors per page
+        $collector = Collector::paginate(10); // return a specific number of Collectors per page
 
-        $collector = Collector::all(); // return all Collector in the database
+        //$collector = Collector::all(); // return all Collector in the database
 
         return CollectorIndexResource::collection($collector); // when receiving multiple resources, use collection
     }

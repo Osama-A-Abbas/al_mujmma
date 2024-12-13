@@ -12,6 +12,17 @@ Route::middleware(['auth:sanctum', 'admin.only'])->group(function () {
 });
 
 
+Route::middleware(['auth:sanctum'])->group(function () {
+    Route::get('/collector', [CollectorController::class, 'show']); // get all the collectors in the system
+
+});
+
+Route::middleware(['auth:sanctum'])->group(function () {
+    Route::get('/collector/update', [CollectorController::class, 'update']); // get all the collectors in the system
+
+});
+
+Route::get('/collector/{id}', [CollectorController::class, 'showById']);
 
 
 // Route::get('/collectors', [CollectorController::class, 'index']);

@@ -8,17 +8,22 @@ use App\Policies\CollectorPolicy;
 use App\Services\Collector\IndexCollector;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
-
+use App\Services\Collector\ShowAuthCollector;
+use App\Services\Collector\ShowCollectorById;
 
 
 class CollectorController extends Controller
 {
-    use AuthorizesRequests;
+   // use AuthorizesRequests;
 
     protected $indexCollector;
-    public function __construct(IndexCollector $indexCollector)
+    protected $showAuthCollector;
+    protected $ShowCollectorById;
+    public function __construct(IndexCollector $indexCollector, ShowAuthCollector $showAuthCollector, ShowCollectorById $ShowCollectorById)
     {
         $this->indexCollector = $indexCollector;
+        $this->showAuthCollector = $showAuthCollector;
+        $this->ShowCollectorById = $ShowCollectorById;
     }
 
     // protected $policies = [
@@ -37,10 +42,15 @@ class CollectorController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show()
     {
-        //
+        return $this->showAuthCollector->execute();
     }
+
+    public function showById(int $id)
+{
+    return $this->ShowCollectorById->execute($id);
+}
 
     /**
      * Update the specified resource in storage.

@@ -24,7 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'verified' => \App\Http\Middleware\EnsureEmailIsVerified::class,
             'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
             'session.active' => EnsureSessionActive::class,
-            'admin.only' => AdminOnly::class // AdminOnly middleware
+            'admin.only' => AdminOnly::class, // AdminOnly middleware
         ]);
 
         //
