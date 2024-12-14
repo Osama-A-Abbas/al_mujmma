@@ -18,7 +18,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
 });
 
 Route::middleware(['auth:sanctum'])->group(function () {
-    Route::get('/collector/update', [CollectorController::class, 'update']); // get all the collectors in the system
+    Route::patch('/collector/update', [CollectorController::class, 'update']); // get all the collectors in the system
 
 });
 
