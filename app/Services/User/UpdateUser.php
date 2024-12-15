@@ -11,6 +11,12 @@ use Illuminate\Support\Facades\Log;
 class UpdateUser
 {
 
+    /**
+     * Updates the user's profile information.
+     *
+     * @param UpdateUserRequest $request
+     * @return JsonResponse
+     */
     public function execute(UpdateUserRequest $request)
     {
         Log::info('Raw Request Data: ', request()->all());
@@ -18,6 +24,9 @@ class UpdateUser
         // Check if the user is authenticated
         $user = auth()->user();
 
+        if ($request->user()->id !== $user->id) {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
         if (!$user) {
             return response()->json(['message' => 'User not found.'], 404);
         }

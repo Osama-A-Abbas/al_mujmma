@@ -13,7 +13,7 @@ class UpdateUserRequest extends FormRequest
     {
         return auth()->check(); //be carful of this
         //return true;
-      // return auth()->user()->id === $this->route('user');  // Check if the logged-in user is the same as the user being updated
+       //return auth()->user()->id === $this->route('user');  // Check if the logged-in user is the same as the user being updated
 
     }
 
