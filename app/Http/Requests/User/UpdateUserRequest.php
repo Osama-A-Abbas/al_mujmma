@@ -11,9 +11,9 @@ class UpdateUserRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return auth()->check();
+        return auth()->check(); //be carful of this
         //return true;
-      // return auth()->user()->id === $this->route('user');  // Check if the logged-in user is the same as the user being updated
+       //return auth()->user()->id === $this->route('user');  // Check if the logged-in user is the same as the user being updated
 
     }
 
@@ -25,13 +25,17 @@ class UpdateUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'sometimes|required|string|max:255',// "If the field exists in the request payload, it must be non-empty and meet the validation criteria."
-            //'email' => 'sometimes|required|email|unique:users,email|max:255',
-            'email' => 'sometimes|required|email|unique:users,email,' . auth()->id() . '|max:255',
+            'name' => 'sometimes|string|max:255',
 
-            'phone' => 'sometimes|required|string|regex:/^[1-9]\d{11}$/',
+            // Correct the unique rule with ignore
+            'email' => 'sometimes|email|max:255|unique:users,email,' . $this->user()->id,
+
+            // Correct the regex rule
+            'phone' => ['sometimes', 'string', 'regex:/^[1-9]\d{11}$/'],
+
+            // Optional: Uncomment for password
             'password' => [
-                'sometimes|required',
+                'sometimes',
                 'string',
                 'min:8',
                 'max:24',

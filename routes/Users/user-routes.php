@@ -11,7 +11,7 @@ Route::middleware(['auth:sanctum',  'admin.only'])->group(function () {
 });
 
 Route::middleware(['auth:sanctum'])->group(function () {
-    Route::patch('/user/update', [UserController::class, 'update']);
+    Route::put('/user/update', [UserController::class, 'update']);
 
 });
 
