@@ -13,6 +13,8 @@ use App\Services\Collector\ShowCollectorById;
 use App\Services\Collector\UpdateCollector;
 use App\Http\Requests\Auth\BaseUpdateRequest;
 
+
+use App\Services\Collector\DeleteCollector;
 class CollectorController extends Controller
 {
    // use AuthorizesRequests;
@@ -21,12 +23,16 @@ class CollectorController extends Controller
     protected $showAuthCollector;
     protected $showCollectorById;
     protected $updateCollector;
-    public function __construct(IndexCollector $indexCollector, ShowAuthCollector $showAuthCollector, ShowCollectorById $showCollectorById, UpdateCollector $updateCollector)
+    protected $deleteCollector;
+
+    public function __construct(IndexCollector $indexCollector, ShowAuthCollector $showAuthCollector,
+     ShowCollectorById $showCollectorById, UpdateCollector $updateCollector, DeleteCollector $deleteCollector)
     {
         $this->indexCollector = $indexCollector;
         $this->showAuthCollector = $showAuthCollector;
         $this->showCollectorById = $showCollectorById;
         $this->updateCollector = $updateCollector;
+        $this->deleteCollector = $deleteCollector;
     }
 
     // protected $policies = [
@@ -66,8 +72,8 @@ class CollectorController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(int $id)
     {
-        //
+        return $this->deleteCollector->execute($id);
     }
 }

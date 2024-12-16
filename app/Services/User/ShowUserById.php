@@ -1,32 +1,32 @@
 <?php
-// App\Services\Collector\ShowCollectorById;
+// App\Services\Collector\ShowUserById;
 
 namespace App\Services\Collector;
 
-use App\Http\Resources\Collector\CollectorIndexResource;
-use App\Models\Collector;
+use App\Http\Resources\User\UserIndexResource;
+use App\Models\User;
 use App\Services\General\Auth\ValidateId;
 
 // a general method that will be used to show a collector by id
-class ShowCollectorById
+class ShowUserById
 {
     public function execute(int $id)
     {
         //made the function static because it doesn't depend on a state, thus it could be called like this
-        $validationResponse = ValidateId::validateCollectorId($id);
+        $validationResponse = ValidateId::validateUserId($id);
 
         if ($validationResponse) {
             return $validationResponse;
         }
 
-        $collector = Collector::findOrFail($id);
+        $user = User::findOrFail($id);
 
 
-        if (!$collector) {
+        if (!$user) {
             return response()->json(['message' => 'Collector not found.'], 404);
         }
 
-        return new CollectorIndexResource($collector);
+        return new UserIndexResource($user);
     }
 
 
