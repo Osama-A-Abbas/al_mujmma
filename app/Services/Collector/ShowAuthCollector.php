@@ -8,7 +8,7 @@ use App\Models\Collector;
 
 // show the authentacted collectror, the collector must be logged in to use this function
 // will be used to return private data, like personal profile data, full data of the collector
-class ShowAuthCollector
+class ShowAuthUser
 {
     public function execute()
     {
