@@ -78,4 +78,9 @@ class UserController extends Controller
     {
         return $this->deleteUser->execute($id);
     }
+
+    // public function destroyAuthUser()
+    // {
+    //     return $this->deleteUser->deleteAuthUser();
+    // }
 }

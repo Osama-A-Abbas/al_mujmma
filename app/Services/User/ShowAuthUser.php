@@ -5,8 +5,8 @@ namespace App\Services\User;
 
 use App\Http\Resources\User\UserIndexResource;
 
-// show the authentacted collectror, the collector must be logged in to use this function
-// will be used to return private data, like personal profile data, full data of the collector
+// show the authentacted user, the user must be logged in to use this function
+// will be used to return private data, like personal profile data, full data of the user
 class ShowAuthUser
 {
     public function execute()

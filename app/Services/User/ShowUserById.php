@@ -10,6 +10,12 @@ use App\Services\General\Auth\ValidateId;
 // a general method that will be used to show a collector by id
 class ShowUserById
 {
+/**
+ * Execute the service to show a user by ID.
+ *
+ * @param int $id The ID of the user to display.
+ * @return \Illuminate\Http\JsonResponse|UserIndexResource The user resource or an error response.
+ */
     public function execute(int $id)
     {
         //made the function static because it doesn't depend on a state, thus it could be called like this

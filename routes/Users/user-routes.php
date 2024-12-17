@@ -24,7 +24,14 @@ Route::middleware(['auth:sanctum'])->group(function () {
 });
 
 
-Route::delete('/user/delete/{id}', [UserController::class, 'destroy']);
+
+// Route::middleware(['auth:sanctum'])->group(function () {
+//     Route::delete('/user/delete', [UserController::class, 'destroy']);
+// });
+
+Route::middleware(['auth:sanctum'])->group(function () {
+    Route::delete('/user/delete/{id}', [UserController::class, 'destroy']);
+});
 
 
 // Route::middleware(['auth:sanctum', 'session.active'])->group(function () {
