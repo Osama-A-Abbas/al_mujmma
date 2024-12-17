@@ -11,9 +11,20 @@ Route::middleware(['auth:sanctum',  'admin.only'])->group(function () {
 });
 
 Route::middleware(['auth:sanctum'])->group(function () {
+    Route::get('/user', [UserController::class, 'show']);
+});
+
+Route::middleware(['auth:sanctum'])->group(function () {
+    Route::get('/user/{id}', [UserController::class, 'showById']);
+});
+
+Route::middleware(['auth:sanctum'])->group(function () {
     Route::put('/user/update', [UserController::class, 'update']);
 
 });
+
+
+Route::delete('/user/delete/{id}', [UserController::class, 'destroy']);
 
 
 // Route::middleware(['auth:sanctum', 'session.active'])->group(function () {
@@ -29,3 +40,17 @@ Route::middleware(['auth:sanctum'])->group(function () {
 // });
 
 // Route::get('/users', [UserController::class, 'index']);
+
+
+///////////////////
+// Route::middleware(['auth:sanctum'])->group(function () {
+//     Route::delete('users/{id}', function ($id) {
+
+//     });('/user/delete/{id}', [UserController::class, 'destroy']);
+
+// });
+//////////////////
+
+// Route::middleware(['auth:sanctum'])->group(function () {
+//     Route::delete('/user/delete/{id}', [UserController::class, 'destroy']);
+// });

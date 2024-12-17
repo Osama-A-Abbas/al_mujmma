@@ -1,7 +1,7 @@
 <?php
 // App\Services\Collector\ShowUserById;
 
-namespace App\Services\Collector;
+namespace App\Services\User;
 
 use App\Http\Resources\User\UserIndexResource;
 use App\Models\User;

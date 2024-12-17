@@ -7,8 +7,8 @@ use Illuminate\Http\Request;
 
 use App\Services\User\IndexUsers;
 use App\Services\User\UpdateUser;
-use App\Services\Collector\ShowAuthUser;
-use App\Services\Collector\ShowUserById;
+use App\Services\User\ShowAuthUser;
+use App\Services\User\ShowUserById;
 use App\Services\User\DeleteUser;
 
 
@@ -55,7 +55,7 @@ class UserController extends Controller
      */
     public function showById(int $id)
     {
-        return $this->showUserById->execute();
+        return $this->showUserById->execute($id);
     }
 
     /**
