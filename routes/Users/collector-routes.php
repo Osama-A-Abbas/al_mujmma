@@ -17,12 +17,16 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
 });
 
+Route::get('/collector/{id}', [CollectorController::class, 'showById']);
+
 Route::middleware(['auth:sanctum'])->group(function () {
-    Route::get('/collector/update', [CollectorController::class, 'update']); // get all the collectors in the system
+    Route::patch('/collector/update', [CollectorController::class, 'update']); // get all the collectors in the system
 
 });
 
-Route::get('/collector/{id}', [CollectorController::class, 'showById']);
+Route::middleware(['auth:sanctum'])->group(function () {
+    Route::delete('/collector/delete/{id}', [CollectorController::class, 'destroy']);
 
+});
 
 // Route::get('/collectors', [CollectorController::class, 'index']);

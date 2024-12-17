@@ -10,20 +10,29 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use App\Services\Collector\ShowAuthCollector;
 use App\Services\Collector\ShowCollectorById;
+use App\Services\Collector\UpdateCollector;
+use App\Http\Requests\Auth\BaseUpdateRequest;
 
 
+use App\Services\Collector\DeleteCollector;
 class CollectorController extends Controller
 {
    // use AuthorizesRequests;
 
     protected $indexCollector;
     protected $showAuthCollector;
-    protected $ShowCollectorById;
-    public function __construct(IndexCollector $indexCollector, ShowAuthCollector $showAuthCollector, ShowCollectorById $ShowCollectorById)
+    protected $showCollectorById;
+    protected $updateCollector;
+    protected $deleteCollector;
+
+    public function __construct(IndexCollector $indexCollector, ShowAuthCollector $showAuthCollector,
+     ShowCollectorById $showCollectorById, UpdateCollector $updateCollector, DeleteCollector $deleteCollector)
     {
         $this->indexCollector = $indexCollector;
         $this->showAuthCollector = $showAuthCollector;
-        $this->ShowCollectorById = $ShowCollectorById;
+        $this->showCollectorById = $showCollectorById;
+        $this->updateCollector = $updateCollector;
+        $this->deleteCollector = $deleteCollector;
     }
 
     // protected $policies = [
@@ -49,22 +58,22 @@ class CollectorController extends Controller
 
     public function showById(int $id)
 {
-    return $this->ShowCollectorById->execute($id);
+    return $this->showCollectorById->execute($id);
 }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(BaseUpdateRequest $request)
     {
-        //
+        return $this->updateCollector->execute($request);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(int $id)
     {
-        //
+        return $this->deleteCollector->execute($id);
     }
 }
