@@ -12,9 +12,9 @@ use App\Services\Collector\ShowAuthCollector;
 use App\Services\Collector\ShowCollectorById;
 use App\Services\Collector\UpdateCollector;
 use App\Http\Requests\Auth\BaseUpdateRequest;
-
-
+use App\Http\Requests\Collector\CollectorUpdateRequest;
 use App\Services\Collector\DeleteCollector;
+
 class CollectorController extends Controller
 {
    // use AuthorizesRequests;
@@ -64,7 +64,7 @@ class CollectorController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(BaseUpdateRequest $request)
+    public function update(CollectorUpdateRequest $request)
     {
         return $this->updateCollector->execute($request);
     }
