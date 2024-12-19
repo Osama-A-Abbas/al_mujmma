@@ -93,12 +93,7 @@ class UpdateMarket
         }
     }
 
-    /**
-     * Handle file uploads for the market.
-     *
-     * @param Market $market
-     * @param MarketUpdateRequest $request
-     */
+
     private function handleFileUploads(Market $market, MarketUpdateRequest $request): void
     {
         Log::info('Starting file upload handling for Market ID: ' . $market->id);
@@ -116,52 +111,50 @@ class UpdateMarket
         Log::info('File upload handling completed for Market ID: ' . $market->id);
     }
 
-    /**
-     * Handle a single file upload and update the market with the file path.
-     *
-     * @param Market $market
-     * @param MarketUpdateRequest $request
-     * @param string $fileKey
-     * @param string $directory
-     */
+
+
     private function handleFileUpload(Market $market, MarketUpdateRequest $request, string $fileKey, string $directory): void
     {
         if ($request->hasFile($fileKey)) {
-            $oldPath = $market->$fileKey; // Get the existing file path
-            Log::info("Processing file upload for {$fileKey}. Old path: {$oldPath}");
+            // Define the directory path
+            $dirPath = "Markets/{$directory}/{$market->id}";
 
-            // Upload the new file and store it permanently
+            // Delete all existing files in the directory
+            $this->deleteAllFilesInDirectory($dirPath);
+
+            // Generate a new unique filename
             $newFile = $request->file($fileKey);
             $filename = Str::random(20) . '_' . time() . '.' . $newFile->getClientOriginalExtension();
-            $path = "Markets/{$directory}/{$market->id}/{$filename}";
 
-            // Save the file to the `public` disk
-            Storage::disk('public')->putFileAs("Markets/{$directory}/{$market->id}", $newFile, $filename);
-
-            Log::info(ucwords(str_replace('_', ' ', $fileKey)) . " uploaded to: {$path}");
+            // Save the new file
+            Storage::disk('public')->putFileAs($dirPath, $newFile, $filename);
 
             // Update the database with the new path
-            $market->update([$fileKey => $path]);
+            $filePath = "{$dirPath}/{$filename}";
+            $market->update([$fileKey => $filePath]);
 
-            // Delete the old file if it exists
-            if ($oldPath && Storage::disk('public')->exists($oldPath)) {
-                Storage::disk('public')->delete($oldPath);
-                Log::info("Old " . str_replace('_', ' ', $fileKey) . " deleted: {$oldPath}");
-            } else {
-                Log::warning("Old file for {$fileKey} not found or already deleted: {$oldPath}");
-            }
+            Log::info(ucwords(str_replace('_', ' ', $fileKey)) . " updated: {$filePath}");
         } else {
             Log::info(ucwords(str_replace('_', ' ', $fileKey)) . ' not uploaded (optional).');
         }
     }
 
     /**
-     * Store a file in the specified directory and return the storage path.
+     * Delete all files in a directory.
      *
-     * @param \Illuminate\Http\UploadedFile $file
-     * @param string $directory
-     * @return string
+     * @param string $dirPath
      */
+    private function deleteAllFilesInDirectory(string $dirPath): void
+    {
+        $files = Storage::disk('public')->files($dirPath);
+
+        foreach ($files as $file) {
+            Storage::disk('public')->delete($file);
+            Log::info("Deleted old file: {$file}");
+        }
+    }
+
+
     private function storeFile($file, string $directory): string
     {
         $filename = Str::random(20) . '_' . time() . '.' . $file->getClientOriginalExtension();
