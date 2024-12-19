@@ -56,10 +56,32 @@ class MarketUpdateRequest extends FormRequest
 
             'commercial_register_document' => 'sometimes|file|mimes:pdf,jpg,jpeg,png|max:2048',
 
-            'market_logo' => 'sometimes|file|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'market_logo' => 'required|file|mimes:jpeg,png,jpg,gif,svg|max:2048',
 
-            'number_of_collectors' => 'sometimes|nullable|integer|min:0|max:500',
+            'number_of_collectors' => 'sometimes|integer|min:0|max:500',
 
+
+        ];
+
+    }
+
+
+    public function messages(): array
+    {
+        return [
+
+            'email.email' => 'A valid email address is required.',
+            'email.unique' => 'This email is already registered.',
+
+            'phone.regex' => 'Phone number must be in international format (e.g., 9661234567).',
+            'password.regex' => 'Password must include at least one uppercase letter, one number, and one special character.',
+            'password.min' => 'Password must be at least 8 characters.',
+            'password.max' => 'Password must not exceed 24 characters.',
+
+            'market_logo.required' => 'Market logo is required.',
+
+            'commercial_register_number.regex' => 'Identification number must start with 1 or 2 and be exactly 10 digits.',
+            'commercial_register_number.unique' => 'Identification number must be unique.',
 
         ];
     }

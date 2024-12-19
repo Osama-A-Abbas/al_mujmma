@@ -1,5 +1,5 @@
 <?php
-//App\Services\Market\UpdateMarket
+// App\Services\Market\UpdateMarket
 namespace App\Services\Market;
 
 use App\Http\Requests\Market\MarketUpdateRequest;
@@ -11,81 +11,61 @@ use Illuminate\Support\Facades\Storage;
 
 class UpdateMarket
 {
+    // Main method to execute the market update process
     public function execute(MarketUpdateRequest $request)
     {
         try {
+            // Log the start of the update process
             Log::info('Starting market update process.');
+
+            // Begin a database transaction
             DB::beginTransaction();
 
-            // Fetch the authenticated user's market
+            // Get the authenticated user's associated market record
             $market = auth()->user()->market;
 
-            // Check if the authenticated user owns the market
+            // Check if the authenticated user has permission to update the market
             if (!$market || $request->user()->id !== $market->user->id) {
+                // Log unauthorized access and return a 403 Forbidden response
                 Log::warning('Unauthorized access attempt by user ID: ' . $request->user()->id);
                 return response()->json(['message' => 'Unauthorized'], 403);
             }
 
+            // Log successful authorization
             Log::info('User authorized to update market. Market ID: ' . $market->id);
 
-            // Get validated data from the request
+            // Validate incoming data from the request
             $validatedData = $request->validated();
             Log::info('Validated data: ' . json_encode($validatedData));
 
-            // Separate `users` table fields and `markets` table fields
-            $userFields = ['name', 'email', 'phone', 'password'];
-            $marketFields = [
-                'market_name',
-                'market_branch',
-                'commercial_register_number',
-                'commercial_register_document',
-                'market_logo',
-                'number_of_collectors'
-            ];
+            // Update user fields based on the validated data
+            $this->updateUserFields($market, $validatedData);
 
-            $changesMade = false; // Flag to check if updates occurred
+            // Handle file uploads (if any) and merge the results with the validated data
+            $marketData = $this->handleFileUploads($market, $request);
+            $marketData = array_merge($marketData, $this->filterMarketFields($validatedData));
 
-            // Update `users` table fields
-            $userData = array_intersect_key($validatedData, array_flip($userFields));
-            if (!empty($userData)) {
-                if (isset($userData['password'])) {
-                    $userData['password'] = bcrypt($userData['password']); // Hash the password
-                }
-                Log::info('Updating user fields: ' . json_encode($userData));
-                $market->user->update($userData);
-                $changesMade = true;
-            }
-
-            // Handle file uploads before updating market data
-            $this->handleFileUploads($market, $request);
-
-            // Update `markets` table fields
-            $marketData = array_intersect_key($validatedData, array_flip($marketFields));
+            // If there is any data to update, proceed with updating the market record
             if (!empty($marketData)) {
                 Log::info('Updating market fields: ' . json_encode($marketData));
                 $market->update($marketData);
-                $changesMade = true;
             }
 
-            // Commit transaction after all operations
+            // Commit the transaction if everything is successful
             DB::commit();
+
+            // Log success and return a success response
             Log::info('Market update process completed successfully for Market ID: ' . $market->id);
-
-            if ($changesMade) {
-                return response()->json([
-                    'message' => 'Profile updated successfully.',
-                    'market' => $market
-                ], 200);
-            }
-
             return response()->json([
-                'message' => 'Nothing to update.',
+                'message' => 'Profile updated successfully.',
                 'market' => $market
             ], 200);
         } catch (\Exception $e) {
-            DB::rollBack(); // Roll back on error
+            // Rollback the transaction if an error occurs
+            DB::rollBack();
             Log::error('UpdateMarket Error: ' . $e->getMessage());
 
+            // Log error and return a 500 internal server error response
             return response()->json([
                 'message' => 'An error occurred while updating the profile.',
                 'error' => $e->getMessage()
@@ -93,72 +73,92 @@ class UpdateMarket
         }
     }
 
+    // Method to update the user fields such as name, email, phone, and password
+    private function updateUserFields(Market $market, array $validatedData): void
+    {
+        // Specify the user fields to be updated
+        $userFields = ['name', 'email', 'phone', 'password'];
+        // Extract relevant user data from validated input
+        $userData = array_intersect_key($validatedData, array_flip($userFields));
 
-    private function handleFileUploads(Market $market, MarketUpdateRequest $request): void
+        // If there is data to update, update the user fields
+        if (!empty($userData)) {
+            // If password is included, hash it before saving
+            if (isset($userData['password'])) {
+                $userData['password'] = bcrypt($userData['password']);
+            }
+            Log::info('Updating user fields: ' . json_encode($userData));
+            $market->user->update($userData);
+        }
+    }
+
+    // Method to handle file uploads, such as commercial register documents and market logos
+    private function handleFileUploads(Market $market, MarketUpdateRequest $request): array
     {
         Log::info('Starting file upload handling for Market ID: ' . $market->id);
 
-        // Define file key to directory mapping
+        // Define mappings for file input fields to storage directories
         $fileMappings = [
             'commercial_register_document' => 'commercial_register_document',
             'market_logo' => 'market_logo',
         ];
 
+        $updatedFields = [];
+
+        // Loop through file mappings to handle file uploads
         foreach ($fileMappings as $fileKey => $directory) {
-            $this->handleFileUpload($market, $request, $fileKey, $directory);
+            // Check if the request contains the file
+            if ($request->hasFile($fileKey)) {
+                // Define the directory path where files will be stored
+                $dirPath = "Markets/{$directory}/{$market->id}";
+
+                // Delete any existing files in the target directory
+                $this->deleteAllFilesInDirectory($dirPath);
+
+                // Store the uploaded file with a unique filename
+                $file = $request->file($fileKey);
+                $filename = Str::random(20) . '_' . time() . '.' . $file->getClientOriginalExtension();
+                $filePath = $file->storeAs($dirPath, $filename, 'public');
+
+                // Add the file path to the updated fields array
+                $updatedFields[$fileKey] = $filePath;
+                Log::info(ucwords(str_replace('_', ' ', $fileKey)) . " updated: {$filePath}");
+            } else {
+                Log::info(ucwords(str_replace('_', ' ', $fileKey)) . ' not uploaded (optional).');
+            }
         }
 
         Log::info('File upload handling completed for Market ID: ' . $market->id);
+
+        // Return the updated file paths
+        return $updatedFields;
     }
 
-
-
-    private function handleFileUpload(Market $market, MarketUpdateRequest $request, string $fileKey, string $directory): void
-    {
-        if ($request->hasFile($fileKey)) {
-            // Define the directory path
-            $dirPath = "Markets/{$directory}/{$market->id}";
-
-            // Delete all existing files in the directory
-            $this->deleteAllFilesInDirectory($dirPath);
-
-            // Generate a new unique filename
-            $newFile = $request->file($fileKey);
-            $filename = Str::random(20) . '_' . time() . '.' . $newFile->getClientOriginalExtension();
-
-            // Save the new file
-            Storage::disk('public')->putFileAs($dirPath, $newFile, $filename);
-
-            // Update the database with the new path
-            $filePath = "{$dirPath}/{$filename}";
-            $market->update([$fileKey => $filePath]);
-
-            Log::info(ucwords(str_replace('_', ' ', $fileKey)) . " updated: {$filePath}");
-        } else {
-            Log::info(ucwords(str_replace('_', ' ', $fileKey)) . ' not uploaded (optional).');
-        }
-    }
-
-    /**
-     * Delete all files in a directory.
-     *
-     * @param string $dirPath
-     */
+    // Method to delete all files in the specified directory
     private function deleteAllFilesInDirectory(string $dirPath): void
     {
+        // Retrieve all files in the specified directory
         $files = Storage::disk('public')->files($dirPath);
 
+        // Loop through the files and delete them
         foreach ($files as $file) {
             Storage::disk('public')->delete($file);
             Log::info("Deleted old file: {$file}");
         }
     }
 
-
-    private function storeFile($file, string $directory): string
+    // Method to filter and return only market-specific fields
+    private function filterMarketFields(array $validatedData): array
     {
-        $filename = Str::random(20) . '_' . time() . '.' . $file->getClientOriginalExtension();
-        Log::info("Storing file in directory: {$directory} with filename: {$filename}");
-        return $file->storeAs($directory, $filename, 'public');
+        // Define market fields to be updated
+        $marketFields = [
+            'market_name',
+            'market_branch',
+            'commercial_register_number',
+            'number_of_collectors'
+        ];
+
+        // Return only the validated fields that match the market fields
+        return array_intersect_key($validatedData, array_flip($marketFields));
     }
 }
