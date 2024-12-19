@@ -17,3 +17,4 @@ require __DIR__.'/Users/user-routes.php';
 
 require __DIR__.'/Users/collector-routes.php';
 
+require __DIR__.'/Users/market-routes.php';

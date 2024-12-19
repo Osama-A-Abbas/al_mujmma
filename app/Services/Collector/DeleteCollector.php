@@ -29,7 +29,7 @@ class DeleteCollector
 
         // Add user information if related user exists
         if ($collector->user) {
-            $collectorInfo['user'] = $collector->user->only(['id', 'email', 'name']);
+            $collectorInfo['user'] = $collector->user->only(['id', 'email', 'name', 'user_type_id']);
             // Delete the related user
             $collector->user->delete();
         }
@@ -40,7 +40,7 @@ class DeleteCollector
         // Return the collector information
         return [
             'authorized' => true,
-            'deleted_collector_info' => $collectorInfo,
+            'the_deleted_collector_info' => $collectorInfo,
             'delete_by' => $authUser->only(['id', 'name', 'email', 'user_type_id', 'status_id']),
         ];
     }
