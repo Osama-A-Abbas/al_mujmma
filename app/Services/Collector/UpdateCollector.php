@@ -11,6 +11,13 @@ use Illuminate\Support\Facades\Storage;
 
 class UpdateCollector
 {
+        /**
+         * Update the authenticated user's collector.
+         *
+         * @param CollectorUpdateRequest $request The request containing the collector update data.
+         *
+         * @return \Illuminate\Http\JsonResponse
+         */
     public function execute(CollectorUpdateRequest $request)
     {
         try {
