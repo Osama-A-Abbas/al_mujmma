@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\ProductsSystem\MarketCategory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -52,4 +53,8 @@ class Market extends Model
     }
 
 
+    public function marketCategories()
+    {
+        return $this->hasMany(MarketCategory::class);
+    }
 }
