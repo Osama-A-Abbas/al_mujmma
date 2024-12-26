@@ -5,6 +5,22 @@ namespace App\Models\ProductsSystem;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
+/**
+ * The MarketSubcategory model represents subcategories within a specific
+ * category of a market. These allow for further segmentation of products
+ * or services under a `MarketCategory`.
+ *
+ * Attributes:
+ * - `name`: The name of the subcategory.
+ * - `description`: A detailed explanation of the subcategory.
+ * - `image`: A visual representation (image) for the subcategory.
+ * - `market_category_id`: Foreign key linking to the parent `MarketCategory`.
+ *
+ * Relationships:
+ * - Belongs to a `MarketCategory`.
+ * - Extends the hierarchical structure of categories within a market.
+ */
+
 class MarketSubcategory extends Model
 {
     use HasFactory;

@@ -6,6 +6,22 @@ use App\Models\Market;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
+/**
+ * The MarketCategory model represents a category specific to a particular market.
+ * Markets can customize these categories based on their preferences or modify
+ * them while still referencing a global category as a base.
+ *
+ * Attributes:
+ * - `name`: The name of the category specific to the market.
+ * - `description`: A detailed explanation of the category's offerings in the market.
+ * - `image`: A visual representation (image) for the category in the market.
+ * - `market_id`: Foreign key linking to the market owning this category.
+ * - `global_category_id`: Foreign key linking to the global category (optional).
+ *
+ * Relationships:
+ * - Belongs to a `Market`.
+ * - Optionally references a `GlobalCategory` for standardization.
+ */
 class MarketCategory extends Model
 {
     use HasFactory;
