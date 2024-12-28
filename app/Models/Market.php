@@ -2,12 +2,27 @@
 
 namespace App\Models;
 
+use App\Models\ProductsSystem\CategorySystem\MarketCategory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
+
+/**
+ * The Market model represents a unique store or retailer within the system.
+ * Each market operates independently but can utilize global categories for
+ * consistency while having the flexibility to define their own custom categories.
+ *
+ * Attributes:
+ * - `name`: The name of the market.
+ * - `location`: The physical or online location of the market.
+ * - `contact_details`: Relevant contact information for the market.
+ *
+ * Relationships:
+ * - Can have many `MarketCategory` instances.
+ */
 
 class Market extends Model
 {
@@ -52,4 +67,8 @@ class Market extends Model
     }
 
 
+    public function marketCategories()
+    {
+        return $this->hasMany(MarketCategory::class);
+    }
 }
