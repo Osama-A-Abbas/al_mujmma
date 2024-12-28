@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\ProductsSystem;
+namespace App\Http\Controllers\ProductsSystem\CategorySystem;
 
 use App\Http\Controllers\Controller;
 use App\Services\ProductsSystem\GlobalCategory\IndexGlobalCategory;

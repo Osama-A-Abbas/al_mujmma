@@ -1,5 +1,5 @@
 <?php
-use App\Http\Controllers\ProductsSystem\GlobalCategoryController;
+use App\Http\Controllers\ProductsSystem\CategorySystem\GlobalCategoryController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\EnsureSessionActive;
 
