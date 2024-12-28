@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Models\ProductsSystem\GlobalCategory;
+use App\Models\ProductsSystem\CategorySystem\GlobalCategory;
 
 
 class GlobalCategorySeeder extends Seeder

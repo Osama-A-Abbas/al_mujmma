@@ -1,11 +1,10 @@
 <?php
-namespace App\Services\ProductsSystem\MarketCategory;
+namespace App\Services\ProductsSystem\CategorySystem\GlobalCategory;
 
-use App\Models\ProductsSystem\GlobalCategory;
-use App\Models\ProductsSystem\MarketCategory;
+use App\Models\ProductsSystem\CategorySystem\GlobalCategory;
 use Illuminate\Support\Facades\Log;
 
-class CreateMarketCategory
+class CreateGlobalCategory
 {
     public function execute($request)
     {

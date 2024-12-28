@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Services\ProductsSystem\GlobalCategory;
+namespace App\Services\ProductsSystem\CategorySystem\GlobalCategory;
 
 use App\Http\Requests\ProductsSystem\GlobalCategory\UpdateGlobalCategoryRequest;
-use App\Models\ProductsSystem\GlobalCategory;
+use App\Models\ProductsSystem\CategorySystem\GlobalCategory;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;

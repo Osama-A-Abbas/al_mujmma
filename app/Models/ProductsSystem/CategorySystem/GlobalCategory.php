@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Models\ProductsSystem;
+namespace App\Models\ProductsSystem\CategorySystem;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\ProductsSystem\MarketCategory;
+use App\Models\ProductsSystem\CategorySystem\MarketCategory;
 /**
  * The GlobalCategory model represents the globally available categories
  * that can be referenced by markets. These categories are consistent

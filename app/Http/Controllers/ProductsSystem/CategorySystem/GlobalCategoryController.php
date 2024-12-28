@@ -3,13 +3,14 @@
 namespace App\Http\Controllers\ProductsSystem\CategorySystem;
 
 use App\Http\Controllers\Controller;
-use App\Services\ProductsSystem\GlobalCategory\IndexGlobalCategory;
-use App\Services\ProductsSystem\GlobalCategory\ShowGlobalCategoryById;
-use App\Services\ProductsSystem\GlobalCategory\CreateGlobalCategory;
-use App\Services\ProductsSystem\GlobalCategory\DeleteGlobalCategory;
+
+use App\Services\ProductsSystem\CategorySystem\GlobalCategory\IndexGlobalCategory;
+use App\Services\ProductsSystem\CategorySystem\GlobalCategory\ShowGlobalCategoryById;
+use App\Services\ProductsSystem\CategorySystem\GlobalCategory\CreateGlobalCategory;
+use App\Services\ProductsSystem\CategorySystem\GlobalCategory\DeleteGlobalCategory;
+use App\Services\ProductsSystem\CategorySystem\GlobalCategory\UpdateGlobalCategory;
 
 use App\Http\Requests\ProductsSystem\GlobalCategory\CreateGlobalCategoryRequest;
-use App\Services\ProductsSystem\GlobalCategory\UpdateGlobalCategory;
 use App\Http\Requests\ProductsSystem\GlobalCategory\UpdateGlobalCategoryRequest;
 
 class GlobalCategoryController extends Controller
@@ -20,6 +21,8 @@ class GlobalCategoryController extends Controller
     protected $createGlobalCategory;
     protected $deleteGlobalCategory;
     protected $updateGlobalCategory;
+
+
     public function __construct(IndexGlobalCategory $indexGlobalCategory, ShowGlobalCategoryById $showGlobalCategoryById,
     CreateGlobalCategory $createGlobalCategory, DeleteGlobalCategory $deleteGlobalCategory
     ,UpdateGlobalCategory $updateGlobalCategory)

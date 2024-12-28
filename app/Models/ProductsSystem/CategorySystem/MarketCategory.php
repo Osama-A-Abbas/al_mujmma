@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Models\ProductsSystem;
+namespace App\Models\ProductsSystem\CategorySystem;
 
 use App\Models\Market;
-use App\Models\ProductsSystem\MarketSubcategory;
+use App\Models\ProductsSystem\CategorySystem\MarketSubcategory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
@@ -33,9 +33,9 @@ class MarketCategory extends Model
     protected $fillable = [
         'market_id',
         'global_category_id',
-        'custom_name',
-        'custom_description',
-        'custom_image',
+        'name',
+        'description',
+        'image',
         'is_active',
     ];
 
@@ -51,7 +51,7 @@ class MarketCategory extends Model
         return $this->belongsTo(Market::class);
     }
 
-  
+
     public function subcategories()
     {
         return $this->hasMany(MarketSubcategory::class);

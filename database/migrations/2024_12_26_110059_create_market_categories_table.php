@@ -14,10 +14,10 @@ return new class extends Migration
         Schema::create('market_categories', function (Blueprint $table) {
             $table->id();
 
-            $table->string('custom_name')->nullable(); // Optional market-specific name
-            $table->text('custom_description')->nullable(); // Optional market-specific description
-            $table->string('custom_image')->nullable(); // Optional market-specific image
-            $table->boolean('is_active')->default(true); // Whether this category is active for the market
+            $table->string('name')->nullable(); // Optional market-specific name
+            $table->text('description')->nullable(); // Optional market-specific description
+            $table->string('image')->nullable(); // Optional market-specific image
+            $table->boolean('is_active')->default('1'); // Whether this category is active for the market
 
             $table->unsignedBigInteger('market_id');
             $table->foreign('market_id')->references('id')->on('markets')->onDelete('cascade');

@@ -1,7 +1,7 @@
 <?php
-namespace App\Services\ProductsSystem\GlobalCategory;
+namespace App\Services\ProductsSystem\CategorySystem\GlobalCategory;
 
-use App\Models\ProductsSystem\GlobalCategory;
+use App\Models\ProductsSystem\CategorySystem\GlobalCategory;
 use Illuminate\Support\Facades\Auth;
 
 class DeleteGlobalCategory

@@ -25,4 +25,6 @@ require __DIR__.'/Users/collector-routes.php';
 
 require __DIR__.'/Users/market-routes.php';
 
-require __DIR__.'/ProductsSystem/global-category-route.php';
+require __DIR__.'/ProductsSystem/CategorySystem/global-category-route.php';
+
+require __DIR__.'/ProductsSystem/CategorySystem/market-category-route.php';

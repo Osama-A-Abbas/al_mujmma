@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\ProductsSystem;
+namespace App\Models\ProductsSystem\CategorySystem;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
