@@ -21,6 +21,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * - Extends the hierarchical structure of categories within a market.
  */
 
+ // the market subcategories are also another part of the category system
+ // they belong to a specific market category and they are ALSO MANAGED BY MARKETS ‼
 class MarketSubcategory extends Model
 {
     use HasFactory;

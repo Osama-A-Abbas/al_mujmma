@@ -4,7 +4,7 @@ namespace App\Models\ProductsSystem;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-
+use App\Models\ProductsSystem\MarketCategory;
 /**
  * The GlobalCategory model represents the globally available categories
  * that can be referenced by markets. These categories are consistent
@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * - Can be associated with multiple `MarketCategory` instances.
  */
 
+ // The global categories can only be added by the admin. or manually by seeders ‼‼‼
 class GlobalCategory extends Model
 {
     use HasFactory;

@@ -3,6 +3,7 @@
 namespace App\Models\ProductsSystem;
 
 use App\Models\Market;
+use App\Models\ProductsSystem\MarketSubcategory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
@@ -22,6 +23,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * - Belongs to a `Market`.
  * - Optionally references a `GlobalCategory` for standardization.
  */
+
+ // This model represents a category specific to a market, they can be created and managed by markets
+ // and they belong to a global category for standardization ‼‼
 class MarketCategory extends Model
 {
     use HasFactory;
@@ -35,16 +39,19 @@ class MarketCategory extends Model
         'is_active',
     ];
 
+
     public function globalCategory()
     {
         return $this->belongsTo(GlobalCategory::class);
     }
+
 
     public function market()
     {
         return $this->belongsTo(Market::class);
     }
 
+  
     public function subcategories()
     {
         return $this->hasMany(MarketSubcategory::class);
