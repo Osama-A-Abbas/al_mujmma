@@ -28,7 +28,9 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             MarketSeeder::class,
             CollectorSeeder::class,
-            AdminSeeder::class
+            AdminSeeder::class,
+
+            GlobalCategorySeeder::class,
         ]);
     }
 }

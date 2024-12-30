@@ -1,13 +1,19 @@
 <?php
 
+use App\Http\Controllers\ProductsSystem\GlobalCategoryController;
 use App\Http\Controllers\RegisterUserController;
 use Illuminate\Support\Facades\Route;
 
 use Illuminate\Http\Request;
 
-Route::middleware(['auth:sanctum'])->get('/user', function (Request $request) {
-    return $request->user();
-});
+// Route::middleware(['auth:sanctum'])->get('/user', function (Request $request) {
+//     return $request->user();
+// });
+
+// Route::middleware(['auth:sanctum',  'admin.only'])->group(function () {
+//     Route::get('/global-categories', [GlobalCategoryController::class, 'index']);
+
+// });
 
 //require __DIR__.'/auth.php';
 
@@ -18,3 +24,7 @@ require __DIR__.'/Users/user-routes.php';
 require __DIR__.'/Users/collector-routes.php';
 
 require __DIR__.'/Users/market-routes.php';
+
+require __DIR__.'/ProductsSystem/CategorySystem/global-category-route.php';
+
+require __DIR__.'/ProductsSystem/CategorySystem/market-category-route.php';

@@ -29,7 +29,7 @@ class ShowUserById
 
 
         if (!$user) {
-            return response()->json(['message' => 'Collector not found.'], 404);
+            return response()->json(['message' => 'User not found.'], 404);
         }
 
         return new UserIndexResource($user);
