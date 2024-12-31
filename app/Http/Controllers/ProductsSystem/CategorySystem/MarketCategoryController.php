@@ -5,29 +5,48 @@ namespace App\Http\Controllers\ProductsSystem\CategorySystem;
 use App\Http\Controllers\Controller;
 
 use App\Services\ProductsSystem\CategorySystem\MarketCategory\CreateMarketCategory;
-
+use App\Services\ProductsSystem\CategorySystem\MarketCategory\IndexMarketCategory;
+use App\Services\ProductsSystem\CategorySystem\MarketCategory\ShowMarketCategoryById;
+use App\Services\ProductsSystem\CategorySystem\MarketCategory\ShowOneMarketCategories;
+use App\Services\ProductsSystem\CategorySystem\MarketCategory\DeleteMarketCategory;
+use App\Services\ProductsSystem\CategorySystem\MarketCategory\UpdateMarketCategory;
 
 use App\Http\Requests\ProductsSystem\MarketCategory\CreateMarketCategoryRequest;
+use App\Http\Requests\ProductsSystem\MarketCategory\UpdateMarketCategoryRequest;
+
 
 class MarketCategoryController extends Controller
 {
 
     protected $createMarketCategory;
+    protected $indexMarketCategory;
+    protected $showMarketCategoryById;
+    protected $showOneMarketCategories;
+    protected $updateMarketCategory;
+    protected $deleteMarketCategory;
 
-
-
-    public function __construct(CreateMarketCategory $createMarketCategory,
-    )
-    {
+    public function __construct(
+        CreateMarketCategory $createMarketCategory,
+        IndexMarketCategory $indexMarketCategory,
+        ShowMarketCategoryById $showMarketCategoryById,
+        ShowOneMarketCategories $showOneMarketCategories,
+        UpdateMarketCategory $updateMarketCategory,
+        DeleteMarketCategory $deleteMarketCategory
+    ) {
 
         $this->createMarketCategory = $createMarketCategory;
-     ;
+        $this->indexMarketCategory = $indexMarketCategory;
+        $this->showMarketCategoryById = $showMarketCategoryById;;
+        $this->showOneMarketCategories = $showOneMarketCategories;
+        $this->updateMarketCategory = $updateMarketCategory;
+        $this->deleteMarketCategory = $deleteMarketCategory;
+
     }
 
 
     public function index()
     {
-        //return $this->indexGlobalCategory->execute();
+        return $this->indexMarketCategory->execute();
     }
 
     public function store(CreateMarketCategoryRequest $request)
@@ -36,17 +55,22 @@ class MarketCategoryController extends Controller
     }
 
     public function showById(int $id)
-    {
-       // return $this->showGlobalCategoryById->execute($id);
+    {    // show one category given the category_id
+        return $this->showMarketCategoryById->execute($id);
     }
 
-    // public function update(UpdateGlobalCategoryRequest $request,int $id)
-    // {
-    //     return $this->updateGlobalCategory->execute($request, $id);
-    // }
+    public function showByMarketId(int $market_id)
+    {   // show one market categories given the market_id
+        return $this->showOneMarketCategories->execute($market_id);
+    }
 
-    public function destroy(int $id)
+    public function update(UpdateMarketCategoryRequest $request,int $category_id)
     {
-       // return $this->deleteGlobalCategory->execute($id);
+        return $this->updateMarketCategory->execute($request, $category_id);
+    }
+
+    public function destroy(int $category_id)
+    {
+        return $this->deleteMarketCategory->execute($category_id);
     }
 }
