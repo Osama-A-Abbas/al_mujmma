@@ -1,5 +1,5 @@
 <?php
-
+//app\Http\Resources\ProductsSystem\GlobalCategory\GlobalCategoryResource.php
 namespace App\Http\Resources\ProductsSystem\GlobalCategory;
 
 use Illuminate\Http\Request;
