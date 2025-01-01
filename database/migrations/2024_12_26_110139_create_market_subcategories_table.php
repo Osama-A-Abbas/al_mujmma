@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('name'); // Subcategory name
             $table->text('description')->nullable(); // Optional description
+            $table->string('image')->nullable(); // Optional market-specific image
+            $table->boolean('is_active')->default('1'); // Whether this category is active for the market
             $table->timestamps();
 
             $table->unsignedBigInteger('market_category_id'); // Links to market-specific category
