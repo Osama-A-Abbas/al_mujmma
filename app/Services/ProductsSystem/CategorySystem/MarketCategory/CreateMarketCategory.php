@@ -40,7 +40,9 @@ class CreateMarketCategory
 
     private function handleImageUpload($image, $id, $market_id)
     {
-        $path = 'products-system/categories/market-categories/' . $market_id .'/'. $id;
+        //$path = 'products-system/categories/market-categories/' . $market_id .'/'. $id;
+
+        $path = 'Markets/' . $market_id .'/categories/market-categories/'. $id;
         $fileName = uniqid() . '.' . $image->getClientOriginalExtension();
 
         return $image->storeAs($path, $fileName, 'public');

@@ -22,6 +22,10 @@ Route::get('/market-category/{id}', [MarketCategoryController::class, 'showById'
 
 Route::get('/one-market-categories/{id}', [MarketCategoryController::class, 'showByMarketId']);
 
+Route::middleware(['auth:sanctum',  'market.only'])->group(function () {
+    Route::get('/show-auth-market-categories', [MarketCategoryController::class, 'showAuthMarketCategories']);
+
+});
 Route::middleware(['auth:sanctum' , 'market.only'])->group(function () {
     Route::put('/update-market-category/{id}', [MarketCategoryController::class, 'update']);
 });

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('name')->nullable(); // Optional market-specific name
             $table->text('description')->nullable(); // Optional market-specific description
             $table->string('image')->nullable(); // Optional market-specific image
-            $table->boolean('is_active')->default('1'); // Whether this category is active for the market
+            $table->boolean('is_active')->default(true); // Whether this category is active for the market
 
             $table->unsignedBigInteger('market_id');
             $table->foreign('market_id')->references('id')->on('markets')->onDelete('cascade');

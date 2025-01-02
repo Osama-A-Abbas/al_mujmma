@@ -76,7 +76,7 @@ class UpdateMarketCategory
             $marketId = $marketCategories->market->id;
             $id = $marketCategories->id;
 
-            $dirPath = 'products-system/categories/market-categories/' . $marketId .'/'. $id;
+            $dirPath = 'Markets/' . $marketId .'/categories/market-categories/'. $id;
 
             // Delete old files in the directory
             $this->deleteAllFilesInDirectory($dirPath);

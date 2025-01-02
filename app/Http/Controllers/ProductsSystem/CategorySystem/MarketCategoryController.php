@@ -8,6 +8,7 @@ use App\Services\ProductsSystem\CategorySystem\MarketCategory\CreateMarketCatego
 use App\Services\ProductsSystem\CategorySystem\MarketCategory\IndexMarketCategory;
 use App\Services\ProductsSystem\CategorySystem\MarketCategory\ShowMarketCategoryById;
 use App\Services\ProductsSystem\CategorySystem\MarketCategory\ShowOneMarketCategories;
+use App\Services\ProductsSystem\CategorySystem\MarketCategory\ShowAuthMarketCategories;
 use App\Services\ProductsSystem\CategorySystem\MarketCategory\DeleteMarketCategory;
 use App\Services\ProductsSystem\CategorySystem\MarketCategory\UpdateMarketCategory;
 
@@ -24,14 +25,15 @@ class MarketCategoryController extends Controller
     protected $showOneMarketCategories;
     protected $updateMarketCategory;
     protected $deleteMarketCategory;
-
+    protected $showAuthMarketCategories;
     public function __construct(
         CreateMarketCategory $createMarketCategory,
         IndexMarketCategory $indexMarketCategory,
         ShowMarketCategoryById $showMarketCategoryById,
         ShowOneMarketCategories $showOneMarketCategories,
         UpdateMarketCategory $updateMarketCategory,
-        DeleteMarketCategory $deleteMarketCategory
+        DeleteMarketCategory $deleteMarketCategory,
+        ShowAuthMarketCategories $showAuthMarketCategories
     ) {
 
         $this->createMarketCategory = $createMarketCategory;
@@ -40,6 +42,7 @@ class MarketCategoryController extends Controller
         $this->showOneMarketCategories = $showOneMarketCategories;
         $this->updateMarketCategory = $updateMarketCategory;
         $this->deleteMarketCategory = $deleteMarketCategory;
+        $this->showAuthMarketCategories = $showAuthMarketCategories;
 
     }
 
@@ -62,6 +65,11 @@ class MarketCategoryController extends Controller
     public function showByMarketId(int $market_id)
     {   // show one market categories given the market_id
         return $this->showOneMarketCategories->execute($market_id);
+    }
+
+    public function showAuthMarketCategories()
+    {   // show the categories of the authetnacted (logged in with token ) market
+        return $this->showAuthMarketCategories->execute();
     }
 
     public function update(UpdateMarketCategoryRequest $request,int $category_id)

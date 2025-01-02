@@ -32,7 +32,9 @@ class CreateGlobalCategory
 
     private function handleImageUpload($image, $id)
     {
-        $path = 'products-system/categories/global-categories/' . $id;
+        // $path = 'products-system/categories/global-categories/' . $id;
+
+        $path = 'global-categories/' . $id;
         $fileName = uniqid() . '.' . $image->getClientOriginalExtension();
 
         return $image->storeAs($path, $fileName, 'public');
