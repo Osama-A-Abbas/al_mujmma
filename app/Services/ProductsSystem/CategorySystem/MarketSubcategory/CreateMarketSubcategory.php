@@ -1,9 +1,8 @@
 <?php
+// use App\Services\ProductsSystem\CategorySystem\MarketSubcategory\CreateMarketSubcategory;
 namespace App\Services\ProductsSystem\CategorySystem\MarketSubcategory;
 
 use App\Models\ProductsSystem\CategorySystem\MarketSubcategory;
-use App\Models\ProductsSystem\CategorySystem\MarketCategory;
-use App\Models\Market;
 
 use Illuminate\Support\Facades\Log;
 
@@ -15,6 +14,7 @@ class CreateMarketSubcategory
 
         $marketSubcategory = new MarketSubcategory;
 
+        
         //$marketSubcategory->market_id = $market->id; // get the market_id from the authenticated user which must be a market (check done in middleware)
         $marketSubcategory->market_category_id = $request->market_category_id;
         $marketSubcategory->name = $request->name;
@@ -40,7 +40,10 @@ class CreateMarketSubcategory
 
     private function handleImageUpload($image, $id, $market_id)
     {
-        $path = 'products-system/categories/market-sub-categories/' . $market_id .'/'. $id;
+        //$path = 'products-system/categories/market-sub-categories/' . $market_id .'/'. $id;
+
+        $path = 'Markets/' . $market_id .'/categories/market-subcategories/'. $id;
+
         $fileName = uniqid() . '.' . $image->getClientOriginalExtension();
 
         return $image->storeAs($path, $fileName, 'public');

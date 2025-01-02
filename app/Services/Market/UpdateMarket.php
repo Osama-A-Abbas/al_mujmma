@@ -110,7 +110,7 @@ class UpdateMarket
             // Check if the request contains the file
             if ($request->hasFile($fileKey)) {
                 // Define the directory path where files will be stored
-                $dirPath = "Markets/{$directory}/{$market->id}";
+                $dirPath = "Markets/{$market->id}/{$directory}";
 
                 // Delete any existing files in the target directory
                 $this->deleteAllFilesInDirectory($dirPath);

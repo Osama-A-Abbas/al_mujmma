@@ -84,7 +84,7 @@ class CreateMarket
         ];
 
         foreach ($fileMappings as $fileKey => $directory) {
-            $this->handleFileUpload($market, $request, $fileKey, "Markets/{$directory}/{$market->id}");
+            $this->handleFileUpload($market, $request, $fileKey, "Markets/{$market->id}/{$directory}");
         }
     }
 

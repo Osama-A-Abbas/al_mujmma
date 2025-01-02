@@ -71,7 +71,7 @@ class UpdateGlobalCategory
         $updatedFields = [];
 
         if ($request->hasFile('image')) {
-            $dirPath = "products-system/global-categories/{$globalCategory->id}";
+            $dirPath = "global-categories/{$globalCategory->id}";
 
             // Delete old files in the directory
             $this->deleteAllFilesInDirectory($dirPath);
