@@ -58,6 +58,7 @@ class UserController extends Controller
         return $this->showUserById->execute($id);
     }
 
+    
     /**
      * Update the specified resource in storage.
      */

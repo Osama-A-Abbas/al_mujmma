@@ -51,6 +51,11 @@ class MarketController extends Controller
     {
         return $this->showMarketById->execute($id);
     }
+
+    public function showMarketsPublicInfo()
+    {
+        return $this->showMarketById->showMarketsPublicInfo();
+    }
     /**
      * Update the specified resource in storage.
      */

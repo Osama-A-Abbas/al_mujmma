@@ -19,6 +19,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
 });
 
 Route::get('/market/{id}', [MarketController::class, 'showById']);
+Route::get('/show-markets-public-info', [MarketController::class, 'showMarketsPublicInfo']);
 
 Route::middleware(['auth:sanctum'])->group(function () {
     Route::put('/market/update', [MarketController::class, 'update']); // get all the collectors in the system
