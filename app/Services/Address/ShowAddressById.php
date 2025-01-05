@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Services\Address;
+
+use App\Models\Address;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\JsonResponse;
+use App\Http\Resources\Address\AddressResource;
+
+class ShowAddressById
+{
+    /**
+     * Execute the service logic to show an address by ID.
+     *
+     * @param  int  $id
+     * @return JsonResponse
+     */
+    public function showAddressById(int $id): JsonResponse
+    {
+        $address = Address::find($id);
+
+        // If the address is not found, return a 404 response
+        if (!$address) {
+            return response()->json(['message' => 'Address not found'], 404);
+        }
+        // Return the found address wrapped in a JsonResponse using the resource
+        return response()->json(new AddressResource($address));
+    }
+}

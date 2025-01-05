@@ -3,9 +3,10 @@
 namespace App\Observers;
 
 use App\Jobs\Auth\SendOtpEmail;
-
+use App\Models\Wallet;
 use App\Models\User;
 use App\Services\General\UserStatus\SetDefaultUserStatus;
+
 class UserObserver
 {
     protected $setDefaultUserStatus; // A variable that will hold the constructor SetDefaultUserStatus so use the methods in this calss
@@ -36,6 +37,7 @@ class UserObserver
 
         // Queue the job to create a wallet
         // CreateWallet::dispatch($user);
+        // Wallet::create(['user_id' => $user->id]);
     }
 
     /**
