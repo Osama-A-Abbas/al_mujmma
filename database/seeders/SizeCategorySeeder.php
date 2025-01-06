@@ -2,16 +2,25 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\ProductsSystem\SizeCategory;
 
 class SizeCategorySeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
-    public function run(): void
+    public function run()
     {
-        //
+        $sizeCategories = [
+            ['size_category_name' => 'Clothing Sizes'],
+            ['size_category_name' => 'Shoe Sizes'],
+            ['size_category_name' => 'Pack Sizes'],
+            ['size_category_name' => 'Meat Sizes'],
+            ['size_category_name' => 'Vegetable Sizes'],
+            ['size_category_name' => 'Dairy Sizes'],
+            ['size_category_name' => 'Beverage Sizes']
+        ];
+
+        foreach ($sizeCategories as $category) {
+            SizeCategory::create($category);
+        }
     }
 }

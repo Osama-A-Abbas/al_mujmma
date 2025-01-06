@@ -13,13 +13,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        // User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
-
+        
         $this->call([
             UserTypeSeeder::class,
             StatusTypeSeeder::class,
@@ -34,7 +28,9 @@ class DatabaseSeeder extends Seeder
             CollectorSeeder::class,
             AdminSeeder::class,
 
-            //GlobalCategorySeeder::class,
+            SizeCategorySeeder::class,
+            SizeOptionSeeder::class,
+            ProductCategorySeeder::class
         ]);
     }
 }

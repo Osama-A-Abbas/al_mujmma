@@ -38,11 +38,22 @@ use App\Models\ProductsSystem\SizeCategory;
 
 // Get a Category's Parent: Use $category->parentCategory.
 // Get a Category's Subcategories: Use $category->subCategories.
+//------------------------------------------------------------------\\
+//             More Explanation                                      \\
+//------------------------------------------------------------------\\
 
+/**
+ * Class ProductCategory
+ *
+ * Represents product categories in a hierarchical structure.
+ * Categories can be top-level or nested as subcategories by referencing parent_category_id.
+ * Each category can belong to a size category.
+ */
 class ProductCategory extends Model
 {
     use HasFactory;
 
+    // Attributes that can be mass assigned
     protected $fillable = [
         'category_name',
         'category_description',
@@ -51,13 +62,26 @@ class ProductCategory extends Model
         'parent_category_id'
     ];
 
+     /**
+     * Relationship: ProductCategory belongs to a SizeCategory.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
     public function sizeCategory()
     {
         return $this->belongsTo(SizeCategory::class);
     }
 
 
-    //     ProductCategory:
+
+//------------------------------------------------------------------------\\
+    /**
+     * Relationship: ProductCategory belongs to a parent category.
+     * This allows for hierarchical organization.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+
     // Supports hierarchical categories via parentCategory and subCategories.
     // Links to a size category.
     public function parentCategory()
@@ -65,6 +89,14 @@ class ProductCategory extends Model
         return $this->belongsTo(ProductCategory::class, 'parent_category_id');
     }
 
+
+//------------------------------------------------------------------------\\
+    /**
+     * Relationship: ProductCategory has many subcategories.
+     * This establishes a one-to-many recursive relationship.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
     public function subCategories()
     {
         return $this->hasMany(ProductCategory::class, 'parent_category_id');
