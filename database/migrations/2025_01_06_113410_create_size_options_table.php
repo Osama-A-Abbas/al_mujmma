@@ -11,14 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('global_categories', function (Blueprint $table) {
+        Schema::create('size_options', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->unique(); // Universal category name
-            $table->text('description')->nullable(); // Optional description
-            $table->string('image')->nullable(); // Optional image
+            $table->string('size_name');
+            $table->unsignedInteger('sort_order')->nullable(); // More efficient for sorting
+
+            $table->unsignedBigInteger('size_category_id');
+            $table->foreign('size_category_id')->references('id')->on('size_categories')->onDelete('cascade');
+
             $table->timestamps();
         });
-
     }
 
     /**
@@ -26,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('global_categories');
+        Schema::dropIfExists('size_options');
     }
 };

@@ -42,7 +42,7 @@ class MarketCategory extends Model
 
     public function globalCategory()
     {
-        return $this->belongsTo(GlobalCategory::class);
+        //return $this->belongsTo(GlobalCategory::class);
     }
 
 

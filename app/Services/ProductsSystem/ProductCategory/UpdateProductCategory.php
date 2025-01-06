@@ -1,43 +1,43 @@
 <?php
 
-namespace App\Services\ProductsSystem\CategorySystem\GlobalCategory;
+namespace App\Services\ProductsSystem\ProductCategory;
 
-use App\Http\Requests\ProductsSystem\GlobalCategory\UpdateGlobalCategoryRequest;
-use App\Models\ProductsSystem\CategorySystem\GlobalCategory;
+use App\Http\Requests\ProductsSystem\ProductCategory\UpdateProductCategoryRequest;
+use App\Models\ProductsSystem\ProductCategory;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
-class UpdateGlobalCategory
+class UpdateProductCategory
 {
-    public function execute(UpdateGlobalCategoryRequest $request, int $id)
+    public function execute($request, int $id)
     {
         try {
             // Log the start of the update process
-            Log::info('Starting global category update process.');
+            Log::info('Starting Product Category update process.');
 
             // Begin a database transaction
             DB::beginTransaction();
 
             // Find the Global Category or throw a 404 error if not found
-            $globalCategory = GlobalCategory::findOrFail($id);
+            $productCategory = ProductCategory::findOrFail($id);
 
             // Log the category found
-            Log::info('Global Category found. ID: ' . $id);
+            Log::info('Product Category found. ID: ' . $id);
 
             // Validate incoming data from the request
             $validatedData = $request->validated();
             Log::info('Validated data: ' . json_encode($validatedData));
 
             // Handle file uploads (if any) and merge results with validated data
-            $updateData = $this->handleFileUpload($globalCategory, $request);
+            $updateData = $this->handleFileUpload($productCategory, $request);
             $updateData = array_merge($updateData, $this->filterCategoryFields($validatedData));
 
             // Update the Global Category if there is any data to update
             if (!empty($updateData)) {
-                Log::info('Updating global category fields: ' . json_encode($updateData));
-                $globalCategory->update($updateData);
+                Log::info('Updating Product Category fields: ' . json_encode($updateData));
+                $productCategory->update($updateData);
             }
 
             // Commit the transaction
@@ -47,7 +47,7 @@ class UpdateGlobalCategory
             Log::info('Global category update process completed successfully. ID: ' . $id);
             return response()->json([
                 'message' => 'Global category updated successfully.',
-                'global_category' => $globalCategory
+                'global_category' => $productCategory
             ], 200);
 
         } catch (\Exception $e) {
@@ -64,24 +64,24 @@ class UpdateGlobalCategory
     }
 
     // Method to handle file upload (for the image field)
-    private function handleFileUpload(GlobalCategory $globalCategory, UpdateGlobalCategoryRequest $request): array
+    private function handleFileUpload(ProductCategory $productCategory, $request): array
     {
-        Log::info('Handling file upload for Global Category ID: ' . $globalCategory->id);
+        Log::info('Handling file upload for Product Category ID: ' . $productCategory->id);
 
         $updatedFields = [];
 
-        if ($request->hasFile('image')) {
-            $dirPath = "global-categories/{$globalCategory->id}";
+        if ($request->hasFile('category_image')) {
+            $dirPath = "products-system/product-categories/{$productCategory->id}";
 
             // Delete old files in the directory
             $this->deleteAllFilesInDirectory($dirPath);
 
             // Store the new image file
-            $file = $request->file('image');
+            $file = $request->file('category_image');
             $filename = Str::random(20) . '_' . time() . '.' . $file->getClientOriginalExtension();
             $filePath = $file->storeAs($dirPath, $filename, 'public');
 
-            $updatedFields['image'] = $filePath;
+            $updatedFields['category_image'] = $filePath;
             Log::info("Image updated: {$filePath}");
         }
 
@@ -102,7 +102,7 @@ class UpdateGlobalCategory
     // Method to filter and return only global category-specific fields
     private function filterCategoryFields(array $validatedData): array
     {
-        $categoryFields = ['name', 'description'];
+        $categoryFields = ['category_name', 'category_description'];
 
         return array_intersect_key($validatedData, array_flip($categoryFields));
     }

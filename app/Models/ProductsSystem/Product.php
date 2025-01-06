@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\ProductsSystem\ProductSystem;
+namespace App\Models\ProductsSystem;
 
 use App\Models\ProductsSystem\CategorySystem\MarketCategory;
 use App\Models\ProductsSystem\CategorySystem\MarketSubcategory;
