@@ -17,6 +17,10 @@ use Illuminate\Http\Request;
 
 //require __DIR__.'/auth.php';
 
+Route::fallback(function () {
+    return response()->json(['message' => 'API route not found.'], 404);
+});
+
 require __DIR__.'/my-auth.php';
 
 require __DIR__.'/Users/user-routes.php';

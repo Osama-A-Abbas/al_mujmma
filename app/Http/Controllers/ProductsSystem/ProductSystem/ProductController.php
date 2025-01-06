@@ -11,6 +11,7 @@ use App\Services\ProductsSystem\ProductSystem\Product\UpdateProduct;
 
 use App\Http\Requests\ProductsSystem\ProductSystem\Product\CreateProductRequest;
 use App\Http\Requests\ProductsSystem\ProductSystem\Product\UpdateProductRequest;
+use App\Http\Requests\ProductsSystem\ProductSystem\Product\FilterProductsRequest;
 
 use Illuminate\Http\Request;
 
@@ -37,9 +38,9 @@ class ProductController extends Controller
         $this->updateProduct = $updateProduct;
 
     }
-    public function index()
+    public function index(FilterProductsRequest $request)
     {
-        //return $this->indexProducts->execute();
+        return $this->indexProducts->execute($request);
     }
 
     public function store(CreateProductRequest $request)
@@ -47,9 +48,9 @@ class ProductController extends Controller
         return $this->createProduct->execute($request);
     }
 
-    public function show(Request $request)
+    public function show(int $product_id)
     {     //show a market subcategory by the subcategory_id
-       // return $this->showProduct->execute();
+       return $this->showProduct->execute($product_id);
     }
 
 
@@ -59,13 +60,13 @@ class ProductController extends Controller
 
 
 
-    public function update(UpdateProductRequest $request, int $brand_id)
+    public function update(UpdateProductRequest $request, int $product_id)
     {
-        //return $this->updateProduct->execute($request, $brand_id);
+        return $this->updateProduct->execute($request, $product_id);
     }
 
-    public function destroy(int $brand_id)
+    public function destroy(int $product_id)
     {
-      //return $this->deleteProduct->execute($brand_id);
+      return $this->deleteProduct->execute($product_id);
     }
 }

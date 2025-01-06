@@ -6,6 +6,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use App\Http\Middleware\Admin\AdminOnly;
 use App\Http\Middleware\Market\MarketOnly;
+use App\Http\Middleware\MarketAndAdminOnly;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -27,7 +28,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'session.active' => EnsureSessionActive::class,
             'admin.only' => AdminOnly::class, // AdminOnly middleware
             'market.only' => MarketOnly::class, // MarketOnly middleware
-
+            'market.and.admin.only' => MarketAndAdminOnly::class, // MarketAndAdminOnly middleware
         ]);
 
         //

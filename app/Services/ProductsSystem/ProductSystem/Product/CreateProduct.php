@@ -6,6 +6,12 @@ class CreateProduct
 {
     public function execute($request)
     {
+        try{
+            $product = Product::create($request->all());
 
+            return $product;
+        }catch(\Exception $e){
+            throw new \Exception($e->getMessage());
+        }
     }
 }

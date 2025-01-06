@@ -25,8 +25,9 @@ class Product extends Model
         'product_description',
         'care_instructions',
         'about',
-        'market_category_id',
-        'market_subcategory_id',
+        // 'market_category_id',
+        // 'market_subcategory_id',
+        'global_category_id',
         'brand_id',
     ];
 
