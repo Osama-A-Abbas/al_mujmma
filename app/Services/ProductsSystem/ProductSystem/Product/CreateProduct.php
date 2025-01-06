@@ -1,0 +1,17 @@
+<?php
+//use App\Services\ProductsSystem\ProductSystem\Product\CreateProduct;
+namespace App\Services\ProductsSystem\ProductSystem\Product;
+use App\Models\ProductsSystem\ProductSystem\Product;
+class CreateProduct
+{
+    public function execute($request)
+    {
+        try{
+            $product = Product::create($request->all());
+
+            return $product;
+        }catch(\Exception $e){
+            throw new \Exception($e->getMessage());
+        }
+    }
+}
