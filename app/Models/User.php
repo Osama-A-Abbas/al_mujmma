@@ -77,26 +77,29 @@ class User extends Authenticatable
     *******************************************************************************/
     // A User belongs to a specific UserType
     public function user_type(): BelongsTo
-{
-    return $this->belongsTo(UserType::class);
-}
+    {
+        return $this->belongsTo(UserType::class);
+    }
 
     // A User HasOne collector
     public function collector(): HasOne
-{
-    return $this->hasOne(Collector::class, 'user_id');
-}
+    {
+        return $this->hasOne(Collector::class, 'user_id');
+    }
 
     // A User HasOne market
     public function market(): HasOne
-{
-    return $this->hasOne(Market::class, 'user_id');
-}
+    {
+        return $this->hasOne(Market::class, 'user_id');
+    }
 
     // A User belongs to a specific Status
     public function status(): BelongsTo
-{
-    return $this->belongsTo(Status::class, 'status_id');
-}
-
+    {
+        return $this->belongsTo(Status::class, 'status_id');
+    }
+    public function addresses()
+    {
+        return $this->hasMany(Address::class);  // Adjust if the relationship type is different
+    }
 }

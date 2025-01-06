@@ -24,6 +24,10 @@ class DatabaseSeeder extends Seeder
             UserTypeSeeder::class,
             StatusTypeSeeder::class,
             StatusSeeder::class,
+            
+            AddressSeeder::class,
+            
+            WalletSeeder::class,
 
             UserSeeder::class,
             MarketSeeder::class,
