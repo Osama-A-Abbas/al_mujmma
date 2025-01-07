@@ -44,20 +44,20 @@ class UpdateProductCategory
             DB::commit();
 
             // Log success and return response
-            Log::info('Global category update process completed successfully. ID: ' . $id);
+            Log::info('Product Category update process completed successfully. ID: ' . $id);
             return response()->json([
-                'message' => 'Global category updated successfully.',
+                'message' => 'Product Category updated successfully.',
                 'global_category' => $productCategory
             ], 200);
 
         } catch (\Exception $e) {
             // Rollback transaction on error
             DB::rollBack();
-            Log::error('UpdateGlobalCategory Error: ' . $e->getMessage());
+            Log::error('UpdateProduct Category Error: ' . $e->getMessage());
 
             // Return error response
             return response()->json([
-                'message' => 'An error occurred while updating the global category.',
+                'message' => 'An error occurred while updating the Product Category.',
                 'error' => $e->getMessage()
             ], 500);
         }
