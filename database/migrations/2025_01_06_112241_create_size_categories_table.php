@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('size_categories', function (Blueprint $table) {
             $table->id();
-            $table->string('size_category_name');
+            $table->string('size_category_name')->unique();
             $table->timestamps();
         });
     }

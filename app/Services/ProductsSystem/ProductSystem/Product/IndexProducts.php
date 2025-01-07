@@ -2,7 +2,7 @@
 
 namespace App\Services\ProductsSystem\ProductSystem\Product;
 
-use App\Models\ProductsSystem\ProductSystem\Product;
+use App\Models\ProductsSystem\Product;
 use App\Http\Requests\ProductsSystem\ProductSystem\Product\FilterProductsRequest;
 
 class IndexProducts

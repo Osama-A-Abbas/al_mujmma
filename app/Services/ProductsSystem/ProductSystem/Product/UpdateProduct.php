@@ -2,8 +2,7 @@
 
 namespace App\Services\ProductsSystem\ProductSystem\Product;
 
-use App\Http\Requests\ProductsSystem\ProductSystem\Product\UpdateProductRequest;
-use App\Models\ProductsSystem\ProductSystem\Product;
+use App\Models\ProductsSystem\Product;
 
 class UpdateProduct
 {

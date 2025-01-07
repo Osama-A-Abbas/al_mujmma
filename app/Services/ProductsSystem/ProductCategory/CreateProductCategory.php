@@ -17,7 +17,7 @@ class CreateProductCategory
 
             $productCategory->category_name = $request->category_name;
             $productCategory->category_description = $request->category_description;
-            //$productCategory->size_category_id = $request->size_category_id;
+            $productCategory->size_category_id = $request->size_category_id;
             $productCategory->parent_category_id = $request->parent_category_id;
 
             // Save the model first to get the ID

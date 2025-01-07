@@ -26,6 +26,9 @@ class FilterSizeOptionRequest extends FormRequest
             'size_name' => 'sometimes|string|max:255',
             'sort_order' => 'sometimes|integer|min:1|max:99',
             'size_category_id' => 'sometimes|nullable|exists:size_categories,id',
+
+            'per_page' => 'sometimes|integer|min:1|max:100', // Pagination
+
         ];
     }
 
@@ -44,6 +47,9 @@ class FilterSizeOptionRequest extends FormRequest
             'sort_order.min' => 'The sort order must be at least 1.',
             'sort_order.max' => 'The sort order may not be greater than 99.',
             'size_category_id.exists' => 'The selected size category ID is invalid.',
+            'per_page.integer' => 'The per page value must be an integer.',
+            'per_page.min' => 'The per page value must be at least 1.',
+            'per_page.max' => 'The per page value may not exceed 100.',
         ];
     }
 }

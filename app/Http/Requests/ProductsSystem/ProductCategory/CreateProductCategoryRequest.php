@@ -25,7 +25,7 @@ class CreateProductCategoryRequest extends FormRequest
             'category_name' => 'required|string|max:255',
             'category_description' => 'required|string|max:500',
             'category_image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-           // 'size_category_id' => 'required|exists:size_categories,id',
+            'size_category_id' => 'sometimes|nullable|exists:size_categories,id',
 
             // ⏬THE ONES with null here are the parent categories⏬
             'parent_category_id' => 'sometimes|nullable|exists:product_categories,id',
@@ -54,7 +54,7 @@ class CreateProductCategoryRequest extends FormRequest
             'category_image.mimes' => 'The image must be a file of type: jpeg, png, jpg, gif.',
             'category_image.max' => 'The image size may not exceed 2MB.',
 
-            'size_category_id.required' => 'The size category ID is required.',
+           // 'size_category_id.required' => 'The size category ID is required.',
             'size_category_id.exists' => 'The selected size category ID does not exist.',
 
             'parent_category_id.exists' => 'The selected parent category ID does not exist.',

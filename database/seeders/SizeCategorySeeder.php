@@ -14,7 +14,7 @@ class SizeCategorySeeder extends Seeder
             ['size_category_name' => 'Shoe Sizes'],
             ['size_category_name' => 'Pack Sizes'],
             ['size_category_name' => 'Meat Sizes'],
-            ['size_category_name' => 'Vegetable Sizes'],
+            ['size_category_name' => 'Vegetable & Fruit Sizes'],
             ['size_category_name' => 'Dairy Sizes'],
             ['size_category_name' => 'Beverage Sizes']
         ];

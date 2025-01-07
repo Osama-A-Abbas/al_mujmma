@@ -24,6 +24,9 @@ class FilterSizeCategoryRequest extends FormRequest
     {
         return [
             'size_category_name' => 'sometimes|string|max:255',
+
+            'per_page' => 'sometimes|integer|min:1|max:100', // Pagination
+
         ];
     }
 
@@ -39,6 +42,11 @@ class FilterSizeCategoryRequest extends FormRequest
             'size_category_name.required' => 'The category name is required.',
             'size_category_name.string' => 'The category name must be a valid string.',
             'size_category_name.max' => 'The category name may not be greater than 255 characters.',
+
+
+            'per_page.integer' => 'The per page value must be an integer.',
+            'per_page.min' => 'The per page value must be at least 1.',
+            'per_page.max' => 'The per page value may not exceed 100.',
         ];
     }
 }

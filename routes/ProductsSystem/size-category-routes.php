@@ -11,7 +11,7 @@ Route::get('/size-categories', [SizeCategoryController::class, 'index']); // Fet
 Route::get('/size-categories/{id}', [SizeCategoryController::class, 'show']); // Fetch a specific size category by ID
 
 // Admin-protected routes
-Route::middleware(['auth:sanctum', 'admin.and.market.only'])->group(function () {
+Route::middleware(['auth:sanctum', 'market.and.admin.only'])->group(function () {
     Route::post('/size-categories', [SizeCategoryController::class, 'store']); // Create a new size category
     Route::put('/size-categories/{id}', [SizeCategoryController::class, 'update']); // Update an existing size category
     Route::delete('/size-categories/{id}', [SizeCategoryController::class, 'destroy']); // Delete a size category

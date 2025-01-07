@@ -2,7 +2,7 @@
 
 namespace App\Services\ProductsSystem\ProductSystem\Product;
 
-use App\Models\ProductsSystem\ProductSystem\Product;
+use App\Models\ProductsSystem\Product;
 use Illuminate\Http\Request;
 
 class ShowProduct
@@ -17,7 +17,7 @@ class ShowProduct
                 'success' => true,
                 'data' => $product,
             ], 200);
-            
+
         } catch (\Exception $e) {
             return response()->json(['message' => 'Product not found.'], 404);
         }
