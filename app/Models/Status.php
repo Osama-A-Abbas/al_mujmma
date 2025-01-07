@@ -16,4 +16,9 @@ class Status extends Model
     {
         return $this->belongsTo(StatusType::class, 'status_type_id');
     }
+    
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
+    }
 }

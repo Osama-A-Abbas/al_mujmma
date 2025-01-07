@@ -37,7 +37,12 @@ class UserObserver
 
         // Queue the job to create a wallet
         // CreateWallet::dispatch($user);
-        // Wallet::create(['user_id' => $user->id]);
+        $wallet = Wallet::create([
+            'user_id' => $user->id,
+        ]);
+
+        $user->wallet_id = $wallet->id;
+        $user->save();
     }
 
     /**

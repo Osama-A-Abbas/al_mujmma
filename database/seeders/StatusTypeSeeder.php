@@ -51,8 +51,8 @@ class StatusTypeSeeder extends Seeder
                 'updated_at' => now(),
             ],
             [
-                'status_type' => 'card_status',
-                'status_type_description' => 'Include all payment statuses',
+                'status_type' => 'Transaction _status',
+                'status_type_description' => 'Include all Transaction statuses',
                 'created_at' => now(),
                 'updated_at' => now(),
             ],

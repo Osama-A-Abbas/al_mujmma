@@ -16,6 +16,7 @@ class CreateUser //store method in UserController
         $user->email = $request->email;
         $user->password = Hash::make($request->password); // Directly using facade hasher
         $user-> user_type_id = $request->user_type_id;
+        // $user->wallet_id = $request->wallet_id;
         //$user->save();
         return $user;
     }

@@ -3,62 +3,70 @@
 namespace App\Http\Controllers;
 
 use App\Services\Wallet\IndexWallet;
-use App\Services\Wallet\CreateWallet;
-use App\Services\Wallet\ShowWallet;
-use App\Services\Wallet\DeleteWallet;
+use App\Services\Wallet\ShowAuth;
 use App\Services\Wallet\UpdateWallet;
-
-
-use Illuminate\Http\Request;
-
+use App\Services\Wallet\ShowWalletById;
+use App\Http\Requests\Wallet\WalletRequest;
 class WalletController extends Controller
 {
     protected $indexWallet;
-    protected $createWallet;
 
     protected $showWallet;
 
-    protected $deleteWallet;
+    protected $showWalletById;
+
 
     protected $updateWallet;
 
 
     public function __construct( 
     IndexWallet  $indexWallet,
-    CreateWallet  $createWallet,
-    ShowWallet  $showWallet,
-    DeleteWallet  $deleteWallet,
+    ShowAuth  $showWallet,
+    ShowWalletById  $showWalletById,
     UpdateWallet  $updateWallet,
     ){
         $this->indexWallet = $indexWallet;
-        $this->createWallet = $createWallet;
         $this->showWallet = $showWallet;
-        $this->deleteWallet = $deleteWallet;
+        $this->showWalletById = $showWalletById;
         $this->updateWallet = $updateWallet;
     }
 
-    public function show(Request $request)
+    /**
+     * List all wallets.
+     */
+    public function index()
     {
-        $wallet = $this->walletService->showWallet($request->user()->id);
-        return response()->json($wallet);
+        return $this->indexWallet->getAllWallets();
     }
 
-    public function credit(Request $request)
+    /**
+     * Show the authenticated user's wallet.
+     */
+    public function showAuth()
     {
-        return $this->credit->execute();
-
+        return $this->showWallet->showWalletForUser();
+ 
     }
 
-    public function debit(Request $request)
+    /**
+     * Show a wallet by its ID.
+     */
+    public function showWalletById(int $walletId)
     {
-        $validated = $request->validate([
-            'amount' => 'required|numeric|min:0.01',
-            'description' => 'nullable|string',
-        ]);
-
-        $transaction = $this->walletService->debit($request->user()->wallet->id, $validated['amount'], $validated['description'] ?? null);
-
-        return response()->json($transaction);
+        return $this->showWalletById->showWalletById($walletId);
     }
+
+    /**
+     * Update the specified transaction in storage.
+     */
+    public function addBalance(WalletRequest $request)
+    {
+        return $this->updateWallet->addBalance($request);
+    }
+
+    // public function purchaseWithWallet(WalletRequest $request)
+    // {
+    //     return $this->updateWallet->purchaseWithWallet($request);
+    // }
 }
 

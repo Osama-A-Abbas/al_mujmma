@@ -63,6 +63,7 @@ class RegisterUserRequest extends FormRequest
             ],
             'user_type_id' => 'required|exists:user_types,id|digits:1',
             'status_id' => 'nullable|in:1,2,3',
+            // 'wallet_id' =>'nullable',
         ];
     }
 

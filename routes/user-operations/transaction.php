@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TransactionController;
+
+Route::middleware('auth:sanctum')->group(function () {
+    // Show the authenticated user's transactions
+    Route::get('transactions-auth', [TransactionController::class, 'showAuth']);    
+});
+
+Route::middleware('auth:sanctum')->group(function () {
+    // Create a new transaction for the authenticated user
+    Route::post('transactions', [TransactionController::class, 'store']);
+});
+
+Route::middleware(['auth:sanctum', 'admin.only'])->group(function () {
+    // List all transactions
+    Route::get('transactions', [TransactionController::class, 'index']);
+
+    // Show a specific transaction by ID
+    Route::get('transactions/{id}', [TransactionController::class, 'showById']);
+
+    // Update a specific transaction
+    Route::put('transactions/{transactionId}', [TransactionController::class, 'update']);
+
+    // Delete a specific transaction
+    Route::delete('transactions/{id}', [TransactionController::class, 'destroy']);
+});

@@ -150,26 +150,38 @@ class StatusSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
-
-            // card_status
             [
-                'status_name' => 'active',
-                'status_description' => 'The card is active and can be used for transactions.',
-                'status_type_id' => 7, // card_status
+                'status_name' => 'pending',
+                'status_description' => 'Transaction is pending and awaiting approval.',
+                'status_type_id' => 7, // Transaction status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [                
+                'status_name' => 'completed',
+                'status_description' => 'Transaction has been successfully completed.',
+                'status_type_id' => 7, // Transaction status
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
-                'status_name' => 'inactive',
-                'status_description' => 'The card is inactive and cannot be used.',
-                'status_type_id' => 7, // card_status
+                'status_name' => 'failed',
+                'status_description' => 'Transaction failed due to an error or cancellation.',
+                'status_type_id' => 7, // Transaction status
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
-                'status_name' => 'blocked',
-                'status_description' => 'The card has been blocked due to security reasons.',
-                'status_type_id' => 7, // card_status
+                'status_name' => 'refunded',
+                'status_description' => 'Transaction has been refunded to the user.',
+                'status_type_id' => 7, // Transaction status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'canceled',
+                'status_description' => 'Transaction has been canceled by the user or admin.',
+                'status_type_id' => 7, // Transaction status
                 'created_at' => now(),
                 'updated_at' => now(),
             ],

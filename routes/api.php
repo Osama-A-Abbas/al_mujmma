@@ -33,3 +33,7 @@ require __DIR__.'/ProductsSystem/CategorySystem/market-category-route.php';
 require __DIR__.'/ProductsSystem/CategorySystem/market-subcategories-routes.php';
 
 require __DIR__.'/user-operations/address.php';
+
+require __DIR__.'/user-operations/transaction.php';
+
+require __DIR__.'/user-operations/wallet.php';

@@ -26,8 +26,10 @@ class DatabaseSeeder extends Seeder
             StatusSeeder::class,
             
             AddressSeeder::class,
-            
-            WalletSeeder::class,
+
+            // TransactionSeeder::class,
+            TransactionTypesSeeder::class,
+            PaymentMethodsSeeder::class,
 
             UserSeeder::class,
             MarketSeeder::class,

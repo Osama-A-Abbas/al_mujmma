@@ -43,7 +43,7 @@ class User extends Authenticatable
         'otp_expires_at',
         'user_type_id',
         'status_id',
-        //'wallet_id',
+        'wallet_id',
         //'address_id',
     ];
 
@@ -100,6 +100,16 @@ class User extends Authenticatable
     }
     public function addresses()
     {
-        return $this->hasMany(Address::class);  // Adjust if the relationship type is different
+        return $this->hasMany(Address::class);
+    }
+    public function wallet()
+    {
+        return $this->hasOne(Wallet::class);
+    }
+    
+    // One User has many Transactions
+    public function transaction()
+    {
+        return $this->hasMany(Transaction::class);
     }
 }
