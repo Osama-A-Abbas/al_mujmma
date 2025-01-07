@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Models\ProductsSystem\SizeCategory;
+use App\Models\ProductsSystem\CategorySystem\SizeCategory;
 
 class SizeCategorySeeder extends Seeder
 {

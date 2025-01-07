@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Models\ProductsSystem\ProductCategory;
+use App\Models\ProductsSystem\CategorySystem\ProductCategory;
 
 class ProductCategorySeeder extends Seeder
 {
