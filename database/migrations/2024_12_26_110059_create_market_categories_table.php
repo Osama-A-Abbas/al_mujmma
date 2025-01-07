@@ -11,23 +11,23 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('market_categories', function (Blueprint $table) {
-            $table->id();
+        // Schema::create('market_categories', function (Blueprint $table) {
+        //     $table->id();
 
-            $table->string('name')->nullable(); // Optional market-specific name
-            $table->text('description')->nullable(); // Optional market-specific description
-            $table->string('image')->nullable(); // Optional market-specific image
-            $table->boolean('is_active')->default(true); // Whether this category is active for the market
+        //     $table->string('name')->nullable(); // Optional market-specific name
+        //     $table->text('description')->nullable(); // Optional market-specific description
+        //     $table->string('image')->nullable(); // Optional market-specific image
+        //     $table->boolean('is_active')->default(true); // Whether this category is active for the market
 
-            $table->unsignedBigInteger('market_id');
-            $table->foreign('market_id')->references('id')->on('markets')->onDelete('cascade');
+        //     $table->unsignedBigInteger('market_id');
+        //     $table->foreign('market_id')->references('id')->on('markets')->onDelete('cascade');
 
-            $table->unsignedBigInteger('global_category_id'); // Links to global category
-            $table->foreign('global_category_id')->references('id')->on('global_categories')->onDelete('cascade');
+        //     $table->unsignedBigInteger('global_category_id'); // Links to global category
+        //     $table->foreign('global_category_id')->references('id')->on('global_categories')->onDelete('cascade');
 
-            $table->timestamps();
+        //     $table->timestamps();
 
-        });
+        // });
 
     }
 

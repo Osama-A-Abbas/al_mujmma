@@ -17,7 +17,7 @@ class WalletFactory extends Factory
     public function definition(): array
     {
         return [
-            'balance' => $this->faker->randomFloat(2, 0, 10000), // Random balance between 0 and 10000  
+            'balance' => $this->faker->randomFloat(2, 0, 10000), // Random balance between 0 and 10000
             'user_id' => \App\Models\User::factory(),
         ];
     }

@@ -30,14 +30,14 @@ require __DIR__.'/Users/collector-routes.php';
 
 require __DIR__.'/Users/market-routes.php';
 
-require __DIR__.'/ProductsSystem/CategorySystem/global-category-route.php';
 
-require __DIR__.'/ProductsSystem/CategorySystem/market-category-route.php';
+//CATEGORY SYSTEM ROUTES
+require __DIR__.'/ProductsSystem/CategorySystem/product-category-route.php';
+require __DIR__.'/ProductsSystem/CategorySystem/size-category-routes.php';
+require __DIR__.'/ProductsSystem/CategorySystem/size-option-routes.php';
 
-require __DIR__.'/ProductsSystem/CategorySystem/market-subcategories-routes.php';
-
+//PRODUCT SYSTEM ROUTES
 require __DIR__.'/ProductsSystem/ProductSystem/brand-routes.php';
-
 require __DIR__.'/ProductsSystem/ProductSystem/product-routes.php';
 
 require __DIR__.'/user-operations/address.php';

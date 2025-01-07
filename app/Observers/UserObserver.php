@@ -15,7 +15,7 @@ class UserObserver
     public function __construct(SetDefaultUserStatus $setDefaultUserStatus)
     {
         $this->setDefaultUserStatus = $setDefaultUserStatus; // action class the has only 1 method 'execute'
-    
+
     }
 
     /**
@@ -32,12 +32,12 @@ class UserObserver
     public function created(User $user): void
     {
         // Queue the job to send OTP email
+        Wallet::create(['user_id' => $user->id]);
 
         SendOtpEmail::dispatch($user->email, $user->otp_generated);
 
         // Queue the job to create a wallet
-        // CreateWallet::dispatch($user);
-        // Wallet::create(['user_id' => $user->id]);
+        //CreateWallet::dispatch($user);
     }
 
     /**

@@ -11,17 +11,17 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('market_subcategories', function (Blueprint $table) {
-            $table->id();
-            $table->string('name')->unique(); // Subcategory name
-            $table->text('description')->nullable(); // Optional description
-            $table->string('image')->nullable(); // Optional market-specific image
-            $table->boolean('is_active')->default(true); // Whether this category is active for the market
-            $table->timestamps();
+        // Schema::create('market_subcategories', function (Blueprint $table) {
+        //     $table->id();
+        //     $table->string('name')->unique(); // Subcategory name
+        //     $table->text('description')->nullable(); // Optional description
+        //     $table->string('image')->nullable(); // Optional market-specific image
+        //     $table->boolean('is_active')->default(true); // Whether this category is active for the market
+        //     $table->timestamps();
 
-            $table->unsignedBigInteger('market_category_id'); // Links to market-specific category
-            $table->foreign('market_category_id')->references('id')->on('market_categories')->onDelete('cascade');
-        });
+        //     $table->unsignedBigInteger('market_category_id'); // Links to market-specific category
+        //     $table->foreign('market_category_id')->references('id')->on('market_categories')->onDelete('cascade');
+        // });
     }
 
     /**

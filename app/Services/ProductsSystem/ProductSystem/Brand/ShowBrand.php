@@ -7,14 +7,15 @@ use App\Http\Requests\ProductsSystem\ProductSystem\Brand\CreateBrandRequest;
 
 class ShowBrand
 {
-    public function execute($request)
+    public function execute($brand_id)
     {
         try {
-            $validatedId = request()->validate([
-                'brand_id' => 'required|exists:brands,id'
-            ]);
+            $brand = Brand::findOrFail($brand_id);
 
-            return Brand::findOrFail($validatedId);
+            return response()->json([
+                'success' => true,
+                'data' => $brand,
+            ],  200);
         } catch (\Exception $e) {
             return response()->json(['message' => 'Brand not found.'], 404);
         }

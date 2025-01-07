@@ -25,9 +25,7 @@ class Product extends Model
         'product_description',
         'care_instructions',
         'about',
-        // 'market_category_id',
-        // 'market_subcategory_id',
-        'global_category_id',
+        'product_category_id',
         'brand_id',
     ];
 
@@ -37,21 +35,5 @@ class Product extends Model
     public function brand()
     {
         return $this->belongsTo(Brand::class);
-    }
-
-    /**
-     * Get the market category the product belongs to.
-     */
-    public function marketCategory()
-    {
-        return $this->belongsTo(MarketCategory::class, 'market_category_id');
-    }
-
-    /**
-     * Get the market subcategory the product belongs to.
-     */
-    public function marketSubcategory()
-    {
-        return $this->belongsTo(MarketSubcategory::class, 'market_subcategory_id');
     }
 }
