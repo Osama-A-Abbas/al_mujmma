@@ -12,8 +12,8 @@ use App\Services\ProductsSystem\ProductSystem\Brand\UpdateBrand;
 
 use App\Http\Requests\ProductsSystem\ProductSystem\Brand\CreateBrandRequest;
 use App\Http\Requests\ProductsSystem\ProductSystem\Brand\UpdateBrandRequest;
+use App\Http\Requests\ProductsSystem\ProductSystem\Brand\FilterBrandRequest;
 
-use Illuminate\Http\Request;
 
 class BrandController extends Controller
 {
@@ -38,26 +38,35 @@ class BrandController extends Controller
         $this->updateBrand = $updateBrand;
 
     }
-    public function index()
-    {
-        return $this->indexBrand->execute();
-    }
 
+    public function index(FilterBrandRequest $request)
+    {
+        try {
+            // Get per_page separately, with a default of 20
+            $perPage = $request->input('per_page', 20);
+
+            // Exclude per_page from the filters
+            $filters = collect($request->validated())->except('per_page')->toArray();
+
+            $response = $this->indexBrand->execute($filters, $perPage);
+
+            return response()->json($response, 200);
+        } catch (\RuntimeException $e) {
+            return response()->json(['message' => $e->getMessage()], $e->getCode());
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'An unexpected error occurred.'], 500);
+        }
+
+    }
     public function store(CreateBrandRequest $request)
     {
         return $this->createBrand->execute($request);
     }
 
-    public function show(Request $request)
-    {     //show a market subcategory by the subcategory_id
-        return $this->showBrand->execute($request);
+    public function show(int $brand_id)
+    {   
+        return $this->showBrand->execute($brand_id);
     }
-
-
-    // public function filter(Request $request){
-    //     return $this->showMarketSubcategory->filter($request);
-    // }
-
 
 
     public function update(UpdateBrandRequest $request, int $brand_id)

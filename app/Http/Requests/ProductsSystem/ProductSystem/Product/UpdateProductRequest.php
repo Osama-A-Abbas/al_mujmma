@@ -27,7 +27,7 @@ class UpdateProductRequest extends FormRequest
             'care_instructions' => 'sometimes|string|max:500',
             'about' => 'sometimes|string|max:500',
 
-            'global_category_id' => 'sometimes|nullable|exists:global_categories,id',
+            'product_category_id' => 'sometimes|integer|exists:product_categories,id',
             // 'market_category_id' => 'sometimes|exists:market_categories,id',
             // 'market_subcategory_id' => 'sometimes|nullable|exists:market_subcategories,id',
             'brand_id' => 'sometimes|exists:brands,id',
@@ -55,7 +55,7 @@ class UpdateProductRequest extends FormRequest
             'about.string' => 'The about field must be valid string.',
 
             // global Category ID
-            'global_category_id.exists' => 'The selected market category does not exist.',
+            'product_category_id.exists' => 'The selected market category does not exist.',
 
             // Market Subcategory ID
             //'market_subcategory_id.exists' => 'The selected market subcategory does not exist.',

@@ -2,8 +2,7 @@
 
 namespace App\Services\ProductsSystem\ProductSystem\Product;
 
-use App\Models\ProductsSystem\Product;
-use Illuminate\Http\Request;
+use App\Models\ProductsSystem\ProductSystem\Product;
 
 class ShowProduct
 {

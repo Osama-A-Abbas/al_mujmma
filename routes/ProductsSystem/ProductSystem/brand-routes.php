@@ -1,37 +1,18 @@
 <?php
-use App\Http\Controllers\ProductsSystem\ProductSystem\BrandController;
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Middleware\EnsureSessionActive;
+use App\Http\Controllers\ProductsSystem\ProductSystem\BrandController;
 
 
-// Route::middleware(['auth:sanctum',  'admin.only'])->group(function () {
-//     Route::get('/global-categories', [GlobalCategoryController::class, 'index']);
 
-// });
+// Public routes
 Route::get('/brands', [BrandController::class, 'index']);
+Route::get('/brand/{id}', [BrandController::class, 'show']);
 
-// Route::middleware(['auth:sanctum',  'market.only'])->group(function () {
-//     Route::post('/create-brand', [BrandController::class, 'store']);
-// });
-Route::post('/create-brand', [BrandController::class, 'store']);
-
-// Route::middleware(['auth:sanctum'])->group(function () {
-//     Route::get('/global-category/{id}', [GlobalCategoryController::class, 'showById']);
-// });
-Route::get('/brand', [BrandController::class, 'show']);
-
-// Route::middleware(['auth:sanctum' , 'market.only'])->group(function () {
-//     Route::put('/update-brand/{id}', [BrandController::class, 'update']);
-// });
-Route::put('/update-brand/{id}', [BrandController::class, 'update']);
-
-
-
-// Route::middleware(['auth:sanctum', 'market.only'])->group(function () {
-//     Route::delete('/delete-brand/{id}', [BrandController::class, 'destroy']);
-// });
-Route::delete('/delete-brand/{id}', [BrandController::class, 'destroy']);
-
-
+// Admin & Market protected routes
+Route::middleware(['auth:sanctum', 'market.and.admin.only'])->group(function () {
+    Route::post('/create-brand', [BrandController::class, 'store']);
+    Route::put('/update-brand/{id}', [BrandController::class, 'update']);
+    Route::delete('/delete-brand/{id}', [BrandController::class, 'destroy']);
+});
 

@@ -40,8 +40,23 @@ class ProductController extends Controller
     }
     public function index(FilterProductsRequest $request)
     {
-        return $this->indexProducts->execute($request);
+        try {
+            // Get per_page separately, with a default of 20
+            $perPage = $request->input('per_page', 20);
+
+            // Exclude per_page from the filters
+            $filters = collect($request->validated())->except('per_page')->toArray();
+
+            $response = $this->indexProducts->execute($filters, $perPage);
+
+            return response()->json($response, 200);
+        } catch (\RuntimeException $e) {
+            return response()->json(['message' => $e->getMessage()], $e->getCode());
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'An unexpected error occurred.'], 500);
+        }
     }
+
 
     public function store(CreateProductRequest $request)
     {

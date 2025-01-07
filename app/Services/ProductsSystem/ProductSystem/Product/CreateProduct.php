@@ -1,7 +1,7 @@
 <?php
 //use App\Services\ProductsSystem\ProductSystem\Product\CreateProduct;
 namespace App\Services\ProductsSystem\ProductSystem\Product;
-use App\Models\ProductsSystem\Product;
+use App\Models\ProductsSystem\ProductSystem\Product;
 use Illuminate\Support\Facades\DB;
 
 class CreateProduct

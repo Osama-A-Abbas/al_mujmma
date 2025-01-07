@@ -2,50 +2,34 @@
 
 namespace App\Services\ProductsSystem\ProductSystem\Product;
 
-use App\Models\ProductsSystem\Product;
-use App\Http\Requests\ProductsSystem\ProductSystem\Product\FilterProductsRequest;
+use App\Models\ProductsSystem\ProductSystem\Product;
 
 class IndexProducts
 {
-    public function execute($request)
+    public function execute(array $filters, int $perPage = 20)
     {
         try {
             // Start a query builder
             $query = Product::query();
 
-            // Apply filters if they exist
-            if ($request->has('product_name')) {
-                $query->where('product_name', 'LIKE', '%' . $request->input('product_name') . '%');
+            // Dynamically apply filters
+            foreach ($filters as $key => $value) {
+                if ($key === 'product_name' || $key === 'product_description' || $key === 'care_instructions' || $key === 'about') {
+                    $query->where($key, 'LIKE', '%' . $value . '%');
+                } elseif ($value !== null) {
+                    $query->where($key, $value);
+                }
             }
 
-            if ($request->has('product_description')) {
-                $query->where('product_description', 'LIKE', '%' . $request->input('product_description') . '%');
-            }
+            // Apply pagination - perPage value is coming from the request
+            //thus it is handling the number of return resource dynamicly
+            $productsCategory = $query->paginate($perPage);
 
-            if ($request->has('care_instructions')) {
-                $query->where('care_instructions', 'LIKE', '%' . $request->input('care_instructions') . '%');
-            }
-
-            if ($request->has('about')) {
-                $query->where('about', 'LIKE', '%' . $request->input('about') . '%');
-            }
-
-            if ($request->has('global_category_id')) {
-                $query->where('global_category_id', $request->input('global_category_id'));
-            }
-
-            if ($request->has('brand_id')) {
-                $query->where('brand_id', $request->input('brand_id'));
-            }
-
-            // Execute query and paginate results
-            $products = $query->paginate(20); // or any desired pagination count
-
-            return $products;
+            return $productsCategory;
         } catch (\Illuminate\Database\QueryException $e) {
-            return response()->json(['message' => 'A database error occurred: ' . $e->getMessage()], 500);
+            throw new \RuntimeException('A database error occurred: ' . $e->getMessage(), 500);
         } catch (\Exception $e) {
-            return response()->json(['message' => 'An unexpected error occurred: ' . $e->getMessage()], 500);
+            throw new \RuntimeException('An unexpected error occurred: ' . $e->getMessage(), 500);
         }
     }
 }
