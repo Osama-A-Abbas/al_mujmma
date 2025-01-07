@@ -22,7 +22,8 @@ class IndexProductCategory
                 }
             }
 
-            // Apply pagination
+            // Apply pagination - perPage value is coming from the request
+            //thus it is handling the number of return resource dynamicly
             $productsCategory = $query->paginate($perPage);
 
             return $productsCategory;
