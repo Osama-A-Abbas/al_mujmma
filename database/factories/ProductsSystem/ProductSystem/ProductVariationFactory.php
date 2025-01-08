@@ -5,9 +5,9 @@ namespace Database\Factories\ProductsSystem\ProductSystem;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\ProductsSystem\ProductSystem\ProductVariation>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\ProductsSystem\ProductSystem\ProductSizeVariation>
  */
-class ProductVariationFactory extends Factory
+class ProductSizeVariationFactory extends Factory
 {
     /**
      * Define the model's default state.

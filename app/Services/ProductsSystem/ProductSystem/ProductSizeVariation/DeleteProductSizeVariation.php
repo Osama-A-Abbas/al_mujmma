@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Services\ProductsSystem\ProductSystem\ProductVariation;
+namespace App\Services\ProductsSystem\ProductSystem\ProductSizeVariation;
 
 use App\Models\ProductsSystem\ProductSystem\Product;
 
-class DeleteProductVariation
+class DeleteProductSizeVariation
 {
     public function execute(int $product_id)
     {

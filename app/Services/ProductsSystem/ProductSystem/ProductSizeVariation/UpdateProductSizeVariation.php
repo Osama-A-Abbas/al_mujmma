@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Services\ProductsSystem\ProductSystem\ProductVariation;
+namespace App\Services\ProductsSystem\ProductSystem\ProductSizeVariation;
 
 use App\Models\ProductsSystem\ProductSystem\Product;
 
-class UpdateProductVariation
+class UpdateProductSizeVariation
 {
 
     public function execute($request, int $product_id)

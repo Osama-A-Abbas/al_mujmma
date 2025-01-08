@@ -1,10 +1,10 @@
 <?php
 //use App\Services\ProductsSystem\ProductSystem\Product\CreateProduct;
-namespace App\Services\ProductsSystem\ProductSystem\ProductVariation;
+namespace App\Services\ProductsSystem\ProductSystem\ProductSizeVariation;
 use App\Models\ProductsSystem\ProductSystem\Product;
 use Illuminate\Support\Facades\DB;
 
-class CreateProductVariation
+class CreateProductSizeVariation
 {
     public function execute($request)
     {

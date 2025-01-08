@@ -6,14 +6,15 @@ use App\Models\ProductsSystem\CategorySystem\SizeOption;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class ProductVariation extends Model
+class ProductSizeVariation extends Model
 {
-    /** @use HasFactory<\Database\Factories\ProductsSystem\ProductSystem\ProductVariationFactory> */
+    /** @use HasFactory<\Database\Factories\ProductsSystem\ProductSystem\ProductSizeVariationFactory> */
     use HasFactory;
 
     protected $fillable = [
         'product_item_id',
         'size_option_id',
+        'quantity',
     ];
 
     /**

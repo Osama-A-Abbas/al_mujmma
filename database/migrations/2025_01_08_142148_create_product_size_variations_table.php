@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('product_variations', function (Blueprint $table) {
+        Schema::create('product_size_variations', function (Blueprint $table) {
             $table->id();
 
             $table->unsignedBigInteger('product_item_id')->index()->nullable();
@@ -19,6 +19,8 @@ return new class extends Migration
 
             $table->unsignedBigInteger('size_option_id')->index()->nullable();
             $table->foreign('size_option_id')->references('id')->on('size_options')->onDelete('cascade');
+
+            $table->integer('quantity')->nullable();
 
             $table->timestamps();
         });

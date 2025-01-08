@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
             StatusTypeSeeder::class,
             StatusSeeder::class,
 
-            
+
             AddressSeeder::class,
             WalletSeeder::class,
 
@@ -41,7 +41,7 @@ class DatabaseSeeder extends Seeder
             ProductSeeder::class,
             //PRODUCT ITEM SYSTEM
             ProductItemSeeder::class,
-            ProductVariationSeeder::class,
+            ProductSizeVariationSeeder::class,
             ProductImageSeeder::class,
         ]);
     }
