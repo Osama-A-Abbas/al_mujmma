@@ -45,7 +45,7 @@ class CreateProductItem
     private function handleImageUpload($image, $id, $market_id)
     {
 
-        $path = 'Markets/' . $market_id .'/products/' . $id;
+        $path = 'Markets/' . $market_id .'/products/' . $id .'/barcode-image/';
         $fileName = uniqid() . '.' . $image->getClientOriginalExtension();
 
         return $image->storeAs($path, $fileName, 'public');

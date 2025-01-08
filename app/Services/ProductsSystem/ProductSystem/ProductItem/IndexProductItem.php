@@ -2,34 +2,52 @@
 
 namespace App\Services\ProductsSystem\ProductSystem\ProductItem;
 
-use App\Models\ProductsSystem\ProductSystem\Product;
+use App\Models\ProductsSystem\ProductSystem\ProductItem;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class IndexProductItem
 {
-    public function execute(array $filters, int $perPage = 20)
+    public function execute(array $filters, int $perPage = 20): LengthAwarePaginator
     {
         try {
-            // Start a query builder
-            $query = Product::query();
+            // Start building the query
+            $query = ProductItem::query();
 
-            // Dynamically apply filters
-            foreach ($filters as $key => $value) {
-                if ($key === 'product_name' || $key === 'product_description' || $key === 'care_instructions' || $key === 'about') {
-                    $query->where($key, 'LIKE', '%' . $value . '%');
-                } elseif ($value !== null) {
-                    $query->where($key, $value);
-                }
+            // Apply filters explicitly
+            if (isset($filters['original_price'])) {
+                $query->where(function ($subQuery) use ($filters) {
+                    $subQuery->where('original_price', $filters['original_price'])
+                             ->orWhere('original_price', 'LIKE', $filters['original_price'] . '%');
+                });
             }
 
-            // Apply pagination - perPage value is coming from the request
-            //thus it is handling the number of return resource dynamicly
-            $productsCategory = $query->paginate($perPage);
+            if (isset($filters['sale_price'])) {
+                $query->where(function ($subQuery) use ($filters) {
+                    $subQuery->where('sale_price', $filters['sale_price'])
+                             ->orWhere('sale_price', 'LIKE', $filters['sale_price'] . '%');
+                });
+            }
 
-            return $productsCategory;
-        } catch (\Illuminate\Database\QueryException $e) {
-            throw new \RuntimeException('A database error occurred: ' . $e->getMessage(), 500);
+            if (isset($filters['stock_quantity'])) {
+                $query->where('stock_quantity', $filters['stock_quantity']);
+            }
+
+            if (isset($filters['market_id'])) {
+                $query->where('market_id', $filters['market_id']);
+            }
+
+            if (isset($filters['product_id'])) {
+                $query->where('product_id', $filters['product_id']);
+            }
+
+            // Handle pagination with 'per_page'
+            $perPage = $filters['per_page'] ?? $perPage;
+
+            // Return paginated results
+            return $query->paginate($perPage);
         } catch (\Exception $e) {
-            throw new \RuntimeException('An unexpected error occurred: ' . $e->getMessage(), 500);
+            // Handle errors gracefully
+            throw new \RuntimeException('An error occurred while retrieving products.');
         }
     }
 }

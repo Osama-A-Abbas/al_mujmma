@@ -2,7 +2,7 @@
 
 namespace App\Services\ProductsSystem\ProductSystem\ProductItem;
 
-use App\Models\ProductsSystem\ProductSystem\Product;
+use App\Models\ProductsSystem\ProductSystem\ProductItem;
 
 class ShowProductItem
 {
@@ -10,15 +10,15 @@ class ShowProductItem
     public function execute(int $product_id)
     {
         try {
-            $product = Product::findOrFail($product_id);
+            $productItem = ProductItem::findOrFail($product_id);
 
             return response()->json([
                 'success' => true,
-                'data' => $product,
+                'data' => $productItem,
             ], 200);
 
         } catch (\Exception $e) {
-            return response()->json(['message' => 'Product not found.'], 404);
+            return response()->json(['message' => 'Product Item not found.'], 404);
         }
     }
 }
