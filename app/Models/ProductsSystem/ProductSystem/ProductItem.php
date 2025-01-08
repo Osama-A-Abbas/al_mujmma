@@ -14,7 +14,7 @@ class ProductItem extends Model
     protected $fillable = [
         'original_price',
         'sale_price',
-        'product_barcode',
+        'barcode_image',
         'stock_quantity',
         'market_id',
         'product_id',

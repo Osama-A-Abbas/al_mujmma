@@ -71,7 +71,7 @@ class UpdateBrand
         $updatedFields = [];
 
         if ($request->hasFile('brand_logo')) {
-            $dirPath = "brands/{$brand->id}";
+            $dirPath = "products-system/brands/{$brand->id}";
 
             // Delete old files in the directory
             $this->deleteAllFilesInDirectory($dirPath);

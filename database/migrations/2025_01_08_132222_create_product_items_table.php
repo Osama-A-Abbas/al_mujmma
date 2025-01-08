@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->double('original_price')->nullable();
             $table->double('sale_price')->nullable();
-            $table->string('product_barcode')->nullable();
+            $table->string('barcode_image')->nullable();
             $table->integer('stock_quantity')->nullable();
 
             $table->unsignedBigInteger('market_id')->index()->nullable();
