@@ -51,18 +51,18 @@ class ProductSizeVariationController extends Controller
         return $this->createProductSizeVariation->execute($request);
     }
 
-    public function show(int $product_variation_id)
+    public function show(int $product_size_variation_id)
     {
-        return $this->showProductSizeVariation->execute($product_variation_id);
+        return $this->showProductSizeVariation->execute($product_size_variation_id);
     }
 
-    public function update(UpdateProductSizeVariationRequest $request, int $product_variation_id)
+    public function update(UpdateProductSizeVariationRequest $request, int $product_size_variation_id)
     {
-        return $this->updateProductSizeVariation->execute($request, $product_variation_id);
+        return $this->updateProductSizeVariation->execute($request, $product_size_variation_id);
     }
 
-    public function destroy(int $product_variation_id)
+    public function destroy(int $product_size_variation_id)
     {
-        return $this->deleteProductSizeVariation->execute($product_variation_id);
+        return $this->deleteProductSizeVariation->execute($product_size_variation_id);
     }
 }

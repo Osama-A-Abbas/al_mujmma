@@ -26,7 +26,7 @@ class FilterProductSizeVariationRequest extends FormRequest
 
             'size_option_id' => 'sometimes|exists:size_options,id',
 
-            'quantity' => 'sometimes|integer|max:500',
+            'quantity' => 'sometimes|integer|max:1000000',
 
             'per_page' => 'sometimes|integer|min:1|max:100', // Pagination
         ];

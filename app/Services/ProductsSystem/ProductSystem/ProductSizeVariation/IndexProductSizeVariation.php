@@ -2,7 +2,7 @@
 
 namespace App\Services\ProductsSystem\ProductSystem\ProductSizeVariation;
 
-use App\Models\ProductsSystem\ProductSystem\Product;
+use App\Models\ProductsSystem\ProductSystem\ProductSizeVariation;
 
 class IndexProductSizeVariation
 {
@@ -10,11 +10,11 @@ class IndexProductSizeVariation
     {
         try {
             // Start a query builder
-            $query = Product::query();
+            $query = ProductSizeVariation::query();
 
             // Dynamically apply filters
             foreach ($filters as $key => $value) {
-                if ($key === 'product_name' || $key === 'product_description' || $key === 'care_instructions' || $key === 'about') {
+                if ($key === 'product_name') {
                     $query->where($key, 'LIKE', '%' . $value . '%');
                 } elseif ($value !== null) {
                     $query->where($key, $value);

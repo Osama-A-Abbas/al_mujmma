@@ -27,7 +27,7 @@ class CreateProductSizeVariationRequest extends FormRequest
 
             'size_option_id' => 'required|exists:size_options,id',
 
-            'quantity' => 'sometimes|integer|max:500',
+            'quantity' => 'sometimes|integer|max:1000000',
         ];
     }
 

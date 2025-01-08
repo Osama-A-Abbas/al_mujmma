@@ -2,23 +2,23 @@
 
 namespace App\Services\ProductsSystem\ProductSystem\ProductSizeVariation;
 
-use App\Models\ProductsSystem\ProductSystem\Product;
+use App\Models\ProductsSystem\ProductSystem\ProductSizeVariation;
 
 class ShowProductSizeVariation
 {
 
-    public function execute(int $product_id)
+    public function execute(int $product_size_variation_id)
     {
         try {
-            $product = Product::findOrFail($product_id);
+            $productSizeVariation = ProductSizeVariation::findOrFail($product_size_variation_id);
 
             return response()->json([
                 'success' => true,
-                'data' => $product,
+                'data' => $productSizeVariation,
             ], 200);
 
         } catch (\Exception $e) {
-            return response()->json(['message' => 'Product not found.'], 404);
+            return response()->json(['message' => 'Product Size Variation not found.'], 404);
         }
     }
 }

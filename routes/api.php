@@ -41,6 +41,6 @@ require __DIR__.'/ProductsSystem/ProductSystem/brand.php';
 require __DIR__.'/ProductsSystem/ProductSystem/product.php';
 require __DIR__.'/ProductsSystem/ProductSystem/product_item.php';
 require __DIR__.'/ProductsSystem/ProductSystem/product_image.php';
-require __DIR__.'/ProductsSystem/ProductSystem/product_variation.php';
+require __DIR__.'/ProductsSystem/ProductSystem/product_size_variation.php';
 
 require __DIR__.'/user-operations/address.php';
