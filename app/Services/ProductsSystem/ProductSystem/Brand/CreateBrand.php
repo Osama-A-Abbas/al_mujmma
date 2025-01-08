@@ -31,7 +31,7 @@ class CreateBrand
     {
         // $path = 'products-system/categories/global-categories/' . $id;
 
-        $path = 'brands/' . $id;
+        $path = 'products-system/brands/' . $id;
         $fileName = uniqid() . '.' . $image->getClientOriginalExtension();
 
         return $image->storeAs($path, $fileName, 'public');

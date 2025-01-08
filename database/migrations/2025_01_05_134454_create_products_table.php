@@ -20,17 +20,6 @@ return new class extends Migration
             $table->text('care_instructions')->nullable();
             $table->text('about')->nullable();
 
-
-            // $table->unsignedBigInteger('global_category_id'); // Links to global category
-            // $table->foreign('global_category_id')->references('id')->on('global_categories')->onDelete('cascade');
-
-            // $table->unsignedBigInteger('market_category_id')->index()->nullable(); // Links to market_categories
-            // $table->foreign('market_category_id')->references('id')->on('market_categories')->onDelete('cascade');
-
-            // $table->unsignedBigInteger('market_subcategory_id')->index()->nullable(); // Links to market_subcategories
-            // $table->foreign('market_subcategory_id')->references('id')->on('market_subcategories')->onDelete('cascade');
-
-
             $table->unsignedBigInteger('brand_id')->index()->nullable(); // Links to brands table
             $table->foreign('brand_id')->references('id')->on('brands')->onDelete('cascade');
 
