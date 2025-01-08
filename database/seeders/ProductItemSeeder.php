@@ -1,0 +1,46 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\ProductsSystem\ProductSystem\ProductItem;
+use Illuminate\Database\Seeder;
+
+class ProductItemSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $productItems = [
+            [
+                'original_price' => 20.00,
+                'sale_price' => 15.99,
+                'product_barcode' => '123456789012',
+                'stock_quantity' => 50,
+                'market_id' => 1, // Assuming Market ID exists
+                'product_id' => 1, // Assuming Product ID exists
+            ],
+            [
+                'original_price' => 50.00,
+                'sale_price' => 45.00,
+                'product_barcode' => '987654321098',
+                'stock_quantity' => 30,
+                'market_id' => 2, // Assuming Market ID exists
+                'product_id' => 2, // Assuming Product ID exists
+            ],
+            [
+                'original_price' => 10.00,
+                'sale_price' => 8.99,
+                'product_barcode' => '112233445566',
+                'stock_quantity' => 100,
+                'market_id' => 3, // Assuming Market ID exists
+                'product_id' => 3, // Assuming Product ID exists
+            ],
+        ];
+
+        foreach ($productItems as $item) {
+            ProductItem::create($item);
+        }
+    }
+}

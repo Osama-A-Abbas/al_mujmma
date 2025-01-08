@@ -2,9 +2,10 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Database\Seeders\SizeOptionSeeder;
+use Database\Seeders\ProductCategorySeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -13,24 +14,35 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        
+
         $this->call([
+            // SYSTEM ESSENTIALS
             UserTypeSeeder::class,
             StatusTypeSeeder::class,
             StatusSeeder::class,
 
+            
             AddressSeeder::class,
-
             WalletSeeder::class,
 
+            // USERS
             UserSeeder::class,
             MarketSeeder::class,
             CollectorSeeder::class,
             AdminSeeder::class,
 
+            // CATEGORY SYSTEM
             SizeCategorySeeder::class,
             SizeOptionSeeder::class,
-            ProductCategorySeeder::class
+            ProductCategorySeeder::class,
+
+            //PRODUCTS SYSTEM
+            BrandSeeder::class,
+            ProductSeeder::class,
+            //PRODUCT ITEM SYSTEM
+            ProductItemSeeder::class,
+            ProductVariationSeeder::class,
+            ProductImageSeeder::class,
         ]);
     }
 }
