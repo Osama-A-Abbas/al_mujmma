@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id');
-            $table->unsignedBigInteger('transaction_type_id');
-            $table->unsignedBigInteger('status_id');
+            $table->unsignedBigInteger('user_id')->nullable();
+            $table->unsignedBigInteger('transaction_type_id')->nullable();
+            $table->unsignedBigInteger('status_id')->nullable();
 
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->foreign('transaction_type_id')->references('id')->on('transaction_types')->onDelete('cascade');

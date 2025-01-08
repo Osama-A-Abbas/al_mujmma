@@ -17,9 +17,10 @@ class AddressFactory extends Factory
             'address_line_2' => $this->faker->secondaryAddress,
             'city' => $this->faker->city,
             'country' => $this->faker->country,
+            'region' => $this->faker->state,
             'postal_code' => $this->faker->postcode,
-            'street_number' => $this->faker->buildingNumber,
-            'unit_number' => $this->faker->randomDigitNotNull,
+            'street_name' => $this->faker->streetName,
+            'unit_number' => $this->faker->buildingNumber,
             'location_google_maps' => $this->faker->url,
             'is_primary' => false,
         ];

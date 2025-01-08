@@ -11,8 +11,9 @@ class AddressResource extends JsonResource
         return [
             'id' => $this->id,
             'country' => $this->country,
+            'region' => $this->region,
             'city' => $this->city,
-            'street_number' => $this->street_number,
+            'street_name' => $this->street_name,
             'unit_number' => $this->unit_number,
             'address_line_1' => $this->address_line_1,
             'address_line_2' => $this->address_line_2,

@@ -19,11 +19,12 @@ class AddressRequest extends FormRequest
             'address_line_2' => 'nullable|string|max:255',
             'city' => 'required|string|max:255',
             'country' => 'required|string|max:255',
+            'region' => 'required|string|max:255',
             'postal_code' => 'required|string|max:20',
-            'street_number' => 'nullable|string|max:50',
+            'street_name' => 'required|string|max:50',
             'unit_number' => 'nullable|string|max:50',
             'location_google_maps' => 'nullable|url',
-            'is_primary' => 'nullable|boolean',
+            'is_primary' => 'required|boolean',
         ];
     }
     public function messages()
@@ -43,6 +44,9 @@ class AddressRequest extends FormRequest
             'country.required' => 'Please provide the country.',
             'country.string' => 'Country must be a valid string.',
             'country.max' => 'Country can have a maximum of 255 characters.',
+            'region.required' => 'Please provide the Region.',
+            'region.string' => 'Region must be a valid string.',
+            'region.max' => 'Region can have a maximum of 255 characters.',
             'is_primary.boolean' => 'Is Primary must be a boolean value.',
             'is_primary.nullable' => 'If no value is provided, it will be considered as non-primary.',
         ];

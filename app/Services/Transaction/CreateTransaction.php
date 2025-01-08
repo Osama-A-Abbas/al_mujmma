@@ -10,23 +10,15 @@ use Illuminate\Support\Facades\DB;
 
 class CreateTransaction  
 {
-    public function createTransaction(TransactionRequest $request)
-    {
-        $user = auth()->user();  // Get the authenticated user
+public function createTransaction(array $transactionData)
+{
+    $transaction = Transaction::create($transactionData);
+    
+    // Log the created transaction
+    Log::info('Transaction created:', ['transaction' => $transaction]);
 
-        // Prepare transaction data  
-        $transactionData = array_merge($request->validated(), ['user_id' => $user->id]);
+    // Return the created transaction as a resource
+    return new TransactionResource($transaction);
+}
 
-        // Use transaction to handle multiple database operations atomically  
-        DB::transaction(function () use ($transactionData, &$transaction) {
-            // Create the transaction in the database  
-            $transaction = Transaction::create($transactionData);
-        });
-
-        // Log the created transaction  
-        Log::info('Transaction created:', ['transaction' => $transaction]);
-
-        // Return the created transaction as a resource  
-        return new TransactionResource($transaction);
-    }
 }

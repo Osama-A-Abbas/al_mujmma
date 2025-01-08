@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 
 use App\Http\Requests\Transaction\TransactionRequest;
+use App\Http\Requests\Transaction\FilterTransactionRequest;
 use App\Services\Transaction\IndexTransaction;
 use App\Services\Transaction\CreateTransaction;
 use App\Services\Transaction\ShowAuthTransaction;
@@ -42,11 +43,28 @@ class TransactionController extends Controller
     /**
      * Display a listing of the transactions.
      */
-    public function index()
+    public function index(FilterTransactionRequest $request) 
     {
-        return $this->indexTransaction->getAllTransactions();
+        try {
+            // Get per_page value, with a default of 20
+            $perPage = $request->input('per_page', 20);
+    
+            // Exclude 'per_page' from the filters
+            $filters = collect($request->validated())->except('per_page')->toArray();
+    
+            // Call the service method to get filtered and paginated addresses
+            $response = $this->indexTransaction->getAllTransactions($filters, $perPage);
+    
+            // Return the response in JSON format
+            return response()->json($response, 200);
+        } catch (\RuntimeException $e) {
+            // Handle database-related exceptions
+            return response()->json(['message' => $e->getMessage()], $e->getCode());
+        } catch (\Exception $e) {
+            // Handle other unexpected exceptions
+            return response()->json(['message' => 'An unexpected error occurred.'], 500);
+        }
     }
-
     /**
      * Create a new transaction for the authenticated user.
      */
@@ -66,7 +84,7 @@ class TransactionController extends Controller
     /**
      * Display the specified transaction by ID.
      */
-    public function showById(int $id)
+    public function showTransactionsById(int $id)
     {
         return $this->showTransactionById->showTransactionById($id);
     }

@@ -10,7 +10,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
 Route::middleware('auth:sanctum')->group(function () {
     // Create a new transaction for the authenticated user
-    Route::post('transactions', [TransactionController::class, 'store']);
+    Route::post('transaction', [TransactionController::class, 'store']);
 });
 
 Route::middleware(['auth:sanctum', 'admin.only'])->group(function () {
@@ -18,7 +18,7 @@ Route::middleware(['auth:sanctum', 'admin.only'])->group(function () {
     Route::get('transactions', [TransactionController::class, 'index']);
 
     // Show a specific transaction by ID
-    Route::get('transactions/{id}', [TransactionController::class, 'showById']);
+    Route::get('transactions/{id}', [TransactionController::class, 'showTransactionsById']);
 
     // Update a specific transaction
     Route::put('transactions/{transactionId}', [TransactionController::class, 'update']);

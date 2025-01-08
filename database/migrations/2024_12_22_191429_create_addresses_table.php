@@ -12,8 +12,9 @@ class CreateAddressesTable extends Migration
             $table->id();
             $table->unsignedBigInteger('user_id');
             $table->string('country', 100);
+            $table->string('region', 100);
             $table->string('city', 100);
-            $table->string('street_number', 255);
+            $table->string('street_name', 255);
             $table->string('unit_number', 50)->nullable();
             $table->text('address_line_1');
             $table->text('address_line_2')->nullable();
