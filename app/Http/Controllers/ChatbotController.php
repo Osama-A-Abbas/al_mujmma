@@ -10,10 +10,10 @@ class ChatbotController extends Controller
 {
     protected $chatbotService;
 
-    public function __construct(ChatbotService $chatbotService,) {
+    // public function __construct(ChatbotService $chatbotService,) {
 
-        $this->chatbotService = $chatbotService;
-    }
+    //     $this->chatbotService = $chatbotService;
+    // }
 
     /**
      * Get chatbot response for the authenticated user.
