@@ -2,7 +2,7 @@
 
 namespace App\Services\ProductsSystem\ProductSystem\ProductImage;
 
-use App\Models\ProductsSystem\ProductSystem\Product;
+use App\Models\ProductsSystem\ProductSystem\ProductImage;
 
 class IndexProductImage
 {
@@ -10,11 +10,11 @@ class IndexProductImage
     {
         try {
             // Start a query builder
-            $query = Product::query();
+            $query = ProductImage::query();
 
             // Dynamically apply filters
             foreach ($filters as $key => $value) {
-                if ($key === 'product_name' || $key === 'product_description' || $key === 'care_instructions' || $key === 'about') {
+                if ($key === 'product_name') {
                     $query->where($key, 'LIKE', '%' . $value . '%');
                 } elseif ($value !== null) {
                     $query->where($key, $value);
@@ -23,9 +23,9 @@ class IndexProductImage
 
             // Apply pagination - perPage value is coming from the request
             //thus it is handling the number of return resource dynamicly
-            $productsCategory = $query->paginate($perPage);
+            $productsImage = $query->paginate($perPage);
 
-            return $productsCategory;
+            return $productsImage;
         } catch (\Illuminate\Database\QueryException $e) {
             throw new \RuntimeException('A database error occurred: ' . $e->getMessage(), 500);
         } catch (\Exception $e) {

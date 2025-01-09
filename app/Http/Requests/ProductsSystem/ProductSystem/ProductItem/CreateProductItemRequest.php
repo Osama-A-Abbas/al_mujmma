@@ -27,7 +27,7 @@ class CreateProductItemRequest extends FormRequest
             'stock_quantity' => 'sometimes|nullable|integer|min:0|max:1000000',
             'barcode_image' => 'sometimes|nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
 
-            'market_id' => 'required|integer|exists:markets,id',
+           // 'market_id' => 'required|integer|exists:markets,id',
             'product_id' => 'sometimes|integer|exists:products,id',
         ];
     }
