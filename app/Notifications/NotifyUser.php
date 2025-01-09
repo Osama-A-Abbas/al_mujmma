@@ -54,7 +54,7 @@ class NotifyUser extends Notification
             //
         ];
     }
-    
+
         // Format the database notification
         public function toDatabase($notifiable)
         {

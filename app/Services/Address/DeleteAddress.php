@@ -6,12 +6,12 @@ use App\Models\Address;
 
 class DeleteAddress
 {
-    public function deleteAddress(int $id)
+    public function deleteAddress(int $address_id)
     {
         $user = auth()->user();
 
         // Find the address by ID
-        $address = $user->addresses()->find($id);
+        $address = $user->addresses()->find($address_id);
 
         // If no address found, return an error message
         if (!$address) {

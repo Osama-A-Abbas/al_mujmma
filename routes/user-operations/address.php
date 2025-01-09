@@ -16,20 +16,23 @@ Route::middleware('auth:sanctum')->group(function () {
     // DELETE request to delete an address by ID for the logged-in user
     Route::delete('user/address/{id}', [AddressController::class, 'destroy']);
 });
+
 Route::middleware('auth:sanctum')->group(function () {
     // Display the authenticated user's address
     // GET request to show the addresses for the logged-in user
-    Route::get('user-auth-addresses', [AddressController::class, 'showAuth']);
+    Route::get('addresses', [AddressController::class, 'showAuth']);
+
 });
 
+// Display a list of addresses for the authenticated user
+// GET request to show all addresses for the logged-in user (with pagination if needed)
+Route::get('addresses', [AddressController::class, 'index']);
+Route::get('address/{id}', [AddressController::class, 'showById']);
+
 Route::middleware(['auth:sanctum', 'admin.only'])->group(function () {
-    // Display a list of addresses for the authenticated user
-    // GET request to show all addresses for the logged-in user (with pagination if needed)
-    Route::get('addresses', [AddressController::class, 'index']);
 
     // Display a specific address by ID for the authenticated user
     // GET request to show a specific address by ID for the logged-in user
     Route::get('user/address/{id}', [AddressController::class, 'showById']); // Admin or authenticated user can view the address
 
 });
-

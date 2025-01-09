@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\JsonResponse;
 use App\Http\Resources\Address\AddressResource;
 
-class ShowAddressById
+class ShowAddress
 {
     /**
      * Execute the service logic to show an address by ID.
@@ -15,9 +15,9 @@ class ShowAddressById
      * @param  int  $id
      * @return JsonResponse
      */
-    public function showAddressById(int $id): JsonResponse
+    public function showAddress(int $address_id): JsonResponse
     {
-        $address = Address::find($id);
+        $address = Address::find($address_id);
 
         // If the address is not found, return a 404 response
         if (!$address) {

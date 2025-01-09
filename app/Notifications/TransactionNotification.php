@@ -47,7 +47,7 @@ class TransactionNotification extends Notification
             ->line('Your transaction has been processed.')
             ->line('Transaction ID: ' . $this->transactionDetails['transaction_id'])
             ->line('Amount: ' . $this->transactionDetails['amount'])
-            ->line('Status: ' . $this->transactionDetails['status'])
+            ->line('Status: ' . $this->transactionDetails['status_id'])
             ->action('View Transaction', url('/transactions/' . $this->transactionDetails['transaction_id']))
             ->line('Thank you for using our application!');
     }
@@ -61,10 +61,12 @@ class TransactionNotification extends Notification
     public function toDatabase($notifiable)
     {
         return [
-            'transaction_id' => $this->transactionDetails['transaction_id'],
-            'amount' => $this->transactionDetails['amount'],
-            'status' => $this->transactionDetails['status'],
-            'message' => 'Your transaction has been updated.',
+            'transaction_id' => $this->transactionDetails['transaction_id'] ?? null,
+            'amount' => $this->transactionDetails['amount'] ?? null,
+            'payment_method_id' => $this->transactionDetails['payment_method_id'] ?? null,
+            'transaction_date' => $this->transactionDetails['transaction_date'] ?? now()->format('Y-m-d H:i:s'),
+            'status_id' => $this->transactionDetails['status_id'] ?? null,
+            'description' => 'Your transaction has been updated.',
         ];
     }
 }

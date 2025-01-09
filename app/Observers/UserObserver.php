@@ -32,7 +32,6 @@ class UserObserver
     public function created(User $user): void
     {
         // Queue the job to send OTP email
-        Wallet::create(['user_id' => $user->id]);
 
         SendOtpEmail::dispatch($user->email, $user->otp_generated);
 

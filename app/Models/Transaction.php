@@ -12,6 +12,7 @@ class Transaction extends Model
     protected $table = 'transactions';
 
     protected $fillable = [
+        'id',
         'user_id',
         'transaction_type_id',
         'status_id',

@@ -8,34 +8,29 @@ use App\Http\Requests\Transaction\TransactionRequest;
 use App\Http\Requests\Transaction\FilterTransactionRequest;
 use App\Services\Transaction\IndexTransaction;
 use App\Services\Transaction\CreateTransaction;
-use App\Services\Transaction\ShowAuthTransaction;
-use App\Services\Transaction\ShowTransactionById;
+use App\Services\Transaction\ShowTransaction;
 use App\Services\Transaction\DeleteTransaction;
 use App\Services\Transaction\UpdateTransaction;
-use App\Models\User;
 
 class TransactionController extends Controller
 {
     protected $indexTransaction;
     protected $createTransaction;
-    protected $showAuthTransaction;
-    protected $showTransactionById;
+    protected $showTransaction;
     protected $updateTransaction;
     protected $deleteTransaction;
 
     public function __construct(
         IndexTransaction $indexTransaction,
         CreateTransaction $createTransaction,
-        ShowAuthTransaction $showAuthTransaction,
-        ShowTransactionById $showTransactionById,
+        ShowTransaction $showTransaction,
         UpdateTransaction $updateTransaction,
         DeleteTransaction $deleteTransaction
 
     ) {
         $this->indexTransaction = $indexTransaction;
         $this->createTransaction = $createTransaction;
-        $this->showAuthTransaction = $showAuthTransaction;
-        $this->showTransactionById = $showTransactionById;
+        $this->showTransaction = $showTransaction;
         $this->updateTransaction = $updateTransaction;
         $this->deleteTransaction = $deleteTransaction;
     }
@@ -68,40 +63,32 @@ class TransactionController extends Controller
     /**
      * Create a new transaction for the authenticated user.
      */
-    public function store(TransactionRequest $request)
+    public function store(array $transactionData)
     {
-        return $this->createTransaction->createTransaction($request);
-    }
-
-    /**
-     * Display the authenticated user's transactions.
-     */
-    public function showAuth()
-    {
-        return $this->showAuthTransaction->showTransactions();
+        return $this->createTransaction->createTransaction( $transactionData);
     }
 
     /**
      * Display the specified transaction by ID.
      */
-    public function showTransactionsById(int $id)
+    public function show(int $transaction_id)
     {
-        return $this->showTransactionById->showTransactionById($id);
+        return $this->showTransaction->showTransaction($transaction_id);
     }
 
     /**
      * Update the specified transaction in storage.
      */
-    public function update(TransactionRequest $request, $transactionId)
+    public function update(TransactionRequest $request, $transaction_id)
     {
-        return $this->updateTransaction->updateTransaction($request, $transactionId);
+        return $this->updateTransaction->updateTransaction($request, $transaction_id);
     }
     
     /**
      * Remove the specified transaction from storage.
      */
-    public function destroy(int $id)
+    public function destroy(int $transaction_id)
     {
-        return $this->deleteTransaction->deleteTransaction($id);
+        return $this->deleteTransaction->deleteTransaction($transaction_id);
     }
 }
