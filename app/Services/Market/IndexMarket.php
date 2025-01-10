@@ -11,7 +11,7 @@ class IndexMarket
     {
 
         // USE ONE OF THE FOLLOWING OR CREATE A SEPERATE FUNCTION FOR EACH
-        $market = Market::paginate(10); // return a specific number of Collectors per page
+        $market = Market::paginate(100); // return a specific number of Collectors per page
 
         //$collector = Collector::all(); // return all Collector in the database
 

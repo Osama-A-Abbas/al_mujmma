@@ -47,7 +47,7 @@ class DeleteProductItem
             // Return a success response
             return response()->json([
                 'message' => 'Product Item deleted successfully.',
-                'deleted_product_info' => $productItemInfo,
+                'deleted_product_item_info' => $productItemInfo,
                 'deleted_by' => Auth::user()->only(['id', 'name', 'email', 'user_type_id', 'status_id']),
             ], 200);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {

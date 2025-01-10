@@ -41,7 +41,7 @@ class ProductItem extends Model
      */
     public function variations()
     {
-        return $this->hasMany(ProductVariation::class);
+        return $this->hasMany(ProductSizeVariation::class);
     }
 
     /**

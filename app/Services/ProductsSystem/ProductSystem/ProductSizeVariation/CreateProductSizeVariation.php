@@ -1,17 +1,17 @@
 <?php
 //use App\Services\ProductsSystem\ProductSystem\Product\CreateProduct;
-namespace App\Services\ProductsSystem\ProductSystem\ProductVariation;
-use App\Models\ProductsSystem\ProductSystem\Product;
+namespace App\Services\ProductsSystem\ProductSystem\ProductSizeVariation;
+use App\Models\ProductsSystem\ProductSystem\ProductSizeVariation;
 use Illuminate\Support\Facades\DB;
 
-class CreateProductVariation
+class CreateProductSizeVariation
 {
     public function execute($request)
     {
         try{
             DB::beginTransaction();
 
-            $product = Product::create($request->all());
+            $product = ProductSizeVariation::create($request->all());
 
             DB::commit();
             return $product;
