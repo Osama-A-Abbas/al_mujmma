@@ -15,6 +15,8 @@ use App\Services\Collector\UpdateCollector;
 use App\Http\Requests\Auth\BaseUpdateRequest;
 use App\Http\Requests\Collector\CollectorUpdateRequest;
 use App\Services\Collector\DeleteCollector;
+use App\Http\Requests\Collector\FilterCollectorRequest;
+use App\Http\Resources\Collector\CollectorIndexResource;
 
 class CollectorController extends Controller
 {
@@ -43,11 +45,24 @@ class CollectorController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(FilterCollectorRequest $request)
     {
-        // $this->authorize('viewAll', Collector::class); // Authorize based on the Collector Policy !!IGNORE FOR NOW!!
-        return $this->indexCollector->execute();
+        try {
+            $perPage = $request->input('per_page', 20);
+            $filters = collect($request->validated())->except(['per_page', 'view_mode'])->toArray();
+            $viewMode = $request->input('view_mode', 'own');
+
+            $response = $this->indexCollector->execute(auth()->user(), $filters, $perPage, $viewMode);
+
+            return response()->json(CollectorIndexResource::collection($response), 200);
+        } catch (\RuntimeException $e) {
+            return response()->json(['message' => $e->getMessage()], $e->getCode());
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'An unexpected error occurred.'], 500);
+        }
     }
+
+
 
     /**
      * Display the specified resource.
