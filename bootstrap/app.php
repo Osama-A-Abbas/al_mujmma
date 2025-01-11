@@ -7,6 +7,8 @@ use Illuminate\Foundation\Configuration\Middleware;
 use App\Http\Middleware\Admin\AdminOnly;
 use App\Http\Middleware\Market\MarketOnly;
 use App\Http\Middleware\MarketAndAdminOnly;
+use  App\Http\Middleware\AdminOrOwnerMiddleware;
+use  App\Http\Middleware\OwnerOnlyMiddleware;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -29,6 +31,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin.only' => AdminOnly::class, // AdminOnly middleware
             'market.only' => MarketOnly::class, // MarketOnly middleware
             'market.and.admin.only' => MarketAndAdminOnly::class, // MarketAndAdminOnly middleware
+            'admin.or.owner' => AdminOrOwnerMiddleware::class,
+            'owner.only' => OwnerOnlyMiddleware::class
         ]);
 
         //
