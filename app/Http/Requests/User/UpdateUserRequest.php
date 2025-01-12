@@ -44,6 +44,8 @@ class UpdateUserRequest extends FormRequest
                 'regex:/[0-9]/',       // Number
                 'regex:/[@$!%*?&#]/',  // Special char
             ],
+            'status_id' => 'sometimes|integer|exists:statuses,id',
+
         ];
     }
 
@@ -60,6 +62,9 @@ class UpdateUserRequest extends FormRequest
             'password.regex' => 'Password must include at least one uppercase letter, one number, and one special character.',
             'password.min' => 'Password must be at least 8 characters.',
             'password.max' => 'Password must not exceed 24 characters.',
+
+            'status_id.in' => 'Invalid User status.',
+            'status_id.exists' => 'The selected status is invalid.',
         ];
     }
 }

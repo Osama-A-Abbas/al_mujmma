@@ -38,7 +38,7 @@ class StatusSeeder extends Seeder
             ],
             [
                 'status_name' => 'under_revision',
-                'status_description' => 'The user account is suspended due to violations or other reasons.',
+                'status_description' => 'The user account is under revision.',
                 'status_type_id' => 1, // user_account_status
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -69,7 +69,37 @@ class StatusSeeder extends Seeder
             ],
             [
                 'status_name' => 'closed',
-                'status_description' => 'The shopping cart has been checked out or abandoned.',
+                'status_description' => 'The shopping cart has been checked out.',
+                'status_type_id' => 3, // shopping_cart_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'abandoned',
+                'status_description' => 'The shopping cart has been abandoned by the user.',
+                'status_type_id' => 3, // shopping_cart_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+
+            // shopping_cart_item_status
+            [
+                'status_name' => 'active',
+                'status_description' => 'The shopping cart item is currently active and in use.',
+                'status_type_id' => 3, // shopping_cart_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'removed',
+                'status_description' => 'The shopping cart item has been removed.',
+                'status_type_id' => 3, // shopping_cart_status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'checked_out',
+                'status_description' => 'The shopping cart item has been checked out.',
                 'status_type_id' => 3, // shopping_cart_status
                 'created_at' => now(),
                 'updated_at' => now(),
