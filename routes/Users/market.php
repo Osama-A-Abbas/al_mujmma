@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/markets', [MarketController::class, 'index']); // List all markets
 Route::get('/markets/{id}', [MarketController::class, 'show']); // Get market by ID
 
-Route::middleware(['auth:sanctum'])->group(function () {
+Route::middleware(['auth:sanctum', 'market.and.admin.only'])->group(function () {
     Route::put('/markets/{id}', [MarketController::class, 'update']); // Update market by ID
     Route::delete('/markets/{id}', [MarketController::class, 'destroy']); // Delete market by ID
 });
