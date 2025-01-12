@@ -6,7 +6,6 @@ use App\Http\Requests\Address\AddressRequest;
 use App\Http\Requests\Address\FilterAddressRequest;
 use App\Services\Address\IndexAddress;
 use App\Services\Address\CreateAddress;
-use App\Services\Address\ShowAuthAddress;
 use App\Services\Address\ShowAddress;
 use App\Services\Address\DeleteAddress;
 use App\Services\Address\UpdateAddress;
@@ -15,7 +14,6 @@ class AddressController extends Controller
 {
     protected $indexAddress;
     protected $createAddress;
-    protected $showAuthAddress;
     protected $showAddress;
     protected $deleteAddress;
     protected $updateAddress;
@@ -23,14 +21,12 @@ class AddressController extends Controller
     public function __construct(
         IndexAddress $indexAddress,
         CreateAddress $createAddress,
-        ShowAuthAddress $showAuthAddress,
         ShowAddress $showAddress,
         DeleteAddress $deleteAddress,
         UpdateAddress $updateAddress
     ) {
         $this->indexAddress = $indexAddress;
         $this->createAddress = $createAddress;
-        $this->showAuthAddress = $showAuthAddress;
         $this->showAddress = $showAddress;
         $this->deleteAddress = $deleteAddress;
         $this->updateAddress = $updateAddress;
@@ -73,7 +69,7 @@ class AddressController extends Controller
     /**
      * Display the specified address by ID.
      */
-    public function showAddress(int $address_id)
+    public function show(int $address_id)
     {
         return $this->showAddress->showAddress($address_id);
     }

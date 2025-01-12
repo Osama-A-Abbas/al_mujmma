@@ -7,18 +7,23 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class NotifyUser extends Notification
+class UserNotification extends Notification implements ShouldQueue
 {
     use Queueable;
-
-    private $message;
 
     /**
      * Create a new notification instance.
      */
-    public function __construct($message)
+    public $message;
+    public $subject;
+    public $actionUrl;
+
+
+    public function __construct($message, $subject, $actionUrl = null)
     {
+        $this->subject = $subject;
         $this->message = $message;
+        $this->actionUrl = $actionUrl ?? url('/account');;
     }
 
     /**
@@ -37,30 +42,18 @@ class NotifyUser extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('New Notification')
+            ->subject($this->subject)
             ->line($this->message)
-            ->action('View App', url('/'))
-            ->line('Thank you for using our application!');
+            ->action('View Your Account', $this->actionUrl);
     }
-
-    /**
-     * Get the array representation of the notification.
-     *
-     * @return array<string, mixed>
-     */
-    public function toArray(object $notifiable): array
+    
+    public function toDatabase($notifiable)
     {
         return [
-            //
+            'title' => $this->subject,
+            'message' => $this->message,
+            'action_url' => $this->actionUrl,
         ];
     }
 
-        // Format the database notification
-        public function toDatabase($notifiable)
-        {
-            return [
-                'message' => $this->message,
-                'user_id' => $notifiable->id,
-            ];
-        }
 }

@@ -7,44 +7,50 @@ use Illuminate\Http\Request;
 
 use App\Services\User\IndexUsers;
 use App\Services\User\UpdateUser;
-use App\Services\User\ShowAuthUser;
-use App\Services\User\ShowUserById;
+use App\Services\User\ShowUser;
 use App\Services\User\DeleteUser;
-
-
+use App\Http\Requests\User\FilterUserRequest;
 use App\Http\Requests\User\UpdateUserRequest;
 
 class UserController extends Controller
 {
     protected $indexUsers;
     protected $updateUser;
-    protected $showAuthUser;
-    protected $showUserById;
+    protected $showUser;
     protected $deleteUser;
-    public function __construct(IndexUsers $indexUsers, UpdateUser $updateUser, ShowAuthUser $showAuthUser, ShowUserById $showUserById, DeleteUser $deleteUser)
+    public function __construct(IndexUsers $indexUsers, UpdateUser $updateUser, ShowUser $showUser, DeleteUser $deleteUser)
     {
         $this->indexUsers = $indexUsers;
         $this->updateUser = $updateUser;
-        $this->showAuthUser = $showAuthUser;
-        $this->showUserById = $showUserById;
+        $this->showUser = $showUser;
         $this->deleteUser = $deleteUser;
     }
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        return $this->indexUsers->execute();
-    }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show()
+    public function index(FilterUserRequest $request) 
     {
-        return $this->showAuthUser->execute();
+        try {
+            // Get per_page value, with a default of 20
+            $perPage = $request->input('per_page', 20);
+    
+            // Exclude 'per_page' from the filters
+            $filters = collect($request->validated())->except('per_page')->toArray();
+    
+            // Call the service method to get filtered and paginated users
+            $response = $this->indexUsers->execute($filters, $perPage);
+    
+            // Return the response in JSON format
+            return response()->json($response, 200);
+        } catch (\RuntimeException $e) {
+            // Handle database-related exceptions
+            return response()->json(['message' => $e->getMessage()], $e->getCode());
+        } catch (\Exception $e) {
+            // Handle other unexpected exceptions
+            return response()->json(['message' => 'An unexpected error occurred.'], 500);
+        }
     }
-
 
     /**
      * Display the specified user resource by ID.
@@ -53,9 +59,9 @@ class UserController extends Controller
      *
      * @return \Illuminate\Http\JsonResponse|UserIndexResource The user resource or an error response.
      */
-    public function showById(int $id)
+    public function show(int $id)
     {
-        return $this->showUserById->execute($id);
+        return $this->showUser->execute($id);
     }
 
     

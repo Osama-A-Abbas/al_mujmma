@@ -5,7 +5,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 //use App\Http\Requests\User\CreateUserRequest;
 use App\Http\Requests\Auth\RegisterUserRequest;
-
+use App\Notifications\UserNotification;
 class CreateUser //store method in UserController
 {
     public function execute(RegisterUserRequest $request): User

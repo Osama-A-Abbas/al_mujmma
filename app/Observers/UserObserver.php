@@ -6,6 +6,8 @@ use App\Jobs\Auth\SendOtpEmail;
 use App\Models\Wallet;
 use App\Models\User;
 use App\Services\General\UserStatus\SetDefaultUserStatus;
+use App\Notifications\UserNotification;
+use App\Jobs\Auth\SendUserNotification;
 
 class UserObserver
 {
@@ -32,12 +34,15 @@ class UserObserver
     public function created(User $user): void
     {
         // Queue the job to send OTP email
-
         SendOtpEmail::dispatch($user->email, $user->otp_generated);
 
-        // Queue the job to create a wallet
+        // Notify user when they are created
+        $message = "Your profile has been created successfully.";
+        $subject = "Account created";
+        $url = url('/api/login');
+        $user->notify(new UserNotification($message, $subject, $url));
 
-        // CreateWallet::dispatch($user);
+        // Queue the job to create a wallet
         $wallet = Wallet::create([
             'user_id' => $user->id,
         ]);

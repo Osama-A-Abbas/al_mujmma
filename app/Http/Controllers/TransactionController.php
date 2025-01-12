@@ -47,7 +47,7 @@ class TransactionController extends Controller
             // Exclude 'per_page' from the filters
             $filters = collect($request->validated())->except('per_page')->toArray();
     
-            // Call the service method to get filtered and paginated addresses
+            // Call the service method to get filtered and paginated transactions
             $response = $this->indexTransaction->getAllTransactions($filters, $perPage);
     
             // Return the response in JSON format
@@ -60,6 +60,7 @@ class TransactionController extends Controller
             return response()->json(['message' => 'An unexpected error occurred.'], 500);
         }
     }
+    
     /**
      * Create a new transaction for the authenticated user.
      */
@@ -79,7 +80,7 @@ class TransactionController extends Controller
     /**
      * Update the specified transaction in storage.
      */
-    public function update(TransactionRequest $request, $transaction_id)
+    public function update(TransactionRequest $request, int $transaction_id)
     {
         return $this->updateTransaction->updateTransaction($request, $transaction_id);
     }

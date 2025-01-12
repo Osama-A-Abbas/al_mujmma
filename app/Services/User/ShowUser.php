@@ -8,7 +8,7 @@ use App\Models\User;
 use App\Services\General\Auth\ValidateId;
 
 // a general method that will be used to show a collector by id
-class ShowUserById
+class ShowUser
 {
 /**
  * Execute the service to show a user by ID.

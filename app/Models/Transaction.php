@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Observers\TransactionObserver;
 
 class Transaction extends Model
 {
@@ -25,9 +26,12 @@ class Transaction extends Model
         'transaction_date' => 'datetime',
     ];
 
+
     protected static function boot()  
     {
         parent::boot();
+
+        Transaction::observe(classes: TransactionObserver::class);
 
         static::creating(function ($transaction) {
             if (is_null($transaction->transaction_date)) {

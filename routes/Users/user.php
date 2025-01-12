@@ -5,25 +5,14 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\EnsureSessionActive;
 
 
-Route::middleware(['auth:sanctum',  'admin.only'])->group(function () {
-    Route::get('/users', [UserController::class, 'index']);
+Route::get('/users', [UserController::class, 'index']);
 
-});
-
-Route::middleware(['auth:sanctum'])->group(function () {
-    Route::get('/user', [UserController::class, 'show']);
-});
+Route::get('/user', [UserController::class, 'show']);
 
 Route::middleware(['auth:sanctum'])->group(function () {
-    Route::get('/user/{id}', [UserController::class, 'showById']);
-});
 
-Route::middleware(['auth:sanctum'])->group(function () {
     Route::put('/user/update', [UserController::class, 'update']);
-
 });
-
-
 
 // Route::middleware(['auth:sanctum'])->group(function () {
 //     Route::delete('/user/delete', [UserController::class, 'destroy']);

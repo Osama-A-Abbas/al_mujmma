@@ -5,9 +5,9 @@ namespace App\Services\Wallet;
 use App\Http\Resources\Wallet\WalletResource;
 use App\Models\Wallet;
 
-class ShowWalletById
+class ShowWallet
 {
-    public function showWalletById($walletId)
+    public function showWallet($walletId)
     {
         $wallets = Wallet::find($walletId);
 

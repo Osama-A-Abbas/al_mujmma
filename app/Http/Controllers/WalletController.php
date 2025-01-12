@@ -3,17 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Services\Wallet\IndexWallet;
-use App\Services\Wallet\ShowAuth;
 use App\Services\Wallet\UpdateWallet;
-use App\Services\Wallet\ShowWalletById;
+use App\Services\Wallet\ShowWallet;
 use App\Http\Requests\Wallet\WalletRequest;
+use App\Http\Requests\Wallet\FilterWalletRequest;
+
 class WalletController extends Controller
 {
     protected $indexWallet;
 
     protected $showWallet;
 
-    protected $showWalletById;
 
 
     protected $updateWallet;
@@ -21,39 +21,46 @@ class WalletController extends Controller
 
     public function __construct( 
     IndexWallet  $indexWallet,
-    ShowAuth  $showWallet,
-    ShowWalletById  $showWalletById,
+    ShowWallet  $showWallet,
     UpdateWallet  $updateWallet,
     ){
         $this->indexWallet = $indexWallet;
         $this->showWallet = $showWallet;
-        $this->showWalletById = $showWalletById;
         $this->updateWallet = $updateWallet;
     }
 
     /**
      * List all wallets.
      */
-    public function index()
+    public function index(FilterWalletRequest $request) 
     {
-        return $this->indexWallet->getAllWallets();
-    }
-
-    /**
-     * Show the authenticated user's wallet.
-     */
-    public function showAuth()
-    {
-        return $this->showWallet->showWalletForUser();
- 
+        try {
+            // Get per_page value, with a default of 20
+            $perPage = $request->input('per_page', 20);
+    
+            // Exclude 'per_page' from the filters
+            $filters = collect($request->validated())->except('per_page')->toArray();
+    
+            // Call the service method to get filtered and paginated Wallets
+            $response = $this->indexWallet->getAllWallets($filters, $perPage);
+    
+            // Return the response in JSON format
+            return response()->json($response, 200);
+        } catch (\RuntimeException $e) {
+            // Handle database-related exceptions
+            return response()->json(['message' => $e->getMessage()], $e->getCode());
+        } catch (\Exception $e) {
+            // Handle other unexpected exceptions
+            return response()->json(['message' => 'An unexpected error occurred.'], 500);
+        }
     }
 
     /**
      * Show a wallet by its ID.
      */
-    public function showWalletById(int $walletId)
+    public function showWallet(int $walletId)
     {
-        return $this->showWalletById->showWalletById($walletId);
+        return $this->showWallet->showWallet($walletId);
     }
 
     /**

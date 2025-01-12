@@ -10,6 +10,6 @@ class TransactionSeeder extends Seeder
     public function run()
     {
         // Create 50 random transactions
-        Transaction::factory()->count(50)->create();
+        Transaction::factory()->count(5)->create();
     }
 }
