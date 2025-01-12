@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Address\AddressRequest;
+use App\Http\Requests\Address\FilterAddressRequest;
 use App\Services\Address\IndexAddress;
 use App\Services\Address\CreateAddress;
-use App\Services\Address\ShowAuthAddress;
-use App\Services\Address\ShowAddressById;
+use App\Services\Address\ShowAddress;
 use App\Services\Address\DeleteAddress;
 use App\Services\Address\UpdateAddress;
 use App\Models\User;
@@ -14,23 +14,20 @@ class AddressController extends Controller
 {
     protected $indexAddress;
     protected $createAddress;
-    protected $showAuthAddress;
-    protected $showAddressById;
+    protected $showAddress;
     protected $deleteAddress;
     protected $updateAddress;
 
     public function __construct(
         IndexAddress $indexAddress,
         CreateAddress $createAddress,
-        ShowAuthAddress $showAuthAddress,
-        ShowAddressById $showAddressById,
+        ShowAddress $showAddress,
         DeleteAddress $deleteAddress,
         UpdateAddress $updateAddress
     ) {
         $this->indexAddress = $indexAddress;
         $this->createAddress = $createAddress;
-        $this->showAuthAddress = $showAuthAddress;
-        $this->showAddressById = $showAddressById;
+        $this->showAddress = $showAddress;
         $this->deleteAddress = $deleteAddress;
         $this->updateAddress = $updateAddress;
     }
@@ -38,11 +35,29 @@ class AddressController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(FilterAddressRequest $request) 
     {
-        return $this->indexAddress->getAllAddresses();
+        try {
+            // Get per_page value, with a default of 20
+            $perPage = $request->input('per_page', 20);
+    
+            // Exclude 'per_page' from the filters
+            $filters = collect($request->validated())->except('per_page')->toArray();
+    
+            // Call the service method to get filtered and paginated addresses
+            $response = $this->indexAddress->getAllAddresses($filters, $perPage);
+    
+            // Return the response in JSON format
+            return response()->json($response, 200);
+        } catch (\RuntimeException $e) {
+            // Handle database-related exceptions
+            return response()->json(['message' => $e->getMessage()], $e->getCode());
+        } catch (\Exception $e) {
+            // Handle other unexpected exceptions
+            return response()->json(['message' => 'An unexpected error occurred.'], 500);
+        }
     }
-
+    
      /**
      * Create for authenticated user an address.
      */
@@ -52,19 +67,11 @@ class AddressController extends Controller
     }
 
     /**
-     * Display the authenticated user's addresses.
-     */
-    public function showAuth()
-    {
-        return $this->showAuthAddress->showAddress();
-    }
-
-    /**
      * Display the specified address by ID.
      */
-    public function showById(int $id)
+    public function show(int $address_id)
     {
-        return $this->showAddressById->showAddressById($id);
+        return $this->showAddress->showAddress($address_id);
     }
 
     /**
@@ -78,8 +85,8 @@ class AddressController extends Controller
     /**
      * Remove the specified address from storage.
      */
-    public function destroy(int $id)
+    public function destroy(int $address_id)
     {
-        return $this->deleteAddress->deleteAddress($id);
+        return $this->deleteAddress->deleteAddress($address_id);
     }
 }

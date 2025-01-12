@@ -44,3 +44,7 @@ require __DIR__.'/ProductsSystem/ProductSystem/product_image.php';
 require __DIR__.'/ProductsSystem/ProductSystem/product_size_variation.php';
 
 require __DIR__.'/user-operations/address.php';
+
+require __DIR__.'/user-operations/transaction.php';
+
+require __DIR__.'/user-operations/wallet.php';

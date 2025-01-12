@@ -19,7 +19,7 @@ class CreateAddress
                 ['address_line_1', $request->address_line_1],
                 ['city', $request->city],
                 ['postal_code', $request->postal_code],
-                ['street_number', $request->street_number],
+                ['street_name', $request->street_name],
             ])->exists();
     
             if ($existingAddress) {
@@ -37,14 +37,8 @@ class CreateAddress
     
             DB::transaction(function () use ($user, $addressData, $request, &$address) {
                 $address = Address::create($addressData);
-                if ($request->get('is_primary', false)) {
-                    $user->addresses()->update(['is_primary' => false]);
-                    $address->update(['is_primary' => true]);
-                } else {
-                    if ($user->addresses()->count() === 0) {
-                        $address->update(['is_primary' => true]);
-                    }
-                }
+
+                
             });
             Log::info('Address created:', ['address' => $address]);
             // Return the created address as a resource

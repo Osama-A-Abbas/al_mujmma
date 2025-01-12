@@ -23,7 +23,14 @@ class DatabaseSeeder extends Seeder
 
 
             AddressSeeder::class,
-            WalletSeeder::class,
+
+            PaymentMethodsSeeder::class,
+            TransactionTypesSeeder::class,
+            TransactionSeeder::class,
+
+            // OrderSeeder::class,
+
+            // OrderItemSeeder::class,
 
             // USERS
             UserSeeder::class,

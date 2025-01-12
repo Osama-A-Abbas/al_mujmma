@@ -6,16 +6,13 @@ use App\Http\Requests\Auth\RegisterUserRequest;
 use App\Services\User\CreateUser;
 use App\Services\Collector\CreateCollector;
 use App\Services\Market\CreateMarket;
-
 use App\Services\General\OTP\OtpService;
-
 use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class RegisterService
 {
-
     protected $createUser;
     protected $createCollector;
     protected $createMarket;
@@ -76,8 +73,6 @@ class RegisterService
             if ($request->user_type_id == 3) { // market registration
                 $this->createMarket->execute($user, $request);
             }
-
-
 
            DB::commit();
             // Commit the transaction after user is successfully created

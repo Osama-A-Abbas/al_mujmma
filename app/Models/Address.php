@@ -12,8 +12,9 @@ class Address extends Model
     protected $fillable = [ 
         'user_id',
         'country', 
-        'city', 
-        'street_number', 
+        'city',         
+        'region',
+        'street_name', 
         'unit_number', 
         'address_line_1', 
         'address_line_2', 
@@ -22,6 +23,27 @@ class Address extends Model
         'is_primary'
 
     ];
+
+    protected static function boot()
+    {
+        parent::boot();
+    
+        static::creating(function ($address) {
+            // Ensure the first address for a user is always primary
+            if ($address->user->addresses()->count() === 0) {
+                $address->is_primary = true;
+            }
+        });
+    
+        static::created(function ($address) {
+            // If `is_primary` is set in the request, make it primary and unset others
+            if ($address->is_primary) {
+                $address->user->addresses()
+                    ->where('id', '!=', $address->id)
+                    ->update(['is_primary' => false]);
+            }
+        });
+    }
 
     public function user()
     {

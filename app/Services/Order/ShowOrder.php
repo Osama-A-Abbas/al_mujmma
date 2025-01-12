@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Services\Order;
+
+use App\Models\Order;
+use App\Http\Resources\OrderResource;
+
+class ShowOrder
+{
+    public function showOrder(int $orderId)
+    {
+        try {
+            $order = Order::findOrFail($orderId);
+            return OrderResource::collection($order);
+        } catch (\Exception $e) {
+            throw new \RuntimeException('Order not found: ' . $e->getMessage());
+        }
+    }
+}
