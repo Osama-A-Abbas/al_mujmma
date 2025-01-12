@@ -6,6 +6,8 @@ namespace App\Services\Market;
 use App\Http\Resources\Market\IndexMarketResource;
 use App\Models\Market;
 use App\Services\General\Auth\ValidateId;
+use App\Http\Resources\Market\PublicMarketInfoResource;
+
 
 // a general method that will be used to show a collector by id
 class ShowMarketById
@@ -29,5 +31,11 @@ class ShowMarketById
         return new IndexMarketResource($market);
     }
 
+    public function showMarketsPublicInfo()
+    {
+        $market = Market::paginate(20);
+
+        return PublicMarketInfoResource::collection($market);
+    }
 
 }

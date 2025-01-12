@@ -17,14 +17,30 @@ use Illuminate\Http\Request;
 
 //require __DIR__.'/auth.php';
 
+Route::fallback(function () {
+    return response()->json(['message' => 'API route not found.'], 404);
+});
+
+
 require __DIR__.'/my-auth.php';
 
-require __DIR__.'/Users/user-routes.php';
+require __DIR__.'/Users/user.php';
 
-require __DIR__.'/Users/collector-routes.php';
+require __DIR__.'/Users/collector.php';
 
-require __DIR__.'/Users/market-routes.php';
+require __DIR__.'/Users/market.php';
 
-require __DIR__.'/ProductsSystem/CategorySystem/global-category-route.php';
 
-require __DIR__.'/ProductsSystem/CategorySystem/market-category-route.php';
+//CATEGORY SYSTEM ROUTES
+require __DIR__.'/ProductsSystem/CategorySystem/product_category.php';
+require __DIR__.'/ProductsSystem/CategorySystem/size_category.php';
+require __DIR__.'/ProductsSystem/CategorySystem/size_option.php';
+
+//PRODUCT SYSTEM ROUTES
+require __DIR__.'/ProductsSystem/ProductSystem/brand.php';
+require __DIR__.'/ProductsSystem/ProductSystem/product.php';
+require __DIR__.'/ProductsSystem/ProductSystem/product_item.php';
+require __DIR__.'/ProductsSystem/ProductSystem/product_image.php';
+require __DIR__.'/ProductsSystem/ProductSystem/product_size_variation.php';
+
+require __DIR__.'/user-operations/address.php';

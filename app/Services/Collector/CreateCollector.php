@@ -96,7 +96,7 @@ class CreateCollector
         if ($request->hasFile($fileKey)) {
             $path = $this->storeFile(
                 $request->file($fileKey),
-                "Collectors/{$directory}/{$collector->id}"
+                "Collectors/{$collector->id}/{$directory}"
             );
 
             Log::info(ucwords(str_replace('_', ' ', $fileKey)) . " uploaded to: {$path}");
