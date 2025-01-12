@@ -56,9 +56,9 @@ class MarketController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show()
+    public function show(int $id)
     {
-        return $this->showAuthMarket->execute();
+        return $this->showMarketById->execute($id);
     }
 
 
