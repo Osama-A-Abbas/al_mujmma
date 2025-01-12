@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Users;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Market\FilterMarketsRequest;
 use App\Http\Requests\Market\MarketUpdateRequest;
 use Illuminate\Http\Request;
 
@@ -34,16 +35,30 @@ class MarketController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(FilterMarketsRequest $request)
     {
-        return $this->indexMarket->execute();
+        try {
+            // Get per_page separately, with a default of 20
+            $perPage = $request->input('per_page', 20);
+
+            // Exclude per_page from the filters
+            $filters = collect($request->validated())->except('per_page')->toArray();
+
+            $response = $this->indexMarket->execute($filters, $perPage);
+
+            return response()->json($response, 200);
+        } catch (\RuntimeException $e) {
+            return response()->json(['message' => $e->getMessage()], $e->getCode());
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'An unexpected error occurred.'], 500);
+        }
     }
     /**
      * Display the specified resource.
      */
-    public function show()
+    public function show(int $id)
     {
-        return $this->showAuthMarket->execute();
+        return $this->showMarketById->execute($id);
     }
 
 

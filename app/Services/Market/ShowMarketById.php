@@ -14,13 +14,8 @@ class ShowMarketById
 {
     public function execute(int $id)
     {
-        //made the function static because it doesn't depend on a state, thus it could be called like this
-        $validationResponse = ValidateId::validateMarketId($id);
 
-        if ($validationResponse) {
-            return $validationResponse;
-        }
-
+        try{
         $market = Market::findOrFail($id);
 
 
@@ -28,7 +23,13 @@ class ShowMarketById
             return response()->json(['message' => 'Collector not found.'], 404);
         }
 
-        return new IndexMarketResource($market);
+        //return new IndexMarketResource($market);
+        return $market;
+
+
+        }catch(\Exception $e){
+            return response()->json(['message' => 'Collector not found.'], 404);
+        }
     }
 
     public function showMarketsPublicInfo()

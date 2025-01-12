@@ -1,39 +1,29 @@
 <?php
-// App\Services\Collector\ShowUserById;
+// App\Services\Collector\ShowAuthUser;
 
 namespace App\Services\User;
 
 use App\Http\Resources\User\UserIndexResource;
 use App\Models\User;
-use App\Services\General\Auth\ValidateId;
+use Exception;
+use Illuminate\Support\Facades\Log;
 
-// a general method that will be used to show a collector by id
+// show the authentacted user, the user must be logged in to use this function
+// will be used to return private data, like personal profile data, full data of the user
 class ShowUser
 {
-/**
- * Execute the service to show a user by ID.
- *
- * @param int $id The ID of the user to display.
- * @return \Illuminate\Http\JsonResponse|UserIndexResource The user resource or an error response.
- */
-    public function execute(int $id)
+    public function execute(int $user_id)
     {
-        //made the function static because it doesn't depend on a state, thus it could be called like this
-        $validationResponse = ValidateId::validateUserId($id);
+        try {
+            $user = User::findOrFail($user_id);
 
-        if ($validationResponse) {
-            return $validationResponse;
-        }
+            return response()->json([
+                'success' => true,
+                'data' => $user,
+            ], 200);
 
-        $user = User::findOrFail($id);
-
-
-        if (!$user) {
+        } catch (\Exception $e) {
             return response()->json(['message' => 'User not found.'], 404);
         }
-
-        return new UserIndexResource($user);
     }
-
-
 }
