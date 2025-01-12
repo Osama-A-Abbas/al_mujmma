@@ -25,7 +25,6 @@ class UserIndexResource extends JsonResource
             'email'=>$this->email,
             'account_status'=>$this->status->status_name, // this is an example of a relation usage, we accessed the status_name through the relation 'status' which is defined as a method in the User model
             'user_type_id'=>$this->user_type_id,
-            //'card_number' => CardNumberResource::collection($this->cardInfoThrough),
         ];
     }
 }
