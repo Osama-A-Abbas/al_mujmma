@@ -43,4 +43,8 @@ require __DIR__.'/ProductsSystem/ProductSystem/product_item.php';
 require __DIR__.'/ProductsSystem/ProductSystem/product_image.php';
 require __DIR__.'/ProductsSystem/ProductSystem/product_size_variation.php';
 
+// SHOPPING CART SYSTEM
+require __DIR__.'/ProductsSystem/ShoppingCartSystem/shopping_cart_item.php';
+require __DIR__.'/ProductsSystem/ShoppingCartSystem/shopping_cart.php';
+
 require __DIR__.'/user-operations/address.php';

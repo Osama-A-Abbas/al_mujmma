@@ -1,7 +1,7 @@
 <?php
 //Author: Osama Abbas
 
-namespace App\Http\Requests\ShoppingCartSystem\ShoppingCartItem;
+namespace App\Http\Requests\ProductsSystem\ShoppingCartSystem\ShoppingCartItem;
 
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -23,12 +23,10 @@ class UpdateShoppingCartItemRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'original_price' => 'sometimes|numeric|min:0|max:1000000',
-            'sale_price' => 'sometimes|nullable|numeric|min:0|max:1000000',
-            'stock_quantity' => 'sometimes|nullable|integer|min:0|max:1000000',
-            'barcode_image' => 'sometimes|nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-
-            //'market_id' => 'sometimes|integer|exists:markets,id',
+            'shopping_cart_id' => 'required|integer|exists:shopping_carts,id',
+            'product_item_id' => 'required|integer|exists:product_items,id',
+            'status_id' => 'required|integer|exists:statuses,id',
+            'quantity' => 'required|integer|min:1|max:10000',,
             'product_id' => 'sometimes|integer|exists:products,id',
         ];
     }

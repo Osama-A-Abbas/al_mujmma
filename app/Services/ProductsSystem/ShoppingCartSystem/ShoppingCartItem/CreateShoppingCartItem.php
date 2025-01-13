@@ -2,21 +2,32 @@
 
 namespace App\Services\ProductsSystem\ShoppingCartSystem\ShoppingCartItem;
 
-use App\Models\ProductsSystem\ProductSystem\Product;
+use App\Models\ProductsSystem\ShoppingCartSystem\ShoppingCartItem;
 use Illuminate\Support\Facades\DB;
 
 class CreateShoppingCartItem
 {
     public function execute($request)
     {
-        try{
+        try {
             DB::beginTransaction();
 
-            $product = Product::create($request->all());
+            $shoppingCartItem = new ShoppingCartItem($request->all());
+            try {
+                $shoppingCartItem->save(); // This will trigger the observer
+            } catch (\Exception $e) {
+                if ($e->getMessage() === 'incremented') {
+                    DB::commit();
+                    return 'Quantity incremented';
+                }
+
+                throw $e; // Rethrow for other errors
+            }
 
             DB::commit();
-            return $product;
-        }catch(\Exception $e){
+            return $shoppingCartItem;
+        } catch (\Exception $e) {
+            DB::rollBack();
             throw new \Exception($e->getMessage());
         }
     }

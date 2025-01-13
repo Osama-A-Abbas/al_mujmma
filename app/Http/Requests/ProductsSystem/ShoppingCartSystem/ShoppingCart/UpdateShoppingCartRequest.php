@@ -1,7 +1,7 @@
 <?php
 //Author: Osama Abbas
 
-namespace App\Http\Requests\ShoppingCartSystem\ShoppingCart;
+namespace App\Http\Requests\ProductsSystem\ShoppingCartSystem\ShoppingCart;
 
 use Illuminate\Foundation\Http\FormRequest;
 

@@ -1,15 +1,15 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ShoppingCartSystem\ShoppingCartItemController;
+use App\Http\Controllers\ProductsSystem\ShoppingCartSystem\ShoppingCartController;
 
 
 
 // Middleware protected routes
 Route::middleware(['auth:sanctum'])->group(function () {
-    Route::get('/shopping-cart', [ShoppingCartItemController::class, 'index']);
-    Route::post('/shopping-cart', [ShoppingCartItemController::class, 'store']);
-    Route::get('/shopping-cart/{shopping_cart_id}', [ShoppingCartItemController::class, 'show']);
-    Route::put('/shopping-cart/{shopping_cart_id}', [ShoppingCartItemController::class, 'update']);
-    Route::delete('/shopping-cart/{shopping_cart_id}', [ShoppingCartItemController::class, 'destroy']);
+    Route::get('/shopping-cart', [ShoppingCartController::class, 'index']);
+    Route::post('/shopping-cart', [ShoppingCartController::class, 'store']);
+    Route::get('/shopping-cart/{shopping_cart_id}', [ShoppingCartController::class, 'show']);
+    Route::put('/shopping-cart/{shopping_cart_id}', [ShoppingCartController::class, 'update']);
+    Route::delete('/shopping-cart/{shopping_cart_id}', [ShoppingCartController::class, 'destroy']);
 });

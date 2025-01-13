@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Http\Controllers\ShoppingCartSystem;
+namespace App\Http\Controllers\ProductsSystem\ShoppingCartSystem;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\ShoppingCartSystem\ShoppingCart\CreateShoppingCartRequest;
-use App\Http\Requests\ShoppingCartSystem\ShoppingCart\UpdateShoppingCartRequest;
-use App\Http\Requests\ShoppingCartSystem\ShoppingCart\FilterShoppingCartRequest;
+use App\Http\Requests\ProductsSystem\ShoppingCartSystem\ShoppingCart\CreateShoppingCartRequest;
+use App\Http\Requests\ProductsSystem\ShoppingCartSystem\ShoppingCart\UpdateShoppingCartRequest;
+use App\Http\Requests\ProductsSystem\ShoppingCartSystem\ShoppingCart\FilterShoppingCartRequest;
+
 use App\Services\ProductsSystem\ShoppingCartSystem\ShoppingCart\IndexShoppingCart;
 use App\Services\ProductsSystem\ShoppingCartSystem\ShoppingCart\CreateShoppingCart;
 use App\Services\ProductsSystem\ShoppingCartSystem\ShoppingCart\ShowShoppingCart;

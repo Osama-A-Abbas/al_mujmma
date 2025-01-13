@@ -14,13 +14,13 @@ return new class extends Migration
         Schema::create('shopping_cart_items', function (Blueprint $table) {
             $table->id();
 
-            $table->unsignedBigInteger('shopping_cart_id')->index();
+            $table->unsignedBigInteger('shopping_cart_id')->index()->nullable();
             $table->foreign('shopping_cart_id')->references('id')->on('shopping_carts')->onDelete('cascade');
 
-            $table->unsignedBigInteger('product_item_id')->index();
+            $table->unsignedBigInteger('product_item_id')->index()->nullable();
             $table->foreign('product_item_id')->references('id')->on('product_items')->onDelete('cascade');
 
-            $table->unsignedBigInteger('status_id')->index(); //cart_item_status_id: ("active", "removed", "checked out")
+            $table->unsignedBigInteger('status_id')->index()->nullable(); //cart_item_status_id: ("active", "removed", "checked out")
             $table->foreign('status_id')->references('id')->on('statuses')->onDelete('cascade');
 
             $table->integer('quantity')->nullable(); // quantity of the product item added to the cart
