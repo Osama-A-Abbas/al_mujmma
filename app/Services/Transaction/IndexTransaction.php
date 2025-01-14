@@ -10,9 +10,14 @@ class IndexTransaction
     public function getAllTransactions($filters, $perPage)
     {
         try {
+            $user = auth()->user();
+
             // Start a query builder
             $query = Transaction::query();
-
+            
+            if ($user->user_type_id != 4) {
+                $query->where('user_id', $user->id);
+            }
             // Dynamically apply filters
             foreach ($filters as $key => $value) {
                 if ($value !== null) {

@@ -48,3 +48,5 @@ require __DIR__.'/user-operations/address.php';
 require __DIR__.'/user-operations/transaction.php';
 
 require __DIR__.'/user-operations/wallet.php';
+
+require __DIR__.'/user-operations/order.php';

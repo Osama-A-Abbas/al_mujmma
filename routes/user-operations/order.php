@@ -10,18 +10,17 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Update a specific order
     Route::put('order/{orderId}', [OrderController::class, 'update']);
-
+    
+    // Show orders
+    Route::get('orders', [OrderController::class, 'index']);
 
 });
 
 Route::middleware(['auth:sanctum', 'admin.only'])->group(function () {
-
+    
+    // Show a specific order
+    Route::get('order/{orderId}', [OrderController::class, 'show']);
     // Delete a specific order
     Route::delete('order/{orderId}', [OrderController::class, 'destroy']);
+    
 });
-
-// Show orders
-Route::get('orders', [OrderController::class, 'index']); 
-
-// Show a specific order
-Route::get('order/{orderId}', [OrderController::class, 'show']);

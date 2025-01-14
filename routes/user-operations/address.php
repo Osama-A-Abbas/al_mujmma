@@ -15,13 +15,17 @@ Route::middleware('auth:sanctum')->group(function () {
     // Delete an address of the authenticated user
     // DELETE request to delete an address by ID for the logged-in user
     Route::delete('user/address/{id}', [AddressController::class, 'destroy']);
+
+    // Display a list of addresses for the authenticated user
+    // GET request to show all addresses for the logged-in user (with pagination if needed)
+    Route::get('addresses', [AddressController::class, 'index']);
+
 });
 
-// Display a list of addresses for the authenticated user
-// GET request to show all addresses for the logged-in user (with pagination if needed)
-Route::get('addresses', [AddressController::class, 'index']);
+Route::middleware(['auth:sanctum', 'admin.only'])->group(function () {
 
-// Display a specific address by ID for the authenticated user
-// GET request to show a specific address by ID for the logged-in user
-Route::get('address/{id}', [AddressController::class, 'show']);
-
+    // Display a specific address by ID for the authenticated user
+    // GET request to show a specific address by ID for the logged-in user
+    Route::get('address/{id}', [AddressController::class, 'show']);
+    
+});

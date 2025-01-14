@@ -12,6 +12,6 @@ class MarketSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\Market::factory(10)->create(); // Creates 10 users
+        \App\Models\Market::factory(5)->create(); // Creates 10 users
     }
 }

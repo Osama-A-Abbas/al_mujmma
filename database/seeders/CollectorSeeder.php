@@ -12,6 +12,6 @@ class CollectorSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\Collector::factory(10)->create(); // Creates 10 users
+        \App\Models\Collector::factory(5)->create(); // Creates 10 users
     }
 }

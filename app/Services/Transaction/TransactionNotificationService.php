@@ -22,9 +22,13 @@ class TransactionNotificationService
      */
     public function sendNotification(Transaction $transaction)
     {
-        // Send notification using Laravel's Notification system
-        $transaction->user->notify((new TransactionNotification($transaction))->onQueue('notifications'));
+        // Get the user related to the transaction
+        $user = $transaction->user;
+    
+        // Send the email notification to the user
+        $transaction->user->notify(new TransactionNotification($transaction));
     }
+    
 
     /**
      * Generate and save the transaction details and dispatch email to the user.
@@ -50,7 +54,8 @@ class TransactionNotificationService
         $transaction->save();
 
         return $transaction;
-    }public function saveTransactionNotification(User $user, TransactionRequest $request): Transaction
+    }
+    public function saveTransactionNotification(User $user, TransactionRequest $request): Transaction
     {
         // Set and save the transaction details
         $transaction = $this->setTransactionDetails($user, $request);

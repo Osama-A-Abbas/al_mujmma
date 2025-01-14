@@ -26,13 +26,12 @@ class OrderRequest extends FormRequest
     public function rules()
     {
         return [
-            'user_id' => 'required|exists:users,id',
             'market_id' => 'required|exists:markets,id',
             'status_id' => 'nullable|exists:statuses,id',
-            'address_id' => 'nullable|exists:addresses,id',
+            'address_id' => 'required|exists:addresses,id',
             'transaction_id' => 'nullable|exists:transactions,id',
-            'payment_method_id' => 'nullable|exists:payment_methods,id',
-            'order_date' => 'required|date',
+            'payment_method_id' => 'required|exists:payment_methods,id',
+            'order_date' => 'nullable|date',
             'total_amount' => 'required|numeric|min:0',
             'delivery_method' => 'required|in:self-pickup,delivery',
             'retrieval_otp' => 'nullable|string',
@@ -47,7 +46,6 @@ class OrderRequest extends FormRequest
     public function messages()
     {
         return [
-            'user_id.required' => 'User ID is required.',
             'market_id.required' => 'Market ID is required.',
             'status_id.exists' => 'The selected order status is invalid.',
             'address_id.exists' => 'The selected address is invalid.',
@@ -61,6 +59,26 @@ class OrderRequest extends FormRequest
             'delivery_method.required' => 'Delivery method is required.',
             'delivery_method.in' => 'The delivery method must be either "self-pickup" or "delivery".',
             'retrieval_otp.string' => 'The retrieval OTP must be a string.',
+        ];
+    }
+
+        /**
+     * Get the custom attributes for validator errors.
+     *
+     * @return array
+     */
+    public function attributes()
+    {
+        return [
+            'user_id' => 'User ID',
+            'market_id' => 'Market ID',
+            'status_id' => 'Order Status',
+            'address_id' => 'Delivery Address',
+            'payment_method_id' => 'Payment Method',
+            'order_date' => 'Order Date',
+            'total_amount' => 'Total Amount',
+            'delivery_method' => 'Delivery Method',
+            'retrieval_otp' => 'OTP for Retrieval',
         ];
     }
 }

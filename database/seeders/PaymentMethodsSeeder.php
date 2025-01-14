@@ -11,20 +11,24 @@ class PaymentMethodsSeeder extends Seeder
     {
         DB::table('payment_methods')->insert([
             [
-                'method_name' => 'credit_card', // Payment method  
-                'description' => 'Payments made using a credit card.',
+                'name' => 'Credit Card',
+                'description' => 'A traditional credit card payment method.',
+                'type' => 'credit',
             ],
             [
-                'method_name' => 'paypal', // Payment method  
-                'description' => 'Payments made using PayPal.',
+                'name' => 'PayPal',
+                'description' => 'A popular online payment system.',
+                'type' => 'third-party',  
             ],
             [
-                'method_name' => 'bank_transfer', // Payment method  
-                'description' => 'Payments made through bank transfers.',
+                'name' => 'Wallet',
+                'description' => 'Use your account balance to pay.',
+                'type' => 'wallet',       
             ],
             [
-                'method_name' => 'cash', // Payment method  
-                'description' => 'Payments made in cash.',
+                'name' => 'Bank Transfer',
+                'description' => 'Transfer money directly from your bank.',
+                'type' => 'credit',
             ],
         ]);
     }
