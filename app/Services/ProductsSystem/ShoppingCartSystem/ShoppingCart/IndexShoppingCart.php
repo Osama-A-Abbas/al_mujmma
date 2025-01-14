@@ -2,34 +2,47 @@
 
 namespace App\Services\ProductsSystem\ShoppingCartSystem\ShoppingCart;
 
-use App\Models\ProductsSystem\ProductSystem\Product;
+use App\Models\ProductsSystem\ShoppingCartSystem\ShoppingCart;
+use Illuminate\Support\Facades\Auth;
 
 class IndexShoppingCart
 {
     public function execute(array $filters, int $perPage = 20)
     {
-        try {
-            // Start a query builder
-            $query = Product::query();
+        $user = Auth::user();
 
-            // Dynamically apply filters
-            foreach ($filters as $key => $value) {
-                if ($key === 'product_name' || $key === 'product_description' || $key === 'care_instructions' || $key === 'about') {
-                    $query->where($key, 'LIKE', '%' . $value . '%');
-                } elseif ($value !== null) {
-                    $query->where($key, $value);
-                }
-            }
-
-            // Apply pagination - perPage value is coming from the request
-            //thus it is handling the number of return resource dynamicly
-            $productsCategory = $query->paginate($perPage);
-
-            return $productsCategory;
-        } catch (\Illuminate\Database\QueryException $e) {
-            throw new \RuntimeException('A database error occurred: ' . $e->getMessage(), 500);
-        } catch (\Exception $e) {
-            throw new \RuntimeException('An unexpected error occurred: ' . $e->getMessage(), 500);
+        if ($user->isAdmin()) {
+            return $this->adminIndex($filters, $perPage);
+        } elseif ($user->isCustomer()) {
+            return $this->userIndex($filters, $perPage, $user->id);
+        } else {
+            throw new \RuntimeException('Unauthorized access.', 403);
         }
+    }
+
+    private function adminIndex(array $filters, int $perPage)
+    {
+        $query = ShoppingCart::query();
+
+        foreach ($filters as $key => $value) {
+            if ($value !== null) {
+                $query->where($key, $value);
+            }
+        }
+
+        return $query->paginate($perPage);
+    }
+
+    private function userIndex(array $filters, int $perPage, int $userId)
+    {
+        $query = ShoppingCart::where('user_id', $userId);
+
+        foreach ($filters as $key => $value) {
+            if ($value !== null) {
+                $query->where($key, $value);
+            }
+        }
+
+        return $query->paginate($perPage);
     }
 }

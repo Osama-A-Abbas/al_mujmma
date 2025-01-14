@@ -47,7 +47,7 @@ class ShoppingCart extends Model
     }
 
     // A shopping cart has many items
-    public function items()
+    public function shoppingCartItems()
     {
         return $this->hasMany(ShoppingCartItem::class);
     }
