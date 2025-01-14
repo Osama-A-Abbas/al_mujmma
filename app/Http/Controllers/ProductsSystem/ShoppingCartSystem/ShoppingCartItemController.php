@@ -75,7 +75,7 @@ class ShoppingCartItemController extends Controller
     }
 
     public function update(
-        int $shopping_cart_item_id, 
+        int $shopping_cart_item_id,
         UpdateShoppingCartItemRequest $request,
         UpdateShoppingCartItem $service
     ): JsonResponse {
