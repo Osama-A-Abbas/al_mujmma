@@ -2,26 +2,33 @@
 
 namespace App\Services\ProductsSystem\ShoppingCartSystem\ShoppingCartItem;
 
-use App\Models\ProductsSystem\ProductSystem\Product;
+use App\Models\ProductsSystem\ShoppingCartSystem\ShoppingCartItem;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class UpdateShoppingCartItem
 {
 
-    public function execute($request, int $product_id)
+    public function execute(int $shopping_cart_item_id, array $data): bool
     {
+        $user = auth()->user();
+
         try {
-            // Find the product
-            $product = Product::findOrFail($product_id);
+            // Find the shopping cart item if it belongs to the user's shopping cart
+            $shoppingCartItem = ShoppingCartItem::where('id', $shopping_cart_item_id)
+                ->whereHas('shoppingCart', function ($query) use ($user) {
+                    $query->where('user_id', $user->id);
+                })
+                ->firstOrFail();
 
-            // Update product attributes
-            $product->update($request->validated());
+            // Update the item's quantity and status
+            $shoppingCartItem->update($data);
 
-            // Return the updated product
-            return $product;
-        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
-            return response()->json(['message' => 'Product not found.'], 404);
+            return true;
+
+        } catch (ModelNotFoundException $e) {
+            return false; // Item not found or doesn't belong to the user
         } catch (\Exception $e) {
-            return response()->json(['message' => 'An error occurred: ' . $e->getMessage()], 500);
+            throw new \Exception($e->getMessage()); // For debugging in case of other errors
         }
     }
 }

@@ -2,32 +2,31 @@
 
 namespace App\Services\ProductsSystem\ShoppingCartSystem\ShoppingCartItem;
 
-use App\Models\ProductsSystem\ProductSystem\Product;
-use Illuminate\Support\Facades\Auth;
+use App\Models\ProductsSystem\ShoppingCartSystem\ShoppingCartItem;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class DeleteShoppingCartItem
 {
-    public function execute(int $product_id)
+    public function execute(int $shopping_cart_item_id): bool
     {
+        $user = auth()->user();
+
         try {
-            // Find the product
-            $product = Product::findOrFail($product_id);
+            // Find the shopping cart item if it belongs to the user's shopping cart
+            $shoppingCartItem = ShoppingCartItem::where('id', $shopping_cart_item_id)
+                ->whereHas('shoppingCart', function ($query) use ($user) {
+                    $query->where('user_id', $user->id);
+                })
+                ->firstOrFail();
 
-            $productInfo =  $product;
+            // Delete the shopping cart item
+            $shoppingCartItem->delete();
 
-            // Delete the product
-            $product->delete();
+            return true;
 
-            // Return a success message
-            return response()->json([
-                'message' => 'Product deleted successfully.',
-                'deleted_product_info' => $productInfo,
-                'deleted_by' => Auth::user()->only(['id', 'name', 'email', 'user_type_id', 'status_id']),
-            ], 200);
-        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
-            return response()->json(['message' => 'Product not found.'], 404);
-        } catch (\Exception $e) {
-            return response()->json(['message' => 'An error occurred: ' . $e->getMessage()], 500);
+        } catch (ModelNotFoundException $e) {
+            // If the item is not found, return false
+            return false;
         }
     }
 }

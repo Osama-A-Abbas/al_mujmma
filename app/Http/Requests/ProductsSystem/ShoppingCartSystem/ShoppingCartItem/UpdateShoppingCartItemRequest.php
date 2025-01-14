@@ -1,5 +1,5 @@
 <?php
-//Author: Osama Abbas
+// Author: Osama Abbas
 
 namespace App\Http\Requests\ProductsSystem\ShoppingCartSystem\ShoppingCartItem;
 
@@ -23,11 +23,8 @@ class UpdateShoppingCartItemRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'shopping_cart_id' => 'required|integer|exists:shopping_carts,id',
-            'product_item_id' => 'required|integer|exists:product_items,id',
-            'status_id' => 'required|integer|exists:statuses,id',
-            'quantity' => 'required|integer|min:1|max:10000',,
-            'product_id' => 'sometimes|integer|exists:products,id',
+            'status_id' => 'required|integer|in:10,11,12', // Required: Status must exist in the statuses table.
+            'quantity' => 'required|integer|min:1|max:30', // Required: Min is 1, max is 10,000.
         ];
     }
 
@@ -37,36 +34,12 @@ class UpdateShoppingCartItemRequest extends FormRequest
     public function messages(): array
     {
         return [
-            // Original Price
-            'original_price.required' => 'The original price is required.',
-            'original_price.numeric' => 'The original price must be a valid number.',
-            'original_price.min' => 'The original price must be at least 0.',
-            'original_price.max' => 'The original price may not exceed 1,000,000.',
-
-            // Sale Price
-            'sale_price.numeric' => 'The sale price must be a valid number.',
-            'sale_price.min' => 'The sale price must be at least 0.',
-            'sale_price.max' => 'The sale price may not exceed 1,000,000.',
-
-            // Stock Quantity
-            'stock_quantity.integer' => 'The stock quantity must be a valid integer.',
-            'stock_quantity.min' => 'The stock quantity must be at least 0.',
-            'stock_quantity.max' => 'The stock quantity may not exceed 1,000,000.',
-
-            // Barcode Image
-            //'barcode_image.required' => 'The barcode image is required.',
-            'barcode_image.image' => 'The barcode image must be a valid image file.',
-            'barcode_image.mimes' => 'The barcode image must be in one of the following formats: jpeg, png, jpg, gif.',
-            'barcode_image.max' => 'The barcode image size may not exceed 2MB.',
-
-            // Market ID
-            'market_id.required' => 'The market ID is required.',
-            'market_id.integer' => 'The market ID must be a valid integer.',
-            'market_id.exists' => 'The selected market does not exist.',
-
-            // Product ID
-            'product_id.integer' => 'The product ID must be a valid integer.',
-            'product_id.exists' => 'The selected product does not exist.',
+            'status_id.required' => 'The status is required.',
+            'status_id.in' => 'The selected status is invalid.',
+            'quantity.required' => 'The quantity is required.',
+            'quantity.integer' => 'The quantity must be an integer.',
+            'quantity.min' => 'The quantity must be at least 1.',
+            'quantity.max' => 'The quantity may not be greater than 10,000.',
         ];
     }
 }

@@ -2,23 +2,28 @@
 
 namespace App\Services\ProductsSystem\ShoppingCartSystem\ShoppingCartItem;
 
-use App\Models\ProductsSystem\ProductSystem\Product;
+use App\Models\ProductsSystem\ShoppingCartSystem\ShoppingCartItem;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class ShowShoppingCartItem
 {
-
-    public function execute(int $product_id)
+    public function execute(int $shopping_cart_item_id): ?ShoppingCartItem
     {
+        $user = auth()->user();
+
         try {
-            $product = Product::findOrFail($product_id);
+            // Fetch the shopping cart item if it belongs to the user's shopping cart
+            $shoppingCartItem = ShoppingCartItem::where('id', $shopping_cart_item_id)
+                ->whereHas('shoppingCart', function ($query) use ($user) {
+                    $query->where('user_id', $user->id);
+                })
+                ->firstOrFail();
 
-            return response()->json([
-                'success' => true,
-                'data' => $product,
-            ], 200);
+            return $shoppingCartItem; // Return the model instance
 
-        } catch (\Exception $e) {
-            return response()->json(['message' => 'Product not found.'], 404);
+        } catch (ModelNotFoundException $e) {
+            // If the item is not found, return null
+            return null;
         }
     }
 }
