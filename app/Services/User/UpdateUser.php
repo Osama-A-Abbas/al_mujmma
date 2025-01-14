@@ -3,9 +3,7 @@
 namespace App\Services\User;
 
 use App\Http\Requests\User\UpdateUserRequest;
-use App\Http\Resources\User\UserIndexResource;
 use App\Models\User;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 
 class UpdateUser
@@ -73,6 +71,22 @@ class UpdateUser
             'user' => $user
         ], 200);
     }
+
+    // For updating only status by admin
+    public function adminUpdateUserStatus(int $id, UpdateUserRequest $request)
+    {
+        try{
+            $user = User::findOrFail($id);
+            $user->status_id = $request->validated('status_id');
+            $user->save();
+
+            return response()->json(['message' => 'User status updated successfully.']);
+        }
+        catch (\Exception $e) {
+            return response()->json(['message' => 'Failed to update user status.'], 500);
+        }
+    }
+
 }
 
 

@@ -1,34 +1,18 @@
 <?php
 
 use App\Http\Controllers\Users\MarketController;
+use App\Http\Controllers\Users\CollectorController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Middleware\EnsureSessionActive;
 
+// auth:sanctum middleware to ensure user is logged in
+// admin.only middleware to ensure user is an admin
 
-// auth:sanctum middle ware to insure user is logged in
-// admin only middleware to ensure user is an admin
-Route::middleware(['auth:sanctum', 'admin.only'])->group(function () {
-    Route::get('/markets', [MarketController::class, 'index']); // get all the collectors in the system
+Route::get('/markets', [MarketController::class, 'index']); // List all markets
+Route::get('/markets/{id}', [MarketController::class, 'show']); // Get market by ID
 
+Route::middleware(['auth:sanctum', 'market.and.admin.only'])->group(function () {
+    Route::put('/markets/{id}', [MarketController::class, 'update']); // Update market by ID
+    Route::delete('/markets/{id}', [MarketController::class, 'destroy']); // Delete market by ID
 });
 
-
-Route::middleware(['auth:sanctum'])->group(function () {
-    Route::get('/market', [MarketController::class, 'show']); // get all the collectors in the system
-
-});
-
-Route::get('/market/{id}', [MarketController::class, 'showById']);
-Route::get('/show-markets-public-info', [MarketController::class, 'showMarketsPublicInfo']);
-
-Route::middleware(['auth:sanctum'])->group(function () {
-    Route::put('/market/update', [MarketController::class, 'update']); // get all the collectors in the system
-
-});
-
-Route::middleware(['auth:sanctum'])->group(function () {
-    Route::delete('/market/delete/{id}', [MarketController::class, 'destroy']);
-
-});
-
-// Route::get('/collectors', [CollectorController::class, 'index']);
+Route::get('/markets/public', [MarketController::class, 'showMarketsPublicInfo']); // Public market info

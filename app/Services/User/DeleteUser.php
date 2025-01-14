@@ -2,6 +2,7 @@
 namespace App\Services\User;
 
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 
 class DeleteUser
 {
@@ -18,30 +19,17 @@ class DeleteUser
      */
     public function execute(int $id)
     {
-        // Get the auth user
-        $authUser = auth()->user();
+
         // Find the user or throw a 404 if not found
         $user = User::findOrFail($id);
-
-        // Authorization check: check if the auth user owns the resource (deleting his own account)
-        // or the auth user is an admin
-        if ($user->id !== $authUser->id && !$this->isAdmin($authUser)) {
-            return [
-                'authorized' => false,
-                'message' => 'You are not authorized to delete this user.'
-            ];
-        }
-
-        // Collect user information before deleting
-        $userInfo = $user->only(['id', 'email', 'name']);
 
         // Delete the user
         $user->delete();
 
         return [
             'authorized' => true,
-            'deleted_user_info' => $userInfo,
-            'delete_by' => $authUser->only(['id', 'name', 'email', 'user_type_id', 'status_id']),
+            'deleted_user_info' => $user,
+            'deleted_by' => Auth::user()->only(['id', 'name', 'email', 'user_type_id', 'status_id']),
         ];
     }
 
