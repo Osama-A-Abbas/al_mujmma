@@ -113,7 +113,10 @@ class User extends Authenticatable
         return $this->hasMany(Transaction::class);
     }
 
-    ///////////////////////////////////////////////
+    public function order()
+    {
+        return $this->hasMany(Order::class);
+    }
 
     public function isAdmin()
 {
@@ -131,4 +134,5 @@ public function isMarket()
 {
     return $this->user_type_id === 2;
 }
+  
 }

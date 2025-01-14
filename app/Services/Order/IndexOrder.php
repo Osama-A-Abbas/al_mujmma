@@ -3,49 +3,60 @@
 namespace App\Services\Order;
 
 use App\Models\Order;
-use App\Http\Resources\OrderResource;
+use App\Http\Resources\Order\OrderResource;
 
 class IndexOrder
 {
     public function getAllOrders(array $filters, int $perPage)
-    {
+    {            
+        $user = auth()->user();
+
         $query = Order::query();
 
-        if (isset($filters['user_id'])) {
-            $query->where('user_id', $filters['user_id']);
+        // Restrict query for non-admin users
+        if ($user->user_type_id != 4) {
+            $query->where('user_id', $user->id);
         }
 
-        if (isset($filters['market_id'])) {
-            $query->where('market_id', $filters['market_id']);
+        // Define filter handling logic
+        $filterMappings = [
+            'market_id' => '=',
+            'status_id' => '=',
+            'order_date' => '=',
+            'user_id' => '=',
+            'amount' => '>=',
+            'discount' => '>=',
+            'description' => 'LIKE',
+            'total_amount_min' => '>=',
+            'total_amount_max' => '<=',
+            'date_from' => '>=',
+            'date_to' => '<=',
+            'delivery_method' => '='
+        ];
+
+        foreach ($filters as $key => $value) {
+            if ($value !== null && isset($filterMappings[$key])) {
+                $operator = $filterMappings[$key];
+
+                if ($key === 'description') {
+                    $query->where($key, $operator, '%' . $value . '%');
+                } elseif ($key === 'total_amount_min') {
+                    $query->where('total_amount', $operator, $value);
+                } elseif ($key === 'total_amount_max') {
+                    $query->where('total_amount', $operator, $value);
+                } elseif ($key === 'date_from') {
+                    $query->where('order_date', $operator, $value);
+                } elseif ($key === 'date_to') {
+                    $query->where('order_date', $operator, $value);
+                } else {
+                    $query->where($key, $operator, $value);
+                }
+            }
         }
 
-        if (isset($filters['status_id'])) {
-            $query->where('status_id', $filters['status_id']);
-        }
-
-        if (isset($filters['date_from'])) {
-            $query->where('order_date', '>=', $filters['date_from']);
-        }
-
-        if (isset($filters['date_to'])) {
-            $query->where('order_date', '<=', $filters['date_to']);
-        }
-
-        if (isset($filters['total_amount_min'])) {
-            $query->where('total_amount', '>=', $filters['total_amount_min']);
-        }
-
-        if (isset($filters['total_amount_max'])) {
-            $query->where('total_amount', '<=', $filters['total_amount_max']);
-        }
-
-        if (isset($filters['delivery_method'])) {
-            $query->where('delivery_method', $filters['delivery_method']);
-        }
-
+        // Paginate and return orders as a resource collection
         $orders = $query->paginate($perPage);
 
-        // Return paginated orders as a resource collection
         return OrderResource::collection($orders);
     }
 }

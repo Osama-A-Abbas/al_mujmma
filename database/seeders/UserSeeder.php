@@ -12,7 +12,7 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\User::factory(10)->create(); // Creates 10 users
+        \App\Models\User::factory(5)->create(); // Creates 10 users
 
         //THIS can be used for creating test users
         //$user = \App\Models\User::factory()->create();

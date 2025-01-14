@@ -17,7 +17,18 @@ class ShowAddress
      */
     public function showAddress(int $address_id): JsonResponse
     {
+        // $user = auth()->user();
+
         $address = Address::find($address_id);
+
+        // Query the address based on the user type
+        // if ($user->user_type_id == 4) {
+        //     // Admin can access any address
+        //     $address = Address::find($address_id);
+        // } else {
+        //     // Non-admin users can only access their own addresses
+        //     $address = $user->addresses()->find($address_id);
+        // }
 
         // If the address is not found, return a 404 response
         if (!$address) {

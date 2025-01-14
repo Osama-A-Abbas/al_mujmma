@@ -56,6 +56,12 @@ class StatusTypeSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
+            [
+                'status_type' => 'Order _status',
+                'status_type_description' => 'Include all Order statuses',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
         ]);
     }
 }

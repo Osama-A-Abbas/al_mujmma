@@ -42,12 +42,34 @@ class TransactionNotification extends Notification
      */
     public function toMail($notifiable)
     {
+        $subject = '';
+        $message = '';
+    
+        switch ($this->transaction->transaction_type_id) {
+            case 1: // Balance Added
+                $subject = 'Balance Added Successfully';
+                $message = "Your wallet balance has been updated successfully.\n"
+                    . "Transaction Amount: $" . $this->transaction->amount;
+                break;
+    
+            case 2: // Order Payment
+                $subject = 'Order Payment Successful';
+                $message = "Your order has been placed successfully.\n"
+                    . "Order ID: " . ($this->transaction->order_id) . "\n"
+                    . "Transaction Amount: $" . $this->transaction->amount;
+                break;
+    
+            default:
+                $subject = 'Transaction Created';
+                $message = "A transaction has been created successfully.";
+        }
+    
         return (new MailMessage)
-                    ->subject('Transaction Created')
-                    ->line('Your transaction has been created successfully.')
-                    ->line('User ID: ' . $this->transaction->user_id)
-                    ->line('Transaction Amount: $' . $this->transaction->amount)
-                    ->line('Thank you for using our service!');
+            ->subject($subject)
+            ->line($message)
+            ->line('User ID: ' . $this->transaction->user_id)
+            ->line('Transaction Date: ' . $this->transaction->created_at->format('Y-m-d H:i:s'))
+            ->line('Thank you for using our service!');
     }
 
     /**
@@ -60,7 +82,9 @@ class TransactionNotification extends Notification
     {
         return [
             'transaction_id' => $this->transaction->id,
+            'user_id' => $this->transaction->user_id,
             'amount' => $this->transaction->amount,
+            'transaction_type_id' => $this->transaction->transaction_type_id,
             'payment_method_id' => $this->transaction->payment_method_id,
             'transaction_date' => $this->transaction->created_at->format('Y-m-d H:i:s'),
             'status_id' => $this->transaction->status_id,
@@ -78,7 +102,9 @@ class TransactionNotification extends Notification
     {
         return [
             'transaction_id' => $this->transaction->id,
+            'user_id' => $this->transaction->user_id,
             'amount' => $this->transaction->amount,
+            'transaction_type_id' => $this->transaction->transaction_type_id,
             'status' => $this->transaction->status_id,
         ];
     }

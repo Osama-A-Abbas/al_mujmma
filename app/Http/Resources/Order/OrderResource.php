@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Resources;
+namespace App\Http\Resources\Order;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -19,7 +19,7 @@ class OrderResource extends JsonResource
             'user_id' => $this->user_id,
             'market_id' => $this->market_id,
             'status_id' => $this->status_id,
-            'status' => new StatusResource($this->status), // Nested resource (if you want to include the status details)
+            // 'status' => new StatusResource($this->status), // Nested resource (if you want to include the status details)
             'address_id' => $this->address_id,
             'transaction_id' => $this->transaction_id,
             'payment_method_id' => $this->payment_method_id,

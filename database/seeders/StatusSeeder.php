@@ -215,6 +215,41 @@ class StatusSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
+            [
+                'status_name' => 'pending',
+                'status_description' => 'Order is pending and awaiting approval.',
+                'status_type_id' => 8, // Order status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [                
+                'status_name' => 'completed',
+                'status_description' => 'Order has been successfully completed.',
+                'status_type_id' => 8, // Order status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'failed',
+                'status_description' => 'Order failed due to an error or cancellation.',
+                'status_type_id' => 8, // Order status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'refunded',
+                'status_description' => 'Order has been refunded to the user.',
+                'status_type_id' => 8, // Order status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'canceled',
+                'status_description' => 'Order has been canceled by the user or admin.',
+                'status_type_id' => 8, // Order status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
         ]);
     }
 }

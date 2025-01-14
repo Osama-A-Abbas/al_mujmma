@@ -9,9 +9,14 @@ class IndexWallet
 {
     public function getAllWallets(array $filters, int $perPage = 10)
     {
-        // Start the query for Wallet model
-        $query = Wallet::query();
+        $user = auth()->user();
 
+        // Start a query builder
+        $query = Wallet::query();
+        
+        if ($user->user_type_id != 4) {
+            $query->where('user_id', $user->id);
+        }
         // Apply filters dynamically
         foreach ($filters as $key => $value) {
             if (isset($value)) {

@@ -28,9 +28,9 @@ class DatabaseSeeder extends Seeder
             TransactionTypesSeeder::class,
             TransactionSeeder::class,
 
-            // OrderSeeder::class,
+            OrderSeeder::class,
 
-            // OrderItemSeeder::class,
+            OrderItemSeeder::class,
 
             // USERS
             UserSeeder::class,

@@ -5,11 +5,11 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Http\Requests\Order\FilterOrderRequest;
 use App\Http\Requests\Order\OrderRequest;
-use App\Services\Order\indexOrder;
-use App\Services\Order\showOrder;
-use App\Services\Order\createOrder;
-use App\Services\Order\updateOrder;
-use App\Services\Order\deleteOrder;
+use App\Services\Order\IndexOrder;
+use App\Services\Order\ShowOrder;
+use App\Services\Order\CreateOrder;
+use App\Services\Order\UpdateOrder;
+use App\Services\Order\DeleteOrder;
 
 class OrderController extends Controller
 {
@@ -25,7 +25,6 @@ class OrderController extends Controller
         ShowOrder $showOrder,
         UpdateOrder $updateOrder,
         DeleteOrder $deleteOrder
-
     ) {
         $this->indexOrder = $indexOrder;
         $this->createOrder = $createOrder;
@@ -34,45 +33,94 @@ class OrderController extends Controller
         $this->deleteOrder = $deleteOrder;
     }
 
-    public function index(FilterOrderRequest $request)  
+    /**
+     * Display a listing of orders with optional filters.
+     */
+    public function index(FilterOrderRequest $request)
     {
         try {
-            // Get per_page value, with a default of 20
+            // Extract filters and per_page value
             $perPage = $request->input('per_page', 20);
-    
-            // Exclude 'per_page' from the filters
-            $filters = collect($request->validated())->except('per_page')->toArray();
-    
-            // Call the service method to get filtered and paginated transactions
-            $response = $this->indexOrder->getAllOrders($filters, $perPage); 
-    
-            // Return the response in JSON format
-            return response()->json($response, 200);
-        } catch (\RuntimeException $e) {
-            // Handle database-related exceptions
-            return response()->json(['message' => $e->getMessage()], $e->getCode());
+            $filters = $request->validated();
+            
+            // Fetch filtered and paginated orders
+            $orders = $this->indexOrder->getAllOrders($filters, $perPage);
+
+            // Return a successful JSON response
+            return response()->json($orders, 200);
         } catch (\Exception $e) {
-            // Handle other unexpected exceptions
-            return response()->json(['message' => 'An unexpected error occurred.'], 500);
+            // Handle unexpected exceptions
+            return response()->json(['message' => $e->getMessage()], $e->getCode() ?: 500);
         }
     }
 
-    public function store(array $orderData)
+    /**
+     * Create a new order.
+     */
+    public function store(OrderRequest $request, CreateOrder $createOrderService)
     {
-        return $this->createOrder->createOrder( $orderData);
+        {
+            try {
+                // Pass the validated request to the service method
+                $order = $createOrderService->createOrder($request);
+    
+                // Return the created order as a response
+                return response()->json(['order' => $order], 201);
+    
+            } catch (\Exception $e) {
+                // Handle error
+                return response()->json(['error' => $e->getMessage()], 400);
+            }
+        }
     }
 
+    /**
+     * Display the specified order.
+     */
     public function show(int $orderId)
     {
-        return $this->showOrder->showOrder($orderId);
+        try {
+            $order = $this->showOrder->showOrder($orderId);
+
+            if (!$order) {
+                return response()->json(['message' => 'Order not found.'], 404);
+            }
+
+            return response()->json($order, 200);
+        } catch (\Exception $e) {
+            return response()->json(['message' => $e->getMessage()], $e->getCode() ?: 500);
+        }
     }
 
+    /**
+     * Update the specified order.
+     */
     public function update(OrderRequest $request, int $orderId)
     {
-        return $this->updateOrder->updateOrder($request, $orderId);
+        try {
+            $orderData = $request->validated();
+            $updatedOrder = $this->updateOrder->updateOrder($orderData, $orderId);
+
+            return response()->json([
+                'message' => 'Order updated successfully.',
+                'data' => $updatedOrder
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json(['message' => $e->getMessage()], $e->getCode() ?: 500);
+        }
     }
+
+    /**
+     * Remove the specified order from storage.
+     */
     public function destroy(int $orderId)
     {
-        return $this->deleteOrder->deleteOrder($orderId);
+        try {
+            $this->deleteOrder->deleteOrder($orderId);
+
+            return response()->json(['message' => 'Order deleted successfully.'], 200);
+        } catch (\Exception $e) {
+            return response()->json(['message' => $e->getMessage()], $e->getCode() ?: 500);
+        }
     }
 }

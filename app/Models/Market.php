@@ -66,7 +66,11 @@ class Market extends Model
         return $this->hasMany(Collector::class, 'market_id');
     }
 
-
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
+    
     public function marketCategories()
     {
         return $this->hasMany(MarketCategory::class);

@@ -4,19 +4,20 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Observers\OrderObserver;
 
 class Order extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
-    // Define the table name if it differs from the pluralized model name
     protected $table = 'orders';
 
-    // Mass assignable attributes
     protected $fillable = [
+        'id',
         'user_id',
         'market_id',
-        'order_status_id',
+        'status_id',
         'address_id',
         'transaction_id',
         'order_date',
@@ -26,51 +27,77 @@ class Order extends Model
         'retrieval_otp',
     ];
 
-    /**
-     * Define the relationship between Order and User.
-     */
+    protected $casts = [
+        'order_date' => 'datetime',
+        'total_amount' => 'decimal:2',
+        'retrieval_otp' => 'integer',
+    ];
+
+    protected $with = ['user', 'market', 'status', 'address', 'transaction'];
+
+    protected static function boot()
+    {
+        parent::boot();
+    
+        Order::observe(classes: OrderObserver::class);
+    
+        static::creating(function ($order) {
+            if (is_null($order->order_date)) {
+                $order->order_date = now(); // Automatically sets order_date to current timestamp
+            }
+        });
+    }
+
+    // Relationships
     public function user()
     {
         return $this->belongsTo(User::class);
     }
 
-    /**
-     * Define the relationship between Order and Market.
-     */
     public function market()
     {
         return $this->belongsTo(Market::class);
     }
 
-    /**
-     * Define the relationship between Order and OrderStatus.
-     */
     public function status()
     {
-        return $this->belongsTo(Status::class, 'status_id');
+        return $this->belongsTo(Status::class,'status_id');
     }
 
-    /**
-     * Define the relationship between Order and Address.
-     */
     public function address()
     {
         return $this->belongsTo(Address::class);
     }
 
-    /**
-     * Define the relationship between Order and Transaction.
-     */
     public function transaction()
     {
         return $this->belongsTo(Transaction::class, 'transaction_id');
     }
 
-    /**
-     * Define the relationship between Order and OrderItems.
-     */
     public function orderItems()
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    // Scopes
+    public function scopeByUser($query, $userId)
+    {
+        return $query->where('user_id', $userId);
+    }
+
+    public function scopeByStatus($query, $statusId)
+    {
+        return $query->where('order_status_id', $statusId);
+    }
+
+    // Accessors
+    public function getFormattedOrderDateAttribute()
+    {
+        return $this->order_date->format('Y-m-d');
+    }
+
+    public function getFormattedTotalAmountAttribute()
+    {
+        return '$' . number_format($this->total_amount, 2);
     }
 }

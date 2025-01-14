@@ -7,12 +7,14 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Add balance to the user's wallet  
     Route::put('/wallets/add-balance', [WalletController::class, 'addBalance']);
-
+    
+    // List all wallets  
+    Route::get('/wallets', [WalletController::class, 'index']);
 });
 
-// List all wallets  
-Route::get('/wallets', [WalletController::class, 'index']);
 
-// Show a wallet by its ID  
-Route::get('/wallets/{walletId}', [WalletController::class, 'show']);
+Route::middleware(['auth:sanctum', 'admin.only'])->group(function () {
 
+    // Show a wallet by its ID  
+    Route::get('/wallets/{walletId}', [WalletController::class, 'show']);
+});

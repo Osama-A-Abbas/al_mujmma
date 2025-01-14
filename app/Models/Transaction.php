@@ -13,7 +13,8 @@ class Transaction extends Model
     protected $table = 'transactions';
 
     protected $fillable = [
-        'id',
+        'id',        
+        'order_id',
         'user_id',
         'transaction_type_id',
         'status_id',
@@ -54,5 +55,10 @@ class Transaction extends Model
     public function status()
     {
         return $this->belongsTo(Status::class, 'status_id');
+    }
+
+    public function order()
+    {
+        return $this->hasOne(Order::class, 'transaction_id');
     }
 }

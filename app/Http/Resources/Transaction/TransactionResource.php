@@ -18,6 +18,7 @@ class TransactionResource extends JsonResource
             'transaction_date' => $this->transaction_date->format('Y-m-d H:i:s'),
             'description' => $this->description,
             'discount' => $this->discount,
+            'order_id' => $this->order_id,
             'created_at' => $this->created_at->toISOString(),
             'updated_at' => $this->updated_at->toISOString(),
         ];

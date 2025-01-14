@@ -21,11 +21,10 @@ class TransactionObserver
      */
     public function created(Transaction $transaction)
     {
-        // $this->transactionService->sendNotification($transaction);
         SendTransactionEmail::dispatch($transaction);
     }
 
-    /**
+    /** 
      * Handle the Transaction "updated" event.
      */
     public function updated(Transaction $transaction): void
