@@ -2,32 +2,37 @@
 
 namespace App\Services\ProductsSystem\ShoppingCartSystem\ShoppingCart;
 
-use App\Models\ProductsSystem\ProductSystem\Product;
-use Illuminate\Support\Facades\Auth;
+use App\Models\ProductsSystem\ShoppingCartSystem\ShoppingCart;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class DeleteShoppingCart
 {
-    public function execute(int $product_id)
+    /**
+     * Deletes a shopping cart with role-based access control.
+     *
+     * @param int $shopping_cart_id
+     * @return bool
+     */
+    public function execute(int $shopping_cart_id): bool
     {
+        $user = auth()->user();
+
         try {
-            // Find the product
-            $product = Product::findOrFail($product_id);
+            if ($user->isCustomer()) {
+                $shoppingCart = ShoppingCart::where('user_id', $user->id)
+                                            ->where('id', $shopping_cart_id)
+                                            ->firstOrFail();
+            } elseif ($user->isAdmin()) {
+                $shoppingCart = ShoppingCart::findOrFail($shopping_cart_id);
+            } else {
+                return false; // Access denied for other roles
+            }
 
-            $productInfo =  $product;
+            $shoppingCart->delete();
+            return true;
 
-            // Delete the product
-            $product->delete();
-
-            // Return a success message
-            return response()->json([
-                'message' => 'Product deleted successfully.',
-                'deleted_product_info' => $productInfo,
-                'deleted_by' => Auth::user()->only(['id', 'name', 'email', 'user_type_id', 'status_id']),
-            ], 200);
-        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
-            return response()->json(['message' => 'Product not found.'], 404);
-        } catch (\Exception $e) {
-            return response()->json(['message' => 'An error occurred: ' . $e->getMessage()], 500);
+        } catch (ModelNotFoundException $e) {
+            return false; // Cart not found
         }
     }
 }

@@ -2,23 +2,39 @@
 
 namespace App\Services\ProductsSystem\ShoppingCartSystem\ShoppingCart;
 
-use App\Models\ProductsSystem\ProductSystem\Product;
+use App\Models\ProductsSystem\ShoppingCartSystem\ShoppingCart;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class ShowShoppingCart
 {
-
-    public function execute(int $product_id)
+    /**
+     * Retrieve a shopping cart by ID with role-based access control.
+     *
+     * @param int $shopping_cart_id
+     * @return ShoppingCart|null
+     */
+    public function execute(int $shopping_cart_id): ?ShoppingCart
     {
+        $user = auth()->user();
+
         try {
-            $product = Product::findOrFail($product_id);
+            // Check if user is a regular customer
+            if ($user->isCustomer()) {
+                return ShoppingCart::where('user_id', $user->id)
+                                   ->where('id', $shopping_cart_id)
+                                   ->firstOrFail();
+            }
 
-            return response()->json([
-                'success' => true,
-                'data' => $product,
-            ], 200);
+            // Check if user is an admin
+            if ($user->isAdmin()) {
+                return ShoppingCart::findOrFail($shopping_cart_id);
+            }
 
-        } catch (\Exception $e) {
-            return response()->json(['message' => 'Product not found.'], 404);
+            // Optionally handle other roles if needed
+            return null;
+        } catch (ModelNotFoundException $e) {
+            // Return null if shopping cart is not found
+            return null;
         }
     }
 }

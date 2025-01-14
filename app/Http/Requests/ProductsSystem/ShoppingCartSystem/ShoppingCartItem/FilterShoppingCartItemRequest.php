@@ -1,7 +1,7 @@
 <?php
 //Author: Osama Abbas
 
-namespace App\Http\Requests\ShoppingCartSystem\ShoppingCartItem;
+namespace App\Http\Requests\ProductsSystem\ShoppingCartSystem\ShoppingCartItem;
 
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -10,29 +10,27 @@ class FilterShoppingCartItemRequest extends FormRequest
     /**
      * Determine if the user is authorized to make this request.
      */
+    // public function authorize(): bool
+    // {
+    //     return true;
+    // }
     public function authorize(): bool
     {
-        return true;
+        return auth()->check() && (auth()->user()->isAdmin() || auth()->user()->isCustomer());
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
-     */
+
     public function rules(): array
     {
         return [
-            'original_price' => 'sometimes|numeric|min:0|max:1000000',
-            'sale_price' => 'sometimes|nullable|numeric|min:0|max:1000000',
-            'stock_quantity' => 'sometimes|nullable|integer|min:0|max:1000000',
-            'barcode_image' => 'sometimes|nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-
-            'market_id' => 'sometimes|integer|exists:markets,id',
-            'product_id' => 'sometimes|integer|exists:products,id',
-            'per_page' => 'sometimes|integer|min:1|max:100', // Pagination
+            'shopping_cart_id' => 'required|integer|exists:shopping_carts,id',
+            'product_item_id' => 'sometimes|integer|exists:product_items,id',
+            'status_id' => 'sometimes|integer|exists:statuses,id',
+            'quantity' => 'sometimes|integer|min:1|max:' . config('constants.max_quantity'),
+            'per_page' => 'sometimes|integer|min:1|max:' . config('constants.max_per_page'),
         ];
     }
+
 
     /**
      * Custom messages for validation rules.
@@ -40,36 +38,15 @@ class FilterShoppingCartItemRequest extends FormRequest
     public function messages(): array
     {
         return [
-            // Original Price
-            //'original_price.required' => 'The original price is required.',
-            'original_price.numeric' => 'The original price must be a valid number.',
-            'original_price.min' => 'The original price must be at least 0.',
-            'original_price.max' => 'The original price may not exceed 1,000,000.',
-
-            // Sale Price
-            'sale_price.numeric' => 'The sale price must be a valid number.',
-            'sale_price.min' => 'The sale price must be at least 0.',
-            'sale_price.max' => 'The sale price may not exceed 1,000,000.',
-
-            // Stock Quantity
-            'stock_quantity.integer' => 'The stock quantity must be a valid integer.',
-            'stock_quantity.min' => 'The stock quantity must be at least 0.',
-            'stock_quantity.max' => 'The stock quantity may not exceed 1,000,000.',
-
-            // Barcode Image
-            //'barcode_image.required' => 'The barcode image is required.',
-            'barcode_image.image' => 'The barcode image must be a valid image file.',
-            'barcode_image.mimes' => 'The barcode image must be in one of the following formats: jpeg, png, jpg, gif.',
-            'barcode_image.max' => 'The barcode image size may not exceed 2MB.',
-
-            // Market ID
-           // 'market_id.required' => 'The market ID is required.',
-            'market_id.integer' => 'The market ID must be a valid integer.',
-            'market_id.exists' => 'The selected market does not exist.',
-
-            // Product ID
-            'product_id.integer' => 'The product ID must be a valid integer.',
-            'product_id.exists' => 'The selected product does not exist.',
+            'shopping_cart_id.required' => 'The shopping cart ID is required.',
+            'shopping_cart_id.exists' => 'The selected shopping cart does not exist.',
+            'product_item_id.exists' => 'The selected product item does not exist.',
+            'quantity.required' => 'The quantity is required.',
+            'quantity.min' => 'The quantity must be at least 1.',
+            'quantity.max' => 'The quantity may not exceed ' . config('constants.max_quantity') . '.',
+            'per_page.integer' => 'The per-page value must be a valid integer.',
+            'per_page.min' => 'The per-page value must be at least 1.',
+            'per_page.max' => 'The per-page value may not exceed ' . config('constants.max_per_page') . '.',
         ];
     }
 }

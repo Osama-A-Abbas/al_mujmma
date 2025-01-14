@@ -1,9 +1,10 @@
 <?php
-//Author: Osama Abbas
+// Author: Osama Abbas
 
-namespace App\Http\Requests\ShoppingCartSystem\ShoppingCartItem;
+namespace App\Http\Requests\ProductsSystem\ShoppingCartSystem\ShoppingCartItem;
 
 use Illuminate\Foundation\Http\FormRequest;
+use App\Models\ProductsSystem\ProductSystem\ProductItem;
 
 class UpdateShoppingCartItemRequest extends FormRequest
 {
@@ -23,15 +24,48 @@ class UpdateShoppingCartItemRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'original_price' => 'sometimes|numeric|min:0|max:1000000',
-            'sale_price' => 'sometimes|nullable|numeric|min:0|max:1000000',
-            'stock_quantity' => 'sometimes|nullable|integer|min:0|max:1000000',
-            'barcode_image' => 'sometimes|nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-
-            //'market_id' => 'sometimes|integer|exists:markets,id',
-            'product_id' => 'sometimes|integer|exists:products,id',
+            'status_id' => 'required|integer|in:10,11,12', // Ensure status is valid.
+            'quantity' => 'required|integer|min:1|max:30', // Allow up to 30 items per cart.
+            'increment' => 'sometimes|boolean', // Increment flag (true/false)
         ];
     }
+
+    /**
+     * Add custom validation after the basic rules.
+     */
+    // protected function withValidator($validator)
+    // {
+    //     $validator->after(function ($validator) {
+    //         // Fetch the cart item to validate against the product stock
+    //         $shoppingCartItemId = $this->route('shopping_cart_item'); // Assuming shopping_cart_item is a route parameter
+    //         $productItem = ProductItem::find(optional($this->getShoppingCartItem($shoppingCartItemId))->product_item_id);
+
+    //         if ($productItem && $this->quantity->$productItem->stock_quantity) {
+    //             $validator->errors()->add('quantity', 'The requested quantity exceeds the available stock.');
+    //         }
+    //     });
+    // }
+
+    protected function withValidator($validator)
+{
+    $validator->after(function ($validator) {
+        // Fetch the shopping cart item being updated
+        $shoppingCartItemId = $this->route('shopping_cart_item'); // Assuming 'shopping_cart_item' is a route parameter
+        $shoppingCartItem = \App\Models\ProductsSystem\ShoppingCartSystem\ShoppingCartItem::find($shoppingCartItemId);
+
+        if ($shoppingCartItem) {
+            $productItem = $shoppingCartItem->productItem; // Assuming ShoppingCartItem has a 'productItem' relation
+            $currentQuantity = $shoppingCartItem->quantity;
+
+            // New requested quantity (either replaces or adds to existing quantity based on your decision)
+            $newQuantity = $this->input('quantity');
+
+            if ($productItem && ($newQuantity > $productItem->stock_quantity)) {
+                $validator->errors()->add('quantity', 'The total quantity exceeds the available stock.');
+            }
+        }
+    });
+}
 
     /**
      * Custom messages for validation rules.
@@ -39,36 +73,13 @@ class UpdateShoppingCartItemRequest extends FormRequest
     public function messages(): array
     {
         return [
-            // Original Price
-            'original_price.required' => 'The original price is required.',
-            'original_price.numeric' => 'The original price must be a valid number.',
-            'original_price.min' => 'The original price must be at least 0.',
-            'original_price.max' => 'The original price may not exceed 1,000,000.',
-
-            // Sale Price
-            'sale_price.numeric' => 'The sale price must be a valid number.',
-            'sale_price.min' => 'The sale price must be at least 0.',
-            'sale_price.max' => 'The sale price may not exceed 1,000,000.',
-
-            // Stock Quantity
-            'stock_quantity.integer' => 'The stock quantity must be a valid integer.',
-            'stock_quantity.min' => 'The stock quantity must be at least 0.',
-            'stock_quantity.max' => 'The stock quantity may not exceed 1,000,000.',
-
-            // Barcode Image
-            //'barcode_image.required' => 'The barcode image is required.',
-            'barcode_image.image' => 'The barcode image must be a valid image file.',
-            'barcode_image.mimes' => 'The barcode image must be in one of the following formats: jpeg, png, jpg, gif.',
-            'barcode_image.max' => 'The barcode image size may not exceed 2MB.',
-
-            // Market ID
-            'market_id.required' => 'The market ID is required.',
-            'market_id.integer' => 'The market ID must be a valid integer.',
-            'market_id.exists' => 'The selected market does not exist.',
-
-            // Product ID
-            'product_id.integer' => 'The product ID must be a valid integer.',
-            'product_id.exists' => 'The selected product does not exist.',
+            'status_id.required' => 'The status is required.',
+            'status_id.in' => 'The selected status is invalid.',
+            'quantity.required' => 'The quantity is required.',
+            'quantity.integer' => 'The quantity must be an integer.',
+            'quantity.min' => 'The quantity must be at least 1.',
+            'quantity.max' => 'The quantity may not be greater than 30.',
+            'increment.boolean' => 'The increment field must be true or false.', // Validation for increment field
         ];
     }
 }

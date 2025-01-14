@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Http\Controllers\ShoppingCartSystem;
+namespace App\Http\Controllers\ProductsSystem\ShoppingCartSystem;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\ShoppingCartSystem\ShoppingCart\CreateShoppingCartRequest;
-use App\Http\Requests\ShoppingCartSystem\ShoppingCart\UpdateShoppingCartRequest;
-use App\Http\Requests\ShoppingCartSystem\ShoppingCart\FilterShoppingCartRequest;
+use App\Http\Requests\ProductsSystem\ShoppingCartSystem\ShoppingCart\UpdateShoppingCartRequest;
+use App\Http\Requests\ProductsSystem\ShoppingCartSystem\ShoppingCart\FilterShoppingCartRequest;
+
 use App\Services\ProductsSystem\ShoppingCartSystem\ShoppingCart\IndexShoppingCart;
-use App\Services\ProductsSystem\ShoppingCartSystem\ShoppingCart\CreateShoppingCart;
 use App\Services\ProductsSystem\ShoppingCartSystem\ShoppingCart\ShowShoppingCart;
 use App\Services\ProductsSystem\ShoppingCartSystem\ShoppingCart\UpdateShoppingCart;
 use App\Services\ProductsSystem\ShoppingCartSystem\ShoppingCart\DeleteShoppingCart;
 
+use App\Http\Resources\ProductsSystem\ShoppingCart\ShoppingCartResource;
 class ShoppingCartController extends Controller
 {
     protected $indexShoppingCart;
@@ -23,49 +23,77 @@ class ShoppingCartController extends Controller
     public function __construct(
         IndexShoppingCart $indexShoppingCart,
         ShowShoppingCart $showShoppingCart,
-        CreateShoppingCart $createShoppingCart,
         DeleteShoppingCart $deleteShoppingCart,
         UpdateShoppingCart $updateShoppingCart
     ) {
         $this->indexShoppingCart = $indexShoppingCart;
         $this->showShoppingCart = $showShoppingCart;
-        $this->createShoppingCart = $createShoppingCart;
         $this->deleteShoppingCart = $deleteShoppingCart;
         $this->updateShoppingCart = $updateShoppingCart;
     }
 
     public function index(FilterShoppingCartRequest $request)
     {
-        try {
-            $perPage = $request->input('per_page', 20);
-            $filters = collect($request->validated())->except('per_page')->toArray();
+        $filters = $request->only(['user_id', 'market_id', 'status_id']);
+        $perPage = $request->input('per_page', 20);
 
-            $response = $this->indexShoppingCart->execute($filters, $perPage);
-            return response()->json($response, 200);
-        } catch (\RuntimeException $e) {
-            return response()->json(['message' => $e->getMessage()], $e->getCode());
-        } catch (\Exception $e) {
-            return response()->json(['message' => 'An unexpected error occurred.'], 500);
-        }
-    }
+        $shoppingCarts = $this->indexShoppingCart->execute($filters, $perPage);
 
-    public function store(CreateShoppingCartRequest $request)
-    {
-        return $this->createShoppingCart->execute($request);
+        return response()->json([
+            'success' => true,
+            'data' => $shoppingCarts,
+        ], 200);
     }
 
     public function show(int $shopping_cart_id)
     {
-        return $this->showShoppingCart->execute($shopping_cart_id);
+        $shoppingCart = $this->showShoppingCart->execute($shopping_cart_id);
+
+        if ($shoppingCart) {
+            return response()->json([
+                'success' => true,
+                'data' =>  $shoppingCart,
+            ], 200);
+        }
+
+        return response()->json([
+            'success' => false,
+            'message' => 'Shopping Cart not found.',
+        ], 404);
     }
 
-    public function update(UpdateShoppingCartRequest $request, int $shopping_cart_id)
+    public function update(int $shopping_cart_id, UpdateShoppingCartRequest $request)
     {
-        return $this->updateShoppingCart->execute($request, $shopping_cart_id);
+        $shoppingCart = $this->updateShoppingCart->execute($shopping_cart_id, $request->validated());
+
+        if ($shoppingCart) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Shopping Cart updated successfully.',
+                'data' => $shoppingCart,
+            ], 200);
+        }
+
+        return response()->json([
+            'success' => false,
+            'message' => 'Shopping Cart not found or access denied.',
+        ], 404);
     }
 
     public function destroy(int $shopping_cart_id)
     {
-        return $this->deleteShoppingCart->execute($shopping_cart_id);
+        $deleted = $this->deleteShoppingCart->execute($shopping_cart_id);
+
+        if ($deleted) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Shopping Cart deleted successfully.',
+            ], 200);
+        }
+
+        return response()->json([
+            'success' => false,
+            'message' => 'Shopping Cart not found or access denied.',
+        ], 404);
     }
 }

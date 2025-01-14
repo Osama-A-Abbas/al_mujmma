@@ -4,6 +4,7 @@ namespace App\Models\ProductsSystem\ShoppingCartSystem;
 
 use App\Models\ProductsSystem\ProductSystem\ProductItem;
 use App\Models\Status;
+use App\Observers\ShoppingCartItemObserver;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -11,6 +12,15 @@ class ShoppingCartItem extends Model
 {
     /** @use HasFactory<\Database\Factories\ShoppingCartSystem\ShoppingCartItemFactory> */
     use HasFactory;
+
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        ShoppingCartItem::observe(ShoppingCartItemObserver::class);
+
+    }
      /**
      * The attributes that are mass assignable.
      *

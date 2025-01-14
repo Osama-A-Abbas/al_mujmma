@@ -112,4 +112,23 @@ class User extends Authenticatable
     {
         return $this->hasMany(Transaction::class);
     }
+
+    ///////////////////////////////////////////////
+
+    public function isAdmin()
+{
+    return $this->user_type_id === 4;
+}
+
+public function isCustomer()
+{
+    return $this->user_type_id === 1;
+}
+public function isMarket()
+{
+    return $this->user_type_id === 3;
+}public function isCollector()
+{
+    return $this->user_type_id === 2;
+}
 }
