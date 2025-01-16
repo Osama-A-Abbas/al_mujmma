@@ -13,7 +13,7 @@ class CollectorSeeder extends Seeder
      */
     public function run(): void
     {
-        for ($i = 1; $i <= 10; $i++) {
+        for ($i = 1; $i <= 9; $i++) {
             Collector::create([
                 'user_id' => User::create([
                     'name' => 'collector' . $i,
