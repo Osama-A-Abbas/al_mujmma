@@ -22,16 +22,6 @@ class DatabaseSeeder extends Seeder
             StatusSeeder::class,
 
 
-            AddressSeeder::class,
-
-            PaymentMethodsSeeder::class,
-            TransactionTypesSeeder::class,
-            TransactionSeeder::class,
-
-            OrderSeeder::class,
-
-            OrderItemSeeder::class,
-
             // USERS
             UserSeeder::class,
             MarketSeeder::class,
@@ -50,6 +40,17 @@ class DatabaseSeeder extends Seeder
             ProductItemSeeder::class,
             ProductSizeVariationSeeder::class,
             ProductImageSeeder::class,
+
+
+
+            AddressSeeder::class,
+
+            PaymentMethodsSeeder::class,
+            TransactionTypesSeeder::class,
+            TransactionSeeder::class,
+
+           // OrderSeeder::class,
+           // OrderItemSeeder::class,
         ]);
     }
 }

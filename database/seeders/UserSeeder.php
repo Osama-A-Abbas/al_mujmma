@@ -15,7 +15,7 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         //\App\Models\User::factory(10)->create(); // Creates 10 users
-        for ($i = 1; $i <= 10; $i++) {
+        for ($i = 1; $i <= 9; $i++) {
             User::create([
                 'name' => 'user' . $i,
                 'email' => 'user' . $i . '@example.com',
