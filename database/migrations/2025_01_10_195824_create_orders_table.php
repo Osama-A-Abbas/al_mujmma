@@ -34,7 +34,7 @@ return new class extends Migration
 
             $table->timestamp('order_date');
             $table->decimal('total_amount', 10, 2);
-            $table->string('delivery_method')->comment('self-pickup or delivery');
+            $table->enum('delivery_method', ['self_pickup', 'delivery'])->comment('self-pickup or delivery');
 
             $table->string('retrieval_otp')->nullable();
             $table->timestamps();

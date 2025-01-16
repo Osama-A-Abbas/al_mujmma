@@ -2,8 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Market;
+use App\Models\User;
 
 class MarketSeeder extends Seeder
 {
@@ -12,6 +13,24 @@ class MarketSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\Market::factory(5)->create(); // Creates 10 users
+        for ($i = 1; $i <= 10; $i++) {
+            Market::create([
+                'user_id' => User::create([
+                    'name' => 'market' . $i,
+                    'email' => 'market' . $i . '@example.com',
+                    'phone' => '96650000000' . $i,
+                    'email_verified_at' => now(),
+                    'password' => bcrypt('Aa123456!'),
+                    'remember_token' => \Illuminate\Support\Str::random(10),
+                    'user_type_id' => 3, // Assuming user_type_id 3 corresponds to markets
+                ])->id,
+                'market_name' => 'Market ' . $i,
+                'market_branch' => 'Branch ' . $i,
+                'market_logo' => fake()->imageUrl(),
+                'commercial_register_number' => '100' . fake()->unique()->numerify('######'), // Generates 10 digits starting with 100
+                'commercial_register_document' => fake()->imageUrl(),
+                'is_ready_to_receive_orders' => fake()->boolean(),
+            ]);
+        }
     }
 }

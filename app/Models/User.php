@@ -24,7 +24,6 @@ class User extends Authenticatable
         parent::boot();
 
         User::observe(UserObserver::class);
-
     }
 
 
@@ -56,7 +55,7 @@ class User extends Authenticatable
         'password',
         'updated_at',
         'created_at',
-       'remember_token',
+        'remember_token',
     ];
 
     /**
@@ -74,7 +73,7 @@ class User extends Authenticatable
 
     /*******************************************************************************
                                     RELATIONS
-    *******************************************************************************/
+     *******************************************************************************/
     // A User belongs to a specific UserType
     public function user_type(): BelongsTo
     {
@@ -106,7 +105,7 @@ class User extends Authenticatable
     {
         return $this->hasOne(Wallet::class);
     }
-    
+
     // One User has many Transactions
     public function transaction()
     {
@@ -119,20 +118,20 @@ class User extends Authenticatable
     }
 
     public function isAdmin()
-{
-    return $this->user_type_id === 4;
-}
+    {
+        return $this->user_type_id === 4;
+    }
 
-public function isCustomer()
-{
-    return $this->user_type_id === 1;
-}
-public function isMarket()
-{
-    return $this->user_type_id === 3;
-}public function isCollector()
-{
-    return $this->user_type_id === 2;
-}
-  
+    public function isCustomer()
+    {
+        return $this->user_type_id === 1;
+    }
+    public function isMarket()
+    {
+        return $this->user_type_id === 3;
+    }
+    public function isCollector()
+    {
+        return $this->user_type_id === 2;
+    }
 }
