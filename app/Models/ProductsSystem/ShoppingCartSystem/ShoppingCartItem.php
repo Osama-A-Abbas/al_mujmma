@@ -19,9 +19,8 @@ class ShoppingCartItem extends Model
         parent::boot();
 
         ShoppingCartItem::observe(ShoppingCartItemObserver::class);
-
     }
-     /**
+    /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
@@ -31,6 +30,7 @@ class ShoppingCartItem extends Model
         'product_item_id',
         'status_id',
         'quantity', // quantity of the product item added to the cart
+        'cart_item_price',
     ];
 
     /**
@@ -54,4 +54,11 @@ class ShoppingCartItem extends Model
     {
         return $this->belongsTo(Status::class);
     }
+
+    // Mutator to set the cart_item_price from the current product item price
+    public function setCartItemPriceAttribute($value)
+    {
+        $this->attributes['cart_item_price'] = $this->productItem->sale_price; // Automatically update from product item
+    }
+    
 }

@@ -155,7 +155,10 @@ class UpdateMarket
             'market_name',
             'market_branch',
             'commercial_register_number',
-            'number_of_collectors'
+            'number_of_collectors',
+            //these 2 were added recetly 👇👇
+            'has_active_collectors',
+            'is_ready_to_receive_orders',
         ];
 
         // Return only the validated fields that match the market fields

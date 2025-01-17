@@ -60,7 +60,8 @@ class MarketUpdateRequest extends FormRequest
 
             'number_of_collectors' => 'sometimes|integer|min:0|max:500',
 
-
+            'has_active_collectors' => 'sometimes|boolean',
+            'is_ready_to_receive_orders' => 'sometimes|boolean',
         ];
 
     }

@@ -22,6 +22,7 @@ class ShoppingCart extends Model
         'user_id',
         'market_id',
         'status_id',
+        'cart_total'
     ];
 
     /**

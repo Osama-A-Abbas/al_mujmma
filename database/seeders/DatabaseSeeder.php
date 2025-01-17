@@ -36,11 +36,15 @@ class DatabaseSeeder extends Seeder
             //PRODUCTS SYSTEM
             BrandSeeder::class,
             ProductSeeder::class,
+
             //PRODUCT ITEM SYSTEM
             ProductItemSeeder::class,
             ProductSizeVariationSeeder::class,
             ProductImageSeeder::class,
 
+
+            //Order System
+            DeliveryServiceProviderSeeder::class,
 
 
             AddressSeeder::class,
