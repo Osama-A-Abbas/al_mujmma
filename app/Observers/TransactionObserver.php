@@ -3,19 +3,10 @@
 namespace App\Observers;
 
 use App\Models\Transaction;
-use App\Services\Transaction\TransactionNotificationService;
-use App\Models\User;
-use App\Notifications\TransactionNotification;
 use App\Jobs\Transaction\SendTransactionEmail;
+
 class TransactionObserver
 {
-    protected $transactionService;
-
-    public function __construct(TransactionNotificationService $transactionService)
-    {
-        $this->transactionService = $transactionService;
-    }
-
     /**
      * Handle the Transaction "created" event.
      */

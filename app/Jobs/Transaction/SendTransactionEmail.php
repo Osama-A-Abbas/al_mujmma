@@ -9,10 +9,8 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\Mail;
 use App\Notifications\TransactionNotification;
-use Illuminate\Notifications\Messages\MailMessage;
-use App\Services\Transaction\TransactionNotificationService;
+
 
 class SendTransactionEmail implements ShouldQueue
 {
@@ -37,10 +35,7 @@ class SendTransactionEmail implements ShouldQueue
      */
     public function handle()
     {
-        // Resolve the service here
-        $transactionService = app(TransactionNotificationService::class);
-
-        // Call the service to handle the notification
-        $transactionService->sendNotification($this->transaction);
+        // Notify the user associated with the transaction
+        $this->transaction->user->notify(new TransactionNotification($this->transaction));
     }
 }

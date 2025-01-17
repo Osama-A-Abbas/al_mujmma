@@ -55,7 +55,7 @@ class TransactionNotification extends Notification
             case 2: // Order Payment
                 $subject = 'Order Payment Successful';
                 $message = "Your order has been placed successfully.\n"
-                    . "Order ID: " . ($this->transaction->order_id) . "\n"
+                    . "Order ID: " . $this->transaction->order_id . "\n"
                     . "Transaction Amount: $" . $this->transaction->amount;
                 break;
     
