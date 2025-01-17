@@ -92,7 +92,25 @@ class OtpService
                 // Session::put('user_type_id', $user->user_type_id); // Storing the user_type_id or other necessary data if applicable
                 //Log::info('Configuring rate limiter...');
 
+            if ($user->isMarket()){
+                $market = $user->market;
+                return response()->json([
+                    'message' => 'Login successful',
+                    'token' => $token,
+                    'user' => $user,
+                    'market_info' => $market,
+                ]);
+            }
 
+            if ($user->isCollector()){
+                $collector = $user->collector;
+                return response()->json([
+                    'message' => 'Login successful',
+                    'token' => $token,
+                    'user' => $user,
+                    'collector_info' => $collector,
+                ]);
+            }
             return response()->json([
                 'message' => 'Login successful',
                 'token' => $token,
