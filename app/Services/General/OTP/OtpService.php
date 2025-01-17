@@ -98,7 +98,6 @@ class OtpService
                     'message' => 'Login successful',
                     'token' => $token,
                     'user' => $user,
-                    'market_info' => $market,
                 ]);
             }
 
@@ -108,9 +107,9 @@ class OtpService
                     'message' => 'Login successful',
                     'token' => $token,
                     'user' => $user,
-                    'collector_info' => $collector,
                 ]);
             }
+            
             return response()->json([
                 'message' => 'Login successful',
                 'token' => $token,
