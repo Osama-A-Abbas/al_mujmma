@@ -24,6 +24,9 @@ return new class extends Migration
             $table->foreign('status_id')->references('id')->on('statuses')->onDelete('cascade');
 
             $table->integer('quantity')->nullable(); // quantity of the product item added to the cart
+
+            $table->decimal('cart_item_price', 10, 2)->nullable();
+
             $table->timestamps();
         });
     }

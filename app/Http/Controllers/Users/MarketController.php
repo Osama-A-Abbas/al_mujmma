@@ -8,8 +8,7 @@ use App\Http\Requests\Market\MarketUpdateRequest;
 use Illuminate\Http\Request;
 
 use App\Services\Market\IndexMarket;
-use App\Services\Market\ShowAuthMarket;
-use App\Services\Market\ShowMarketById;
+use App\Services\Market\ShowMarket;
 use App\Services\Market\UpdateMarket;
 use App\Services\Market\DeleteMarket;
 
@@ -19,16 +18,14 @@ class MarketController extends Controller
 {
 
     protected $indexMarket;
-    protected $showAuthMarket;
-    protected $showMarketById;
+    protected $showMarket;
     protected $deleteMarket;
     protected $updateMarket;
-    public function __construct(IndexMarket $indexMarket, ShowAuthMarket $showAuthMarket,
-     ShowMarketById $showMarketById, DeleteMarket $deleteMarket, UpdateMarket $updateMarket)
+    public function __construct(IndexMarket $indexMarket,
+    ShowMarket $showMarket, DeleteMarket $deleteMarket, UpdateMarket $updateMarket)
     {
         $this->indexMarket = $indexMarket;
-        $this->showAuthMarket = $showAuthMarket;
-        $this->showMarketById = $showMarketById;
+        $this->showMarket = $showMarket;
         $this->deleteMarket = $deleteMarket;
         $this->updateMarket= $updateMarket;
     }
@@ -58,18 +55,13 @@ class MarketController extends Controller
      */
     public function show(int $id)
     {
-        return $this->showMarketById->execute($id);
+        return $this->showMarket->execute($id);
     }
 
-
-    public function showById(int $id)
-    {
-        return $this->showMarketById->execute($id);
-    }
 
     public function showMarketsPublicInfo()
     {
-        return $this->showMarketById->showMarketsPublicInfo();
+        return $this->showMarket->showMarketsPublicInfo();
     }
     /**
      * Update the specified resource in storage.

@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\OrderSystem;
+
+use App\Http\Controllers\Controller;
 
 use Illuminate\Http\Request;
 use App\Http\Requests\Order\FilterOrderRequest;
@@ -42,7 +44,7 @@ class OrderController extends Controller
             // Extract filters and per_page value
             $perPage = $request->input('per_page', 20);
             $filters = $request->validated();
-            
+
             // Fetch filtered and paginated orders
             $orders = $this->indexOrder->getAllOrders($filters, $perPage);
 
@@ -63,10 +65,10 @@ class OrderController extends Controller
             try {
                 // Pass the validated request to the service method
                 $order = $createOrderService->createOrder($request);
-    
+
                 // Return the created order as a response
                 return response()->json(['order' => $order], 201);
-    
+
             } catch (\Exception $e) {
                 // Handle error
                 return response()->json(['error' => $e->getMessage()], 400);

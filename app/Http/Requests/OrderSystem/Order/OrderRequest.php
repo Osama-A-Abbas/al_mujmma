@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Order;
 
+use App\Models\ProductsSystem\ShoppingCartSystem\ShoppingCart;
 use Illuminate\Foundation\Http\FormRequest;
 
 class OrderRequest extends FormRequest
@@ -15,7 +16,7 @@ class OrderRequest extends FormRequest
     {
         // If you need to add some authorization logic, do it here.
         // For now, we will allow all requests.
-        return true;
+        return auth()->check() && (auth()->user()->isCustomer());
     }
 
     /**
@@ -26,18 +27,33 @@ class OrderRequest extends FormRequest
     public function rules()
     {
         return [
+            //'user_id' => 'required|exists:markets,id',
             'market_id' => 'required|exists:markets,id',
-            'status_id' => 'nullable|exists:statuses,id',
+            //'status_id' => 'nullable|exists:statuses,id',
             'address_id' => 'required|exists:addresses,id',
-            'transaction_id' => 'nullable|exists:transactions,id',
-            'payment_method_id' => 'required|exists:payment_methods,id',
-            'order_date' => 'nullable|date',
-            'total_amount' => 'required|numeric|min:0',
-            'delivery_method' => 'required|in:self-pickup,delivery',
-            'retrieval_otp' => 'nullable|string',
+            //'transaction_id' => 'nullable|exists:transactions,id',
+            'payment_method_id' => 'required|exists:payment_methods,id',//3 for now
+            //'order_date' => 'nullable|date',
+
+            'delivery_method' => 'required|string|in:self-pickup,delivery',
+
+            'shopping_cart_id' => 'required|exists:shopping_carts,id',
+
+            // 'market_has_collector' => 'required|boolean',
+            // 'self_pickup_requires_collector' => 'required|boolean',
+            // 'delivery_requires_collector' => 'required|boolean',
+
+            //'total_amount' => 'required|numeric|min:0',
+            //'retrieval_otp' => 'nullable|string',
         ];
     }
 
+    private function validateUserCart($shopping_cart_id)
+    {
+        if(!ShoppingCart::where('user_id', auth()->user()->id)->findOrFail($shopping_cart_id)){
+
+        };
+    }
     /**
      * Get custom messages for validator errors.
      *
@@ -58,7 +74,7 @@ class OrderRequest extends FormRequest
             'total_amount.min' => 'The total amount must be greater than or equal to 0.',
             'delivery_method.required' => 'Delivery method is required.',
             'delivery_method.in' => 'The delivery method must be either "self-pickup" or "delivery".',
-            'retrieval_otp.string' => 'The retrieval OTP must be a string.',
+            //'retrieval_otp.string' => 'The retrieval OTP must be a string.',
         ];
     }
 
@@ -67,18 +83,18 @@ class OrderRequest extends FormRequest
      *
      * @return array
      */
-    public function attributes()
-    {
-        return [
-            'user_id' => 'User ID',
-            'market_id' => 'Market ID',
-            'status_id' => 'Order Status',
-            'address_id' => 'Delivery Address',
-            'payment_method_id' => 'Payment Method',
-            'order_date' => 'Order Date',
-            'total_amount' => 'Total Amount',
-            'delivery_method' => 'Delivery Method',
-            'retrieval_otp' => 'OTP for Retrieval',
-        ];
-    }
+    // public function attributes()
+    // {
+    //     return [
+    //         'user_id' => 'User ID',
+    //         'market_id' => 'Market ID',
+    //         'status_id' => 'Order Status',
+    //         'address_id' => 'Delivery Address',
+    //         'payment_method_id' => 'Payment Method',
+    //         'order_date' => 'Order Date',
+    //         'total_amount' => 'Total Amount',
+    //         'delivery_method' => 'Delivery Method',
+    //         'retrieval_otp' => 'OTP for Retrieval',
+    //     ];
+    // }
 }

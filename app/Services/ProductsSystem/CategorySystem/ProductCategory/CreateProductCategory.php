@@ -6,7 +6,7 @@ use App\Models\ProductsSystem\CategorySystem\ProductCategory;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
-class CreateProductCategory
+class CreateDelivery
 {
     public function execute($request)
     {

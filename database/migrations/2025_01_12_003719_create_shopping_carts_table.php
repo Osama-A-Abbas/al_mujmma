@@ -23,6 +23,8 @@ return new class extends Migration
             $table->unsignedBigInteger('status_id')->index()->nullable(); // shopping_cart_status_id: ("active", "checked out", "abandoned")
             $table->foreign('status_id')->references('id')->on('statuses')->onDelete('cascade');
 
+            $table->decimal('cart_total', 10, 2)->nullable();
+
             $table->timestamps();
         });
     }

@@ -1,10 +1,12 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\OrderSystem;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\ProductsSystem\ProductSystem\ProductItem;
+use App\Models\Status;
+
 class OrderItem extends Model
 {
     use HasFactory;
@@ -35,5 +37,16 @@ class OrderItem extends Model
     public function productItem()
     {
         return $this->belongsTo(ProductItem::class);
+    }
+
+    public function status()
+    {
+        return $this->belongsTo(Status::class);
+    }
+
+    // Mutator for total_price
+    public function setTotalPriceAttribute()
+    {
+        $this->attributes['total_price'] = $this->attributes['quantity'] * $this->attributes['unit_price'];
     }
 }

@@ -10,7 +10,7 @@ use App\Http\Resources\Market\PublicMarketInfoResource;
 
 
 // a general method that will be used to show a collector by id
-class ShowMarketById
+class ShowMarket
 {
     public function execute(int $id)
     {
@@ -20,7 +20,7 @@ class ShowMarketById
 
 
         if (!$market) {
-            return response()->json(['message' => 'Collector not found.'], 404);
+            return response()->json(['message' => 'Market not found.'], 404);
         }
 
         //return new IndexMarketResource($market);
@@ -28,7 +28,7 @@ class ShowMarketById
 
 
         }catch(\Exception $e){
-            return response()->json(['message' => 'Collector not found.'], 404);
+            return response()->json(['message' => 'Market not found.'], 404);
         }
     }
 
