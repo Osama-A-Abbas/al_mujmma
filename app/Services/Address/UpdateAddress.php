@@ -5,18 +5,18 @@ namespace App\Services\Address;
 use App\Models\Address;
 use Illuminate\Support\Facades\Log;
 use App\Http\Resources\Address\AddressResource;
-use App\Http\Requests\Address\AddressRequest;
+use App\Http\Requests\Address\UpdateAddressRequest;
 
 class UpdateAddress
 {
     /**
      * Update an existing address for the authenticated user.
      *
-     * @param AddressRequest $request
+     * @param UpdateAddressRequest $request
      * @param int $addressId
      * @return AddressResource|\Illuminate\Http\JsonResponse
      */
-    public function updateAddress(AddressRequest $request, $addressId)
+    public function updateAddress(UpdateAddressRequest $request, $addressId)
     {
         try {
             $user = auth()->user();

@@ -16,7 +16,7 @@ class UpdateAddressRequest extends FormRequest
         return [
             'country' => 'sometimes|required|string|max:100',
             'city' => 'sometimes|required|string|max:100',
-            'street_number' => 'sometimes|required|string|max:255',
+            'street_name' => 'sometimes|required|string|max:255',
             'unit_number' => 'sometimes|nullable|string|max:50',
             'address_line_1' => 'sometimes|required|string',
             'address_line_2' => 'sometimes|nullable|string',

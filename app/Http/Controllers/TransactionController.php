@@ -72,24 +72,24 @@ class TransactionController extends Controller
     /**
      * Display the specified transaction by ID.
      */
-    public function show(int $transaction_id)
+    public function show(int $transactionId)
     {
-        return $this->showTransaction->showTransaction($transaction_id);
+        return $this->showTransaction->showTransaction($transactionId);
     }
 
     /**
      * Update the specified transaction in storage.
      */
-    public function update(TransactionRequest $request, int $transaction_id)
+    public function update(TransactionRequest $request, int $transactionId)
     {
-        return $this->updateTransaction->updateTransaction($request, $transaction_id);
+        return $this->updateTransaction->updateTransaction($request, $transactionId);
     }
     
     /**
      * Remove the specified transaction from storage.
      */
-    public function destroy(int $transaction_id)
+    public function destroy(int $transactionId)
     {
-        return $this->deleteTransaction->deleteTransaction($transaction_id);
+        return $this->deleteTransaction->deleteTransaction($transactionId);
     }
 }

@@ -13,14 +13,13 @@ class ShowAddress
         $user = auth()->user();
 
         try {
-            // Admin can access any address
-            if ($user->isAdmin()) {
-                $address = Address::findOrFail($addressId);
-            } elseif ($user->isCustomer()) {
+                if ($user->isCustomer()) {
                 // Customers can only access their own addresses
                 $address = Address::where('user_id', $user->id)
                                   ->where('id', $addressId)
                                   ->firstOrFail();
+            }elseif ($user->isAdmin()) {
+                $address = Address::findOrFail($addressId);
             } else {
                 // Unauthorized role
                 return response()->json(['message' => 'Unauthorized access.'], 403);

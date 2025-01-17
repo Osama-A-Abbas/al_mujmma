@@ -17,7 +17,7 @@ class TransactionRequest extends FormRequest
             'transaction_type_id' => 'required|exists:transaction_types,id',
             'status_id' => 'required|exists:statuses,id',
             'amount' => 'required|numeric|min:0.1',
-            'description' => 'nullable|string|max:255',
+            'description' => 'required|string|max:255',
             'payment_method_id' => 'required|exists:payment_methods,id',
             'discount' => 'nullable|numeric|min:0',
         ];

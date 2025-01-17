@@ -4,27 +4,39 @@ namespace App\Services\Transaction;
 
 use App\Models\Transaction;
 use App\Http\Resources\Transaction\TransactionResource;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class ShowTransaction
 {
-    public function showTransaction($transaction_id)
+    /**
+     * Show a transaction by ID.
+     *
+     * @param int $transactionId
+     * @return TransactionResource|\Illuminate\Http\JsonResponse
+     */
+    public function showTransaction(int $transactionId)
     {
         $user = auth()->user();
+
         try {
-            if($user->isCustomer()){
-                return Transaction::where('user_id', $user->id)
-                                    ->where('id', $transaction_id)
-                                    ->firstOrFail();
+            if ($user->isCustomer()) {
+                // Fetch transaction for customer
+                $transaction = Transaction::where('user_id', $user->id)
+                                          ->where('id', $transactionId)
+                                          ->firstOrFail();
             } elseif ($user->isAdmin()) {
-                $transaction = Transaction::findOrFail($transaction_id);
+                // Fetch any transaction for admin
+                $transaction = Transaction::findOrFail($transactionId);
             } else {
                 // Unauthorized role
-                return response()->json(['message' => 'Unauthorized access.'], 403);
+                return response()->json(['message' => 'Unauthorized access.'], 401);
             }
-            
+
+            // Return the resource
             return new TransactionResource($transaction);
 
-        } catch (\Exception $e) {
+        } catch (ModelNotFoundException $e) {
+            // Specific exception for not found
             return response()->json(['message' => 'Transaction not found.'], 404);
         }
     }

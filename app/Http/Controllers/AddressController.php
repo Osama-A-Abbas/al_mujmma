@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Address\AddressRequest;
+use App\Http\Requests\Address\UpdateAddressRequest;
+
 use App\Http\Requests\Address\FilterAddressRequest;
 use App\Services\Address\IndexAddress;
 use App\Services\Address\CreateAddress;
@@ -77,7 +79,7 @@ class AddressController extends Controller
     /**
      * Update the specified address in storage.
      */
-    public function update(AddressRequest $request, $addressId)
+    public function update(UpdateAddressRequest $request, $addressId)
     {
         return $this->updateAddress->updateAddress($request, $addressId);
     }

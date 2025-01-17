@@ -13,7 +13,7 @@ class DeleteTransaction
      * @param int $transaction_id
      * @return \Illuminate\Http\JsonResponse
      */
-    public function deleteTransaction($transaction_id)
+    public function deleteTransaction($transactionId)
     {
         $user = auth()->user();
 
@@ -21,11 +21,11 @@ class DeleteTransaction
             // Check if the user has the right permissions
             if (!$user->isAdmin()) {
                 // Only admin can delete transactions; customers cannot delete transactions
-                return response()->json(['message' => 'Unauthorized access.'], 403);
+                return response()->json(['message' => 'You do not have permission to perform this action.'], 403);
             }
 
             // Find the transaction by ID
-            $transaction = Transaction::find($transaction_id);
+            $transaction = Transaction::find($transactionId);
 
             if (!$transaction) {
                 // If no transaction found, return an error response
