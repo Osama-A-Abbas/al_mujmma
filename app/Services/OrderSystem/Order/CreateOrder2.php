@@ -67,9 +67,10 @@ class CreateOrder2
         $order->market_id = $market->id;
         $order->address_id = $address->id;
         $order->payment_method_id = $request->payment_method_id;
+        $order->status_id = 16; //pending
         $order->delivery_method = $request->delivery_method;
-        $order->total_amount = $userShoppingCart->total_price;
-        $order->status_id = 1; //pending
+        //$order->total_amount = $userShoppingCart->total_price; //+ delivery fee
+        
         $order->save();
 
 

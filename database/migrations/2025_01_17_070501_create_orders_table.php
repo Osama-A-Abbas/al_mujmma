@@ -32,7 +32,7 @@ return new class extends Migration
             $table->unsignedBigInteger('payment_method_id')->index()->nullable();
             $table->foreign('payment_method_id')->references('id')->on('payment_methods')->onDelete('cascade');
 
-            $table->timestamp('order_date')->nullable();
+            $table->timestamp('arrival_date')->nullable();
             $table->decimal('total_amount', 10, 2)->nullable();
             $table->enum('delivery_method', ['self_pickup', 'delivery'])->comment('self-pickup or delivery')->nullable();
 

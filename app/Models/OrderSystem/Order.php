@@ -27,7 +27,7 @@ class Order extends Model
         'address_id',
         'transaction_id',
         'payment_method_id',
-        'order_date',
+        'arrival_date',
         'total_amount',
         'delivery_method',
         'market_has_collector',
@@ -57,7 +57,7 @@ class Order extends Model
         // });
     }
 
-    
+
     // Relationships
     public function user()
     {
@@ -110,7 +110,7 @@ class Order extends Model
     // Accessors
     public function getFormattedOrderDateAttribute()
     {
-        return $this->order_date->format('Y-m-d');
+        return $this->arrival_date->format('Y-m-d');
     }
 
     public function getFormattedTotalAmountAttribute()
