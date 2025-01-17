@@ -4,38 +4,66 @@ namespace App\Services\Wallet;
 
 use App\Http\Resources\Wallet\WalletResource;
 use App\Models\Wallet;
+use Illuminate\Database\QueryException;
 
 class IndexWallet
 {
+    /**
+     * Get all wallets with filters and pagination.
+     *
+     * @param array $filters
+     * @param int $perPage
+     * @return \Illuminate\Http\Resources\Json\AnonymousResourceCollection|\Illuminate\Http\JsonResponse
+     */
     public function getAllWallets(array $filters, int $perPage = 10)
     {
         $user = auth()->user();
 
-        // Start a query builder
-        $query = Wallet::query();
-        
-        if ($user->user_type_id != 4) {
-            $query->where('user_id', $user->id);
-        }
-        // Apply filters dynamically
-        foreach ($filters as $key => $value) {
-            if (isset($value)) {
-                // For filtering by amount, apply a 'greater than or equal to' condition
-                if ($key === 'amount') {
-                    $query->where($key, '>=', $value);
-                } elseif ($key === 'user_id') {
-                    // Filter by user_id
-                    $query->where($key, $value);
-                } else {
-                    // Apply any other filters directly
-                    $query->where($key, $value);
+        try {
+            // Start the query builder for Wallet
+            $query = Wallet::query();
+
+            // Role-based access control
+            if ($user->isAdmin()) {
+                // Admin can access all wallets
+            } elseif ($user->isCustomer()) {
+                // Customers can only access their own wallets
+                $query->where('user_id', $user->id);
+            } else {
+                // Unauthorized roles are denied access
+                return response()->json(['message' => 'Unauthorized access.'], 403);
+            }
+
+            // Apply filters if provided
+            foreach ($filters as $key => $value) {
+                if (isset($value)) {
+                    // For filtering by amount, apply a 'greater than or equal to' condition
+                    if ($key === 'amount') {
+                        $query->where($key, '>=', $value);
+                    }
+                    // Filter by user_id if needed
+                    elseif ($key === 'user_id') {
+                        $query->where($key, $value);
+                    }
+                    // Apply other filters directly
+                    else {
+                        $query->where($key, $value);
+                    }
                 }
             }
+
+            // Apply pagination
+            $wallets = $query->paginate($perPage);
+
+            // Return paginated wallets as a resource collection
+            return WalletResource::collection($wallets);
+
+        } catch (QueryException $e) {
+            // Handle database errors
+            return response()->json(['message' => 'Database error occurred: ' . $e->getMessage()], 500);
+        } catch (\Exception $e) {
+            // Handle unexpected errors
+            return response()->json(['message' => 'An unexpected error occurred: ' . $e->getMessage()], 500);
         }
-
-        // Paginate the results and return them as a collection of WalletResources
-        $wallets = $query->paginate($perPage);
-
-        return WalletResource::collection($wallets);
     }
 }

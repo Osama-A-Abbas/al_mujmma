@@ -11,27 +11,28 @@ class IndexAddress
 {
     public function getAllAddresses($filters, $perPage)
     {
-        try {
-            $user = auth()->user();
+        $user = auth()->user();
 
-            // Start a query builder
+        try {
+            // Start the query builder for Address
             $query = Address::query();
 
-            if ($user->user_type_id !== 4) {
+            // Role-based access control
+            if ($user->isAdmin()) {
+                // Admin can access all addresses
+            } elseif ($user->isCustomer()) {
+                // Customers can only access their own addresses
                 $query->where('user_id', $user->id);
+            } else {
+                // Unauthorized role
+                return response()->json(['message' => 'Unauthorized access.'], 403);
             }
 
-            // Dynamically apply filters
-            if ($filters) {
+            // Apply filters if provided
+            if (!empty($filters)) {
                 foreach ($filters as $key => $value) {
-                    if ($value !== null) {
-                        if (is_string($value)) {
-                            // Apply a 'LIKE' filter if the value is a string
-                            $query->where($key, 'LIKE', '%' . $value . '%');
-                        } else {
-                            // Apply a strict equality filter if the value is not a string
-                            $query->where($key, $value);
-                        }
+                    if (!is_null($value)) {
+                        $query->where($key, is_string($value) ? 'LIKE' : '=', is_string($value) ? '%' . $value . '%' : $value);
                     }
                 }
             }

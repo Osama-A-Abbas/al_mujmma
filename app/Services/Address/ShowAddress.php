@@ -2,39 +2,38 @@
 
 namespace App\Services\Address;
 
-use App\Models\Address;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Http\JsonResponse;
 use App\Http\Resources\Address\AddressResource;
+use App\Models\Address;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class ShowAddress
 {
-    /**
-     * Execute the service logic to show an address by ID.
-     *
-     * @param  int  $id
-     * @return JsonResponse
-     */
-    public function showAddress(int $address_id): JsonResponse
+    public function showAddress($addressId)
     {
-        // $user = auth()->user();
+        $user = auth()->user();
 
-        $address = Address::find($address_id);
+        try {
+            // Admin can access any address
+            if ($user->isAdmin()) {
+                $address = Address::findOrFail($addressId);
+            } elseif ($user->isCustomer()) {
+                // Customers can only access their own addresses
+                $address = Address::where('user_id', $user->id)
+                                  ->where('id', $addressId)
+                                  ->firstOrFail();
+            } else {
+                // Unauthorized role
+                return response()->json(['message' => 'Unauthorized access.'], 403);
+            }
 
-        // Query the address based on the user type
-        // if ($user->user_type_id == 4) {
-        //     // Admin can access any address
-        //     $address = Address::find($address_id);
-        // } else {
-        //     // Non-admin users can only access their own addresses
-        //     $address = $user->addresses()->find($address_id);
-        // }
+            // Return the address as a resource
+            return new AddressResource($address);
 
-        // If the address is not found, return a 404 response
-        if (!$address) {
-            return response()->json(['message' => 'Address not found'], 404);
+        } catch (ModelNotFoundException $e) {
+            return response()->json(['message' => 'Address not found.'], 404);
+        } catch (\Exception $e) {
+            // Generic error handling
+            return response()->json(['message' => 'An unexpected error occurred.'], 500);
         }
-        // Return the found address wrapped in a JsonResponse using the resource
-        return response()->json(new AddressResource($address));
     }
 }

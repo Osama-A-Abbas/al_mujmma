@@ -4,46 +4,68 @@ namespace App\Services\Transaction;
 
 use App\Models\Transaction;
 use App\Http\Resources\Transaction\TransactionResource;
+use Illuminate\Database\QueryException;
 
 class IndexTransaction
 {
+    /**
+     * Get all transactions with filters and pagination.
+     *
+     * @param array|null $filters
+     * @param int $perPage
+     * @return \Illuminate\Http\Resources\Json\AnonymousResourceCollection|\Illuminate\Http\JsonResponse
+     */
     public function getAllTransactions($filters, $perPage)
     {
-        try {
-            $user = auth()->user();
+        $user = auth()->user();
 
-            // Start a query builder
+        try {
+            // Initialize the query builder for Transaction
             $query = Transaction::query();
-            
-            if ($user->user_type_id != 4) {
+
+            // Role-based access control
+            if ($user->isAdmin()) {
+                // Admin can access all transactions
+            } elseif ($user->isCustomer()) {
+                // Customers can only access their own transactions
                 $query->where('user_id', $user->id);
+            } else {
+                // Unauthorized access for other roles
+                return response()->json(['message' => 'Unauthorized access.'], 403);
             }
-            // Dynamically apply filters
-            foreach ($filters as $key => $value) {
-                if ($value !== null) {
-                    // Strict equality for specific fields
-                    if (in_array($key, ['transaction_type_id', 'status_id', 'payment_method_id', 'user_id'])) {
-                        $query->where($key, $value);
-                    }
-                    // Apply >= for amount and discount fields
-                    elseif ($key == 'amount' || $key == 'discount') {
-                        $query->where($key, '>=', $value);
-                    }
-                    // Apply LIKE for description field
-                    elseif ($key == 'description') {
-                        $query->where($key, 'LIKE', '%' . $value . '%');
+
+            // Dynamically apply filters if provided
+            if (!empty($filters)) {
+                foreach ($filters as $key => $value) {
+                    if (!is_null($value)) {
+                        // Apply strict equality for specific fields
+                        if (in_array($key, ['transaction_type_id', 'status_id', 'payment_method_id', 'user_id'])) {
+                            $query->where($key, $value);
+                        }
+                        // Apply '>=' for numeric fields like amount and discount
+                        elseif (in_array($key, ['amount', 'discount'])) {
+                            $query->where($key, '>=', $value);
+                        }
+                        // Apply 'LIKE' for the description field
+                        elseif ($key == 'description') {
+                            $query->where($key, 'LIKE', '%' . $value . '%');
+                        }
                     }
                 }
             }
 
-            // Apply pagination with the dynamic 'perPage' value
+            // Apply pagination
             $transactions = $query->paginate($perPage);
 
+            // Return paginated data as a resource collection
             return TransactionResource::collection($transactions);
-        } catch (\Illuminate\Database\QueryException $e) {
-            throw new \RuntimeException('A database error occurred: ' . $e->getMessage(), 500);
+
+        } catch (QueryException $e) {
+            // Handle database errors
+            return response()->json(['message' => 'Database error occurred: ' . $e->getMessage()], 500);
         } catch (\Exception $e) {
-            throw new \RuntimeException('An unexpected error occurred: ' . $e->getMessage(), 500);
+            // Handle unexpected errors
+            return response()->json(['message' => 'An unexpected error occurred: ' . $e->getMessage()], 500);
         }
     }
 }

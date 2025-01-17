@@ -69,9 +69,9 @@ class AddressController extends Controller
     /**
      * Display the specified address by ID.
      */
-    public function show(int $address_id)
+    public function show(int $addressId)
     {
-        return $this->showAddress->showAddress($address_id);
+        return $this->showAddress->showAddress($addressId);
     }
 
     /**
@@ -85,8 +85,8 @@ class AddressController extends Controller
     /**
      * Remove the specified address from storage.
      */
-    public function destroy(int $address_id)
+    public function destroy(int $addressId)
     {
-        return $this->deleteAddress->deleteAddress($address_id);
+        return $this->deleteAddress->deleteAddress($addressId);
     }
 }
