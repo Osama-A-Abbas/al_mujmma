@@ -27,7 +27,7 @@ class FilterCollectorRequest extends FormRequest
             'phone' => ['sometimes', 'string', 'regex:/^[1-9]\d{11}$/'],
             'status_id' => 'sometimes|integer|exists:statuses,id',
             'view_mode' => 'sometimes|string|in:own,search', // New field
-
+            'market_id' => 'sometimes|integer|exists:markets,id',
             // Pagination
             'per_page' => 'sometimes|integer|min:1|max:100',
         ];
@@ -40,7 +40,7 @@ class FilterCollectorRequest extends FormRequest
     {
         $validator->after(function ($validator) {
             $user = auth()->user();
-            if ($user->user_type_id === 3 && !$this->has('view_mode')) {
+            if ($user->isMarket() && !$this->has('view_mode')) {
                 $validator->errors()->add('view_mode', 'The view_mode field is required for market users.');
             }
         });

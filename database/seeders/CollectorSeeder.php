@@ -29,6 +29,7 @@ class CollectorSeeder extends Seeder
                 'completed_orders' => fake()->numberBetween(0, 100),
                 'canceled_orders' => fake()->numberBetween(0, 50),
                 'is_ready_to_collect' => fake()->boolean(),
+                'market_id' => $i,
             ]);
         }
     }
