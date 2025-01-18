@@ -48,12 +48,7 @@ class OrderRequest extends FormRequest
         ];
     }
 
-    private function validateUserCart($shopping_cart_id)
-    {
-        if(!ShoppingCart::where('user_id', auth()->user()->id)->findOrFail($shopping_cart_id)){
 
-        };
-    }
     /**
      * Get custom messages for validator errors.
      *
@@ -63,17 +58,17 @@ class OrderRequest extends FormRequest
     {
         return [
             'market_id.required' => 'Market ID is required.',
-            'status_id.exists' => 'The selected order status is invalid.',
-            'address_id.exists' => 'The selected address is invalid.',
-            'transaction_id.exists' => 'The selected transaction is invalid.',
+            // 'status_id.exists' => 'The selected order status is invalid.',
+            // 'address_id.exists' => 'The selected address is invalid.',
+            // 'transaction_id.exists' => 'The selected transaction is invalid.',
             'payment_method_id.exists' => 'The selected payment method is invalid.',
-            'order_date.required' => 'Order date is required.',
-            'order_date.date' => 'The order date must be a valid date.',
-            'total_amount.required' => 'Total amount is required.',
-            'total_amount.numeric' => 'The total amount must be a number.',
-            'total_amount.min' => 'The total amount must be greater than or equal to 0.',
-            'delivery_method.required' => 'Delivery method is required.',
-            'delivery_method.in' => 'The delivery method must be either "self-pickup" or "delivery".',
+           // 'order_date.required' => 'Order date is required.',
+           // 'order_date.date' => 'The order date must be a valid date.',
+            //'total_amount.required' => 'Total amount is required.',
+           // 'total_amount.numeric' => 'The total amount must be a number.',
+          //  'total_amount.min' => 'The total amount must be greater than or equal to 0.',
+           // 'delivery_method.required' => 'Delivery method is required.',
+          //  'delivery_method.in' => 'The delivery method must be either "self-pickup" or "delivery".',
             //'retrieval_otp.string' => 'The retrieval OTP must be a string.',
         ];
     }

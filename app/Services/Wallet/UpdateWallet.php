@@ -60,7 +60,6 @@ class UpdateWallet
                 'wallet' => new WalletResource($wallet),
                 'transaction' => $transaction,
             ], 200);
-
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error('Error: ' . $e->getMessage());
@@ -100,5 +99,18 @@ class UpdateWallet
             'description' => 'Balance added to wallet',
             'payment_method_id' => $paymentMethodId,
         ];
+    }
+
+
+
+    //custome method to deduct balance from the wallet balance
+    public function deductBalance($user, $amount)
+    {
+        if ($user->wallet->balance < $amount) {
+            throw new \Exception('Insufficient balance');
+//            abort(400, 'Insufficient balance');
+        }
+        $user->wallet->balance -= $amount;
+        $user->wallet->save();
     }
 }
