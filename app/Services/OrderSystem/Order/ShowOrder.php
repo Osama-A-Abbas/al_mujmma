@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Order;
+namespace App\Services\OrderSystem\Order;
 
 use App\Models\Order;
 use App\Http\Resources\Order\OrderResource;
@@ -12,7 +12,7 @@ class ShowOrder
         try {
 
             $order = Order::find($orderId);
-            
+
             return OrderResource::collection($order);
 
         } catch (\Exception $e) {

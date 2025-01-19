@@ -25,8 +25,12 @@ return new class extends Migration
             $table->text('commercial_register_document')->nullable();//file
             $table->unsignedInteger ('number_of_collectors')->nullable()->default(0); // unsignedInteger = store only POSTIVE integers
             $table->boolean('is_ready_to_receive_orders')->default('1'); // 1 = True => The market store is launched and ready to receive orders from , 0 = False=> The market store is hidden and does not receive orders
+
             $table->boolean('has_active_collectors')->default('1')->nullable()->index(); // 1 = True => The market has available collectors , 0 = False=> The market does not have available collectors
             //  !!! نحتاج نضيف متغير يحدد وضع الماركت في التعامل مع الطلبات - هل هو قادر على التجميع ام لا!!!! ✔✔👆👆
+            //$table->boolean('number_of_active_collectors')->default('1')->nullable()->index(); // 1 = True => The market has available collectors , 0 = False=> The market does not have available collectors
+
+
             $table->timestamps();
         });
     }

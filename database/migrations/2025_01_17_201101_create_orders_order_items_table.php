@@ -19,14 +19,14 @@ return new class extends Migration
 
             $table->unsignedBigInteger('product_item_id')->index()->nullable();
             $table->foreign('product_item_id')->references('id')->on('product_items')->onDelete('cascade');
-            
+
             // the order_item can have status too since a user may return or have issue with 1 order_item
             $table->unsignedBigInteger('status_id')->index()->nullable();
             $table->foreign('status_id')->references('id')->on('statuses')->onDelete('cascade');
 
             $table->integer('quantity')->default(1);
-            $table->decimal('unit_price', 10, 2);
-            $table->decimal('total_price', 10, 2); // unit_price + taxes = total_price
+            $table->decimal('unit_price', 10, 2)->nullable();
+            $table->decimal('total_price', 10, 2)->nullable(); // unit_price + taxes = total_price
 
             $table->timestamps();
         });

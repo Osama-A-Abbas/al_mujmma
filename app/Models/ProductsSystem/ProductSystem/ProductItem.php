@@ -51,4 +51,6 @@ class ProductItem extends Model
     {
         return $this->hasMany(ProductImage::class);
     }
+
+   // public function updateStockQuantity($quantity)
 }

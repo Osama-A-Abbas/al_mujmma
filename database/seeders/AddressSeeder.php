@@ -10,22 +10,27 @@ class AddressSeeder extends Seeder
 {
     public function run()
     {
-        // Seed a specific number of addresses for testing
-        Address::factory()->count(10)->create();
+        // Fetch only the first 27 users (adjust the order if needed)
+        $users = User::take(27)->get();
 
-        // Create a test user
-        $user = User::factory()->create();
-        // Create 5 addresses for the user
-        Address::factory(5)->create([
-            'user_id' => $user->id,
-            'is_primary' => false,
-        ]);
+        // Iterate over each user and create 1 address for them
+        foreach ($users as $user) {
+            Address::create([
+                'user_id' => $user->id,
+                'address_line_1' => fake()->streetAddress(),
+                'address_line_2' => fake()->secondaryAddress(),
+                'city' => fake()->city(),
+                'country' => fake()->country(),
+                'region' => fake()->state(),
+                'postal_code' => fake()->postcode(),
+                'street_name' => fake()->streetName(),
+                'unit_number' => fake()->buildingNumber(),
+                'location_google_maps' => fake()->url(),
+                'is_primary' => true, // Default all as primary
+            ]);
+        }
 
-        // Mark one address as primary
-        $primaryAddress = Address::where('user_id', $user->id)->first();
-        $primaryAddress->update(['is_primary' => true]);
-
-        // Log output for clarity during seeding
-        $this->command->info('Seeded 1 user with 5 addresses.');
+        // Log output for clarity
+        $this->command->info('Seeded 1 address for each of the first 27 users.');
     }
 }

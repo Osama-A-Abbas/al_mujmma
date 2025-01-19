@@ -31,7 +31,7 @@ class ShoppingCartItem extends Model
         'status_id',
         'quantity', // quantity of the product item added to the cart
         'cart_item_price',
-    ];
+    ]; 
 
     /**
      * Relationships
@@ -60,5 +60,5 @@ class ShoppingCartItem extends Model
     {
         $this->attributes['cart_item_price'] = $this->productItem->sale_price; // Automatically update from product item
     }
-    
+
 }

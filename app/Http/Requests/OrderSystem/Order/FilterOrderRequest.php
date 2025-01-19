@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\order;
+namespace App\Services\OrderSystem\Order;
 
 use Illuminate\Foundation\Http\FormRequest;
 

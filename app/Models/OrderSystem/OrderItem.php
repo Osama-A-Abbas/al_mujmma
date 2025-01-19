@@ -19,7 +19,7 @@ class OrderItem extends Model
         'order_id',
         'product_item_id',
         'quantity',
-        'unit_price',
+        'unit_price', 
         'total_price',
     ];
 

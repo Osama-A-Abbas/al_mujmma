@@ -10,7 +10,7 @@ class Delivery extends Model
 {
     protected $fillable = [
         'order_id',
-        'status_id',
+        'status_id', // 20 = in_transit, 21 = delivered
         'delivery_date',
         'delivery_fee',
         'delivery_service_provider_id',
