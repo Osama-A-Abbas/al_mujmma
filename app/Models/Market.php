@@ -37,6 +37,7 @@ class Market extends Model
         'commercial_register_document', //file
         'market_logo', //file
         'is_ready_to_receive_orders', // boolean // MUST CREATE A FUNCTION FOR THIS
+        'has_active_collectors', // boolean
 
     ];
 
@@ -70,9 +71,5 @@ class Market extends Model
     {
         return $this->hasMany(Order::class);
     }
-    
-    public function marketCategories()
-    {
-        return $this->hasMany(MarketCategory::class);
-    }
+
 }

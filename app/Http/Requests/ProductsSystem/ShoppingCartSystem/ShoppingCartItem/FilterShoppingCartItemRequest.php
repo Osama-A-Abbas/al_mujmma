@@ -26,6 +26,7 @@ class FilterShoppingCartItemRequest extends FormRequest
             'shopping_cart_id' => 'required|integer|exists:shopping_carts,id',
             'product_item_id' => 'sometimes|integer|exists:product_items,id',
             'status_id' => 'sometimes|integer|exists:statuses,id',
+            'user_id' => 'sometimes|integer|exists:users,id',
             'quantity' => 'sometimes|integer|min:1|max:' . config('constants.max_quantity'),
             'per_page' => 'sometimes|integer|min:1|max:' . config('constants.max_per_page'),
         ];
@@ -39,6 +40,7 @@ class FilterShoppingCartItemRequest extends FormRequest
     {
         return [
             'shopping_cart_id.required' => 'The shopping cart ID is required.',
+            'user_id.exists' => 'Input valid user ID.',
             'shopping_cart_id.exists' => 'The selected shopping cart does not exist.',
             'product_item_id.exists' => 'The selected product item does not exist.',
             'quantity.required' => 'The quantity is required.',

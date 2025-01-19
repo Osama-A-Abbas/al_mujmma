@@ -4,6 +4,7 @@ namespace App\Services\General\OTP;
 
 use App\Http\Requests\Auth\VerifyOtpRequest;
 use App\Jobs\Auth\SendOtpEmail;
+use App\Models\OrderSystem\Order;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session; // Import Session
@@ -27,6 +28,10 @@ class OtpService
         return now()->addMinutes(5); // OTP expires in 10 minutes
     }
 
+    public function generateOrderOtpExpiry(): \DateTime
+    {
+        return now()->addMinutes(1440); // OTP expires in 1440 minutes (1 day)
+    }
     /**
      * Set OTP for user without saving it to the database.
      *
@@ -39,6 +44,14 @@ class OtpService
         $user->otp_expires_at = $this->generateOtpExpiry();
         //$user->save();  !!!generated otp is not saved here, remeber to save it when ever you call it!!!
         return $user;
+    }
+
+    public function setOrderRetrievalOtp (Order $order): Order
+    {
+        $order->retrieval_otp = $this->generateOtp();
+        $order->retrieval_otp_expires_at = $this->generateOrderOtpExpiry();
+        $order->save();  //!!!generated otp is not saved here, remeber to save it when ever you call it!!!
+        return $order;
     }
 
     /**
@@ -92,6 +105,23 @@ class OtpService
                 // Session::put('user_type_id', $user->user_type_id); // Storing the user_type_id or other necessary data if applicable
                 //Log::info('Configuring rate limiter...');
 
+            if ($user->isMarket()){
+                $market = $user->market;
+                return response()->json([
+                    'message' => 'Login successful',
+                    'token' => $token,
+                    'user' => $user,
+                ]);
+            }
+
+            if ($user->isCollector()){
+                $collector = $user->collector;
+                return response()->json([
+                    'message' => 'Login successful',
+                    'token' => $token,
+                    'user' => $user,
+                ]);
+            }
 
             return response()->json([
                 'message' => 'Login successful',

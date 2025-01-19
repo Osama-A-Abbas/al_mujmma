@@ -25,7 +25,7 @@ class OrderResource extends JsonResource
             'payment_method_id' => $this->payment_method_id,
             'order_date' => $this->order_date,
             'total_amount' => $this->total_amount,
-            'delivery_method' => $this->delivery_method,
+            'receiving_method' => $this->receiving_method,
             'retrieval_otp' => $this->retrieval_otp,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,

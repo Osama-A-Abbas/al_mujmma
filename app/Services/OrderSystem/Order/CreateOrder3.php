@@ -31,20 +31,20 @@ class CreateOrder
     public function createOrder(OrderRequest $request)
     {
         DB::beginTransaction();
-    
+
         try {
             // Extract validated data
             $validated = $request->validated();
-            
+
             $user = auth()->user();
-    
+
             // Fetch related data
             $market = Market::findOrFail($validated['market_id']);
             $paymentMethod = $validated['payment_method_id']
-                ? PaymentMethod::findOrFail($validated['payment_method_id']) 
+                ? PaymentMethod::findOrFail($validated['payment_method_id'])
                 : null;
-            $address = $validated['address_id'] 
-                ? Address::findOrFail($validated['address_id']) 
+            $address = $validated['address_id']
+                ? Address::findOrFail($validated['address_id'])
                 : null;
             $order_date = $validated['order_date'] ?? now();
 
@@ -58,40 +58,39 @@ class CreateOrder
                 'transaction_id' => null,
                 'order_date' => $order_date,
                 'total_amount' => $validated['total_amount'],
-                'delivery_method' => $validated['delivery_method'],
+                'receiving_method' => $validated['receiving_method'],
                 'retrieval_otp' => $validated['retrieval_otp'] ?? null,
             ]);
-            
+
             // Create the transaction after the order is saved and get the order ID
             $transactionData = $this->prepareTransactionData(
                 $order->id,  // Now using the newly created order ID
-                $user->id, 
-                $validated['total_amount'], 
+                $user->id,
+                $validated['total_amount'],
                 $paymentMethod->id ?? null
             );
-    
+
             // Create transaction
             $transaction = $this->transactionService->createTransaction($transactionData);
-    
+
             // Update order with transaction ID after transaction creation
             $order->update(['transaction_id' => $transaction->id]);
 
             // Commit the transaction
             DB::commit();
-    
+
             // Return the response
             return response()->json([
                 'order' => new OrderResource($order),
                 'transaction' => $transaction,
             ], 200);
-    
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error("Order creation failed: {$e->getMessage()}");
             throw $e;
         }
     }
-    
+
 
     /**
      * Prepare transaction data for creating a new transaction.
@@ -101,7 +100,7 @@ class CreateOrder
      * @param int|null $paymentMethodId
      * @return array
      */
-    protected function prepareTransactionData($orderId,int $userId, float $totalAmount, ?int $paymentMethodId): array
+    protected function prepareTransactionData($orderId, int $userId, float $totalAmount, ?int $paymentMethodId): array
     {
         // Ensure that the total amount is valid (positive)
         if ($totalAmount <= 0) {

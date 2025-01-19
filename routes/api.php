@@ -24,10 +24,9 @@ Route::fallback(function () {
 
 require __DIR__.'/my-auth.php';
 
+// USERS
 require __DIR__.'/Users/user.php';
-
 require __DIR__.'/Users/collector.php';
-
 require __DIR__.'/Users/market.php';
 
 
@@ -46,6 +45,10 @@ require __DIR__.'/ProductsSystem/ProductSystem/product_size_variation.php';
 // SHOPPING CART SYSTEM
 require __DIR__.'/ProductsSystem/ShoppingCartSystem/shopping_cart_item.php';
 require __DIR__.'/ProductsSystem/ShoppingCartSystem/shopping_cart.php';
+
+//Order System
+require __DIR__.'/OrderSystem/delivery-service-provider.php';
+
 
 require __DIR__.'/user-operations/address.php';
 

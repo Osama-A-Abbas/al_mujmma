@@ -14,6 +14,12 @@ class CreateShoppingCartItem
 
             $shoppingCartItem = new ShoppingCartItem($request->all());
             try {
+
+                // // the update here for the price stuff
+                // $shoppingCartItem->cart_item_price = $shoppingCartItem->productItem->sale_price; // original_price
+                // $shoppingCartItem->shoppingCart->cart_total += $shoppingCartItem->productItem->sale_price;
+                // //
+
                 $shoppingCartItem->save(); // This will trigger the observer
             } catch (\Exception $e) {
                 if ($e->getMessage() === 'incremented') {

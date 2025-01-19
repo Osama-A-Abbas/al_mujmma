@@ -34,7 +34,7 @@ class OrderFactory extends Factory
             'payment_method_id' => $this->faker->numberBetween(1, 3),
             'order_date' => $this->faker->dateTimeBetween('-1 month', 'now'),
             'total_amount' => $this->faker->randomFloat(2, 50, 500),
-            'delivery_method' => $this->faker->randomElement(['self-pickup', 'delivery']),
+            'receiving_method' => $this->faker->randomElement(['self_pickup', 'delivery']),
             'retrieval_otp' => $this->faker->word,
         ];
     }

@@ -16,7 +16,7 @@ class MarketAndAdminOnly
     public function handle(Request $request, Closure $next): Response
     {
         $user=$request->User(); // get the user from this request
-        if($user->user_type_id == 3 && $user->status_id == 1 || $user->user_type_id == 4 && $user->status_id == 1){ // check if user is admin and has active account
+        if($user->isMarket() && $user->status_id == 1 || $user->isAdmin() && $user->status_id == 1){ // check if user is admin and has active account
             return $next($request); //Allow if use is admin or market and active
         }
 
