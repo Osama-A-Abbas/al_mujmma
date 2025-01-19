@@ -51,18 +51,24 @@ class IndexShoppingCartItem
     {
         $query = ShoppingCartItem::query()
             ->whereHas('shoppingCart', function ($q) use ($userId) {
-                $q->where('user_id', $userId);
+                $q->where('user_id', $userId); // Correctly filter by user_id in the shopping_carts table
             });
 
         foreach ($filters as $key => $value) {
             if (in_array($key, ['product_name', 'product_description', 'care_instructions', 'about'])) {
                 $query->where($key, 'LIKE', '%' . $value . '%');
             } elseif ($value !== null) {
-                $query->where($key, $value);
+                // Handle cases where filters should be applied to shopping_carts
+                if ($key === 'user_id') {
+                    $query->whereHas('shoppingCart', function ($q) use ($value) {
+                        $q->where('user_id', $value);
+                    });
+                } else {
+                    $query->where($key, $value);
+                }
             }
         }
 
         return $query->paginate($perPage);
     }
 }
-

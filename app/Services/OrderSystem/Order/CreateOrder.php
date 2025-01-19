@@ -1,8 +1,7 @@
 <?php
 
-namespace App\Services\Order;
+namespace App\Services\OrderSystem\Order;
 
-use App\Models\Order;
 use App\Models\PaymentMethod;
 use App\Models\Address;
 use App\Models\Market;
@@ -10,110 +9,90 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Http\Requests\Order\OrderRequest;
 use App\Services\Transaction\CreateTransaction;
-use App\Http\Resources\Order\OrderResource;
+//use App\Http\Resources\Order\OrderResource;
 
-class CreateOrder
+use App\Models\OrderSystem\Order;
+use App\Models\OrderSystem\OrderItem;
+
+use App\Models\ProductsSystem\ShoppingCartSystem\ShoppingCart;
+use App\Models\User;
+use App\Services\General\OTP\OtpService;
+use App\Services\OrderSystem\Delivery\DeliveryService;
+use App\Services\Wallet\UpdateWallet;
+use Exception;
+
+class CreateOrder // DONT FORGET TO SET THE arrival_date  @Osama-A-Abbas
 {
     protected $transactionService;
+    protected $otpService;
+    protected $deliveryService;
+    protected $updateWallet;
 
-    public function __construct(CreateTransaction $transactionService)
+    public function __construct(CreateTransaction $transactionService,
+    OtpService $otpService, DeliveryService $deliveryService, UpdateWallet $updateWallet)
     {
         $this->transactionService = $transactionService;
+        $this->otpService = $otpService;
+        $this->deliveryService = $deliveryService;
+        $this->updateWallet = $updateWallet;
+
     }
 
-    /**
-     * Handle the order creation process.
-     *
-     * @param OrderRequest $request
-     * @return \Illuminate\Http\JsonResponse
-     * @throws \Exception
-     */
-    public function createOrder(OrderRequest $request)
+    public function execute(OrderRequest $request)
     {
         DB::beginTransaction();
-
         try {
-            // Extract validated data
-            $validated = $request->validated();
-
+            //get auth user
             $user = auth()->user();
 
-            // Fetch related data
-            $market = Market::findOrFail($validated['market_id']);
-            $paymentMethod = $validated['payment_method_id']
-                ? PaymentMethod::findOrFail($validated['payment_method_id'])
-                : null;
-            $address = $validated['address_id']
-                ? Address::findOrFail($validated['address_id'])
-                : null;
-            $order_date = $validated['order_date'] ?? now();
+            //validate cart ownership
+            $shoppingCart = $this->validateCartOwnership($request->shopping_cart_id, $user->id);
 
-            // Create the order (Order is created first)
-            $order = Order::create([
-                'user_id' => $user->id,
-                'market_id' => $market->id,
-                'status_id' => 24, // pending
-                'address_id' => $address->id ?? null,
-                'payment_method_id' => $paymentMethod->id ?? null,
-                'transaction_id' => null,
-                'order_date' => $order_date,
-                'total_amount' => $validated['total_amount'],
-                'delivery_method' => $validated['delivery_method'],
-                'retrieval_otp' => $validated['retrieval_otp'] ?? null,
-            ]);
+            //validate address ownership
+            $address = $this->validateAddressOwnership($request->address_id, $user->id);
 
-            // Create the transaction after the order is saved and get the order ID
-            $transactionData = $this->prepareTransactionData(
-                $order->id,  // Now using the newly created order ID
-                $user->id,
-                $validated['total_amount'],
-                $paymentMethod->id ?? null
-            );
+            //check and update wallet balance
+            $this->updateWallet->deductBalance($user, $shoppingCart->cart_total);
 
-            // Create transaction
-            $transaction = $this->transactionService->createTransaction($transactionData);
+            //create the order
+            $order = $this->createOrder($request, $user, $shoppingCart, $address);
 
-            // Update order with transaction ID after transaction creation
-            $order->update(['transaction_id' => $transaction->id]);
+            // The process continues in OrderObserver, setting the OrderItems + deducting the product_item quantity
+            // and setting the retrival_otp, also setting up the delivery
 
-            // Commit the transaction
             DB::commit();
-
-            // Return the response
-            return response()->json([
-                'order' => new OrderResource($order),
-                'transaction' => $transaction,
-            ], 200);
-        } catch (\Exception $e) {
+            return $order;
+        } catch (Exception $e) {
             DB::rollBack();
-            Log::error("Order creation failed: {$e->getMessage()}");
-            throw $e;
+            Log::error('Order creation failed', ['error' => $e->getMessage()]);
+            return response()->json(['error' => 'Order creation failed'], 500);
         }
     }
 
-
-    /**
-     * Prepare transaction data for creating a new transaction.
-     *
-     * @param int $userId
-     * @param float $totalAmount
-     * @param int|null $paymentMethodId
-     * @return array
-     */
-    protected function prepareTransactionData($orderId, int $userId, float $totalAmount, ?int $paymentMethodId): array
+    public function createOrder(OrderRequest $request, User $user, ShoppingCart $shoppingCart, Address $address): Order
     {
-        // Ensure that the total amount is valid (positive)
-        if ($totalAmount <= 0) {
-            throw new \InvalidArgumentException('Total amount must be greater than zero.');
+        $order = Order::create([
+            'user_id' => $user->id,
+            'market_id' => $shoppingCart->market_id,
+            'total_amount' => $shoppingCart->cart_total,
+            'status_id' => 16, //pending
+            'receiving_method' => $request->receiving_method,
+            'payment_method_id' => $request->payment_method_id, // 3 only for now (only wallet)
+            'address_id' => $address->id,
+        ]);
+        return $order;
+    }
+    protected function validateCartOwnership(ShoppingCart $shopping_cart_id, User $user_id){
+        if ($shopping_cart_id->user_id !== $user_id) {
+            throw new Exception('Cart does not Exist or does not belong to user');
         }
-        return [
-            'user_id' => $userId,
-            'transaction_type_id' => 2,
-            'status_id' => 25,         // completed
-            'amount' => $totalAmount,
-            'description' => 'Order Payment',
-            'order_id' => $orderId,
-            'payment_method_id' => $paymentMethodId,
-        ];
+        return $shopping_cart_id;
+    }
+
+    protected function validateAddressOwnership(Address $address_id, User $user_id){
+        if ($address_id->user_id !== $user_id) {
+            throw new Exception('Address does not Exist or does not belong to user');
+        }
+        return $address_id;
     }
 }

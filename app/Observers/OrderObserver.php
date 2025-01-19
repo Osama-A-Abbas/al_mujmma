@@ -1,11 +1,12 @@
 <?php
 
 namespace App\Observers;
+
 use App\Models\OrderSystem\Order;
 use App\Models\OrderSystem\OrderItem;
 use App\Models\ProductsSystem\ProductSystem\ProductItem;
 use App\Services\General\OTP\OtpService;
-use App\Services\OrderSystem\DeliveryService;
+use App\Services\OrderSystem\Delivery\DeliveryService;
 use Illuminate\Support\Facades\Log;
 
 class OrderObserver
@@ -13,18 +14,23 @@ class OrderObserver
     protected $otpService;
 
     public function __construct(
-    OtpService $otpService)
-    {
+        OtpService $otpService
+    ) {
         $this->otpService = $otpService;
-
     }
 
-// In an observer
+    // In an observer
     public function creating(Order $order)
     {
-        // if (is_null($order->order_date)) {
-        //     $order->order_date = now();
-        // }
+        //check if market has active collectors
+        if ($order->market->has_active_collectors) {
+            // true: market has active collectors, DELIVERY GUY ONLY DELIVERS
+            $order->is_collector_available = true;
+        } else {
+            // false: market has NO active collectors, DELIVERY GUY COLLECTS AND DELIVERS
+            $order->is_collector_available = false;
+        }
+        $order->save();
     }
 
     public function created(Order $order)
@@ -62,10 +68,15 @@ class OrderObserver
             Log::warning("ShoppingCart for Order ID {$order->id} not found.");
         }
 
-        ///////////////////////////////////////////////////////////////////
-        $deliveryService = new DeliveryService();
-        $deliveryService->setupDelivery($order);
-        
-    }
+        // CREATE TRANSACTION HERE !!!!! @Osama-A-Abbas @ny0y
 
+        
+        //هنا ضيف الخوارزمية الي تحل مشكلة تقسيم الطلبات بين الكوليكترز التابعين لنفس المتجر
+
+
+        ///////////////////////////////////////////////////////////////////
+        //
+        // $deliveryService = new DeliveryService();
+        // $deliveryService->setupDelivery($order);
+    }
 }

@@ -30,6 +30,8 @@ class MarketSeeder extends Seeder
                 'commercial_register_number' => '100' . fake()->unique()->numerify('######'), // Generates 10 digits starting with 100
                 'commercial_register_document' => fake()->imageUrl(),
                 'is_ready_to_receive_orders' => fake()->boolean(),
+                'number_of_collectors' => fake()->numberBetween(0, 10),
+
             ]);
         }
     }

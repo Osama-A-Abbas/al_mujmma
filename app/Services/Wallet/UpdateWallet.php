@@ -104,6 +104,7 @@ class UpdateWallet
 
 
     //custome method to deduct balance from the wallet balance
+    //this method is invoked as part of the order process. check the order service
     public function deductBalance($user, $amount)
     {
         if ($user->wallet->balance < $amount) {
@@ -112,5 +113,10 @@ class UpdateWallet
         }
         $user->wallet->balance -= $amount;
         $user->wallet->save();
+        //@ny0y NOTIFCATION HERE OF DUDUCTED BALANCE
+        
+        //possibly return a response + notification to indicate the deduction + new balance
+        // make a transaction too
     }
+
 }

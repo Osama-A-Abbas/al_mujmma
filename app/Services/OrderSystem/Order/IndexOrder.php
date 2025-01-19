@@ -8,7 +8,7 @@ use App\Http\Resources\Order\OrderResource;
 class IndexOrder
 {
     public function getAllOrders(array $filters, int $perPage)
-    {            
+    {
         $user = auth()->user();
 
         $query = Order::query();
@@ -31,7 +31,7 @@ class IndexOrder
             'total_amount_max' => '<=',
             'date_from' => '>=',
             'date_to' => '<=',
-            'delivery_method' => '='
+            'receiving_method' => '='
         ];
 
         foreach ($filters as $key => $value) {
@@ -45,6 +45,7 @@ class IndexOrder
                 } elseif ($key === 'total_amount_max') {
                     $query->where('total_amount', $operator, $value);
                 } elseif ($key === 'date_from') {
+                    //order date was deleted
                     $query->where('order_date', $operator, $value);
                 } elseif ($key === 'date_to') {
                     $query->where('order_date', $operator, $value);

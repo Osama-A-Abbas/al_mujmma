@@ -50,57 +50,6 @@ class ShoppingCartItemObserver
         $shoppingCartItem->status_id = 10; // 10 = active
     }
 
-    // public function creating(ShoppingCartItem $shoppingCartItem)
-    // {
-    //     $user = auth()->user();
-    //     $marketId = $shoppingCartItem->productItem->market_id;
-
-    //     // Check for active cart
-    //     $shoppingCart = ShoppingCart::where('user_id', $user->id)
-    //         ->where('market_id', $marketId)
-    //         ->where('status_id', 7) // 7 = opened cart (can add items to it)
-    //         ->first();
-
-    //     // Create new cart if none exists
-    //     if (!$shoppingCart) {
-    //         $shoppingCart = ShoppingCart::create([
-    //             'user_id' => $user->id,
-    //             'market_id' => $marketId,
-    //             'status_id' => 7,
-    //         ]);
-    //     }
-
-    //     // Check stock availability
-    //     $productItem = $shoppingCartItem->productItem;
-    //     if ($shoppingCartItem->quantity > $productItem->stock_quantity) {
-    //         throw new \Exception("Requested quantity exceeds available stock. Available stock: {$productItem->stock_quantity}");
-    //     }
-
-    //     // Check for existing cart item
-    //     $existingCartItem = ShoppingCartItem::where('shopping_cart_id', $shoppingCart->id)
-    //         ->where('product_item_id', $shoppingCartItem->product_item_id)
-    //         ->first();
-
-    //     if ($existingCartItem) {
-    //         // Update quantity if item already exists
-    //         $newQuantity = $existingCartItem->quantity + $shoppingCartItem->quantity;
-
-    //         if ($newQuantity > $productItem->stock_quantity) {
-    //             throw new \Exception("Total quantity exceeds available stock. Available stock: {$productItem->stock_quantity}");
-    //         }
-
-    //         $existingCartItem->quantity = $newQuantity;
-    //         $existingCartItem->save();
-
-    //         // Prevent duplication
-    //         throw new \Exception("incremented");
-    //     }
-
-    //     // Assign the cart ID to the item
-    //     $shoppingCartItem->shopping_cart_id = $shoppingCart->id;
-    //     $shoppingCartItem->status_id = 10; // 10 = the product item is active
-    // }
-
     /**
      * Handles the "saved" event for ShoppingCartItem.
      *

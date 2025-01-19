@@ -5,7 +5,7 @@ namespace App\Http\Requests\Order;
 use App\Models\ProductsSystem\ShoppingCartSystem\ShoppingCart;
 use Illuminate\Foundation\Http\FormRequest;
 
-class OrderRequest extends FormRequest
+class OrderRequest123 extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -35,13 +35,13 @@ class OrderRequest extends FormRequest
             'payment_method_id' => 'required|exists:payment_methods,id',//3 for now
             //'order_date' => 'nullable|date',
 
-            'delivery_method' => 'required|string|in:self-pickup,delivery',
+            'receiving_method' => 'required|string|in:self_pickup,delivery',
 
             'shopping_cart_id' => 'required|exists:shopping_carts,id',
 
             // 'market_has_collector' => 'required|boolean',
             // 'self_pickup_requires_collector' => 'required|boolean',
-            // 'delivery_requires_collector' => 'required|boolean',
+            // 'delivery_requires_collection' => 'required|boolean',
 
             //'total_amount' => 'required|numeric|min:0',
             //'retrieval_otp' => 'nullable|string',
@@ -67,8 +67,8 @@ class OrderRequest extends FormRequest
             //'total_amount.required' => 'Total amount is required.',
            // 'total_amount.numeric' => 'The total amount must be a number.',
           //  'total_amount.min' => 'The total amount must be greater than or equal to 0.',
-           // 'delivery_method.required' => 'Delivery method is required.',
-          //  'delivery_method.in' => 'The delivery method must be either "self-pickup" or "delivery".',
+           // 'receiving_method.required' => 'Delivery method is required.',
+          //  'receiving_method.in' => 'The delivery method must be either "self_pickup" or "delivery".',
             //'retrieval_otp.string' => 'The retrieval OTP must be a string.',
         ];
     }
@@ -88,7 +88,7 @@ class OrderRequest extends FormRequest
     //         'payment_method_id' => 'Payment Method',
     //         'order_date' => 'Order Date',
     //         'total_amount' => 'Total Amount',
-    //         'delivery_method' => 'Delivery Method',
+    //         'receiving_method' => 'Delivery Method',
     //         'retrieval_otp' => 'OTP for Retrieval',
     //     ];
     // }

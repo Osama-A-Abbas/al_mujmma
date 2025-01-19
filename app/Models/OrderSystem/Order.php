@@ -37,23 +37,23 @@ class Order extends Model
         // cart_total is from shopping_carts table, delivery_fee is from delivery table
         'total_amount', // *backend*
 
-        'delivery_method', // from request, enum: ['self_pickup', 'delivery']
+        'receiving_method', // from request, enum: ['self_pickup', 'delivery']
 
         // check the markets table attribute: 'has_active_collectors'
         // it is needed to determine the state of the API sent to the delivery service
         // in deliveries table: 'delivery_requires_collection' , T | F based on this
-        'market_has_collector',  // *backend*,
+        //'market_has_collector',  // *backend*,
+        'is_collector_available',
+       // 'self_pickup_requires_collector', // *backend* not sure how to use it
 
-        'self_pickup_requires_collector', // *backend* not sure how to use it
-
-        'delivery_requires_collector', // *backend* not sure how to use it
+       // 'delivery_requires_collection', // *backend* not sure how to use it
 
         'retrieval_otp', // *backend* from otp service
         'retrieval_otp_expires_at', // *backend* from otp service
     ];
 
     protected $casts = [
-        'order_date' => 'datetime',
+        //'order_date' => 'datetime',
         'total_amount' => 'decimal:2',
         'retrieval_otp' => 'integer',
     ];

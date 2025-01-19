@@ -6,10 +6,11 @@ use App\Http\Controllers\Controller;
 
 use Illuminate\Http\Request;
 use App\Http\Requests\Order\FilterOrderRequest;
-use App\Http\Requests\Order\OrderRequest;
+use App\Http\Requests\OrderSystem\Order\OrderRequest;
+
 use App\Services\Order\IndexOrder;
 use App\Services\Order\ShowOrder;
-use App\Services\Order\CreateOrder;
+use App\Services\OrderSystem\Order\CreateOrder;
 use App\Services\Order\UpdateOrder;
 use App\Services\Order\DeleteOrder;
 
@@ -59,12 +60,12 @@ class OrderController extends Controller
     /**
      * Create a new order.
      */
-    public function store(OrderRequest $request, CreateOrder $createOrderService)
+    public function store(OrderRequest $request)
     {
         {
             try {
                 // Pass the validated request to the service method
-                $order = $createOrderService->createOrder($request);
+                $order = $createOrder->execute($request);
 
                 // Return the created order as a response
                 return response()->json(['order' => $order], 201);
