@@ -38,7 +38,7 @@ class Order extends Model
         'total_amount', // *backend*
 
         'receiving_method', // from request, enum: ['self_pickup', 'delivery']
-
+        'shopping_cart_id', // from *request*
         // check the markets table attribute: 'has_active_collectors'
         // it is needed to determine the state of the API sent to the delivery service
         // in deliveries table: 'delivery_requires_collection' , T | F based on this

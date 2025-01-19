@@ -25,6 +25,7 @@ class CreateOrder // DONT FORGET TO SET THE arrival_date @Osama-A-Abbas
     {
         $this->updateWallet = $updateWallet;
         $this->deliveryService = $deliveryService;
+
     }
 
     public function execute(OrderRequest $request)
@@ -35,23 +36,19 @@ class CreateOrder // DONT FORGET TO SET THE arrival_date @Osama-A-Abbas
             $user = auth()->user();
 
             // Validate cart ownership
-            $this->validateCartOwnership($request->shopping_cart_id, $user->id);
+            $shoppingCart = $this->validateCartOwnership($request->shopping_cart_id, $user->id);
 
             // Validate address ownership
             $this->validateAddressOwnership($request->address_id, $user->id);
 
             // Check and update wallet balance
-            $shoppingCart = ShoppingCart::findOrFail($request->shopping_cart_id);  // Fetch cart to get total amount
             $this->updateWallet->deductBalance($user, $shoppingCart->cart_total);
 
             // Create the order
-            $order = $this->createOrder($request, $user, $shoppingCart, $request->address_id);
+            $order = $this->createOrder($request, $user, $shoppingCart);
 
             // Handle collector availability (pass order to this method)
             $order = $this->handleCollectorAvailability($request, $shoppingCart->market, $order);
-
-            // Set the arrival date
-            $this->setArrivalDate($order);
 
             // Process continues in OrderObserver for OTP, setting OrderItems, and delivery setup
 
@@ -73,16 +70,17 @@ class CreateOrder // DONT FORGET TO SET THE arrival_date @Osama-A-Abbas
      * @param Address $address
      * @return Order
      */
-    public function createOrder(OrderRequest $request, User $user, ShoppingCart $shoppingCart, $address_id): Order
+    public function createOrder(OrderRequest $request, User $user, ShoppingCart $shoppingCart): Order
     {
         $order = Order::create([
             'user_id' => $user->id,
             'market_id' => $shoppingCart->market_id,
+            'shopping_cart_id' => $shoppingCart->id,
             'total_amount' => $shoppingCart->cart_total,
             'status_id' => 16, // Pending
             'receiving_method' => $request->receiving_method,
             'payment_method_id' => $request->payment_method_id, // Only wallet for now (ID 3)
-            'address_id' => $address_id,
+            'address_id' => $request->address_id,
         ]);
 
         return $order;
@@ -125,22 +123,25 @@ class CreateOrder // DONT FORGET TO SET THE arrival_date @Osama-A-Abbas
         return $order;
     }
 
+
     /**
      * Validate shopping cart ownership
      *
      * @param int $shopping_cart_id
      * @param int $user_id
-     * @return void
+     * @return ShoppingCart
      */
-    protected function validateCartOwnership(int $shopping_cart_id, int $user_id): void
+    protected function validateCartOwnership(int $shopping_cart_id, int $user_id): ShoppingCart
     {
-        $shoppingCartExists = ShoppingCart::where('user_id', $user_id)
+        $shoppingCart = ShoppingCart::where('user_id', $user_id)
             ->where('id', $shopping_cart_id)
-            ->exists();
+            ->firstOrFail();
 
-        if (!$shoppingCartExists) {
+        if (!$shoppingCart) {
             throw new Exception('Cart does not exist or does not belong to the user');
         }
+
+        return $shoppingCart;
     }
 
     /**
@@ -148,8 +149,21 @@ class CreateOrder // DONT FORGET TO SET THE arrival_date @Osama-A-Abbas
      *
      * @param int $address_id
      * @param int $user_id
-     * @return void
+     * @return Address
      */
+    // protected function validateAddressOwnership(int $address_id, int $user_id): Address
+    // {
+    //     $address = Address::where('user_id', $user_id)
+    //         ->where('id', $address_id)
+    //         ->firstOrFail();
+
+    //     if (!$address) {
+    //         throw new Exception('Address does not exist or does not belong to the user');
+    //     }
+
+    //     return $address;
+    // }
+
     protected function validateAddressOwnership(int $address_id, int $user_id): void
     {
         $addressExists = Address::where('user_id', $user_id)
@@ -160,7 +174,6 @@ class CreateOrder // DONT FORGET TO SET THE arrival_date @Osama-A-Abbas
             throw new Exception('Address does not exist or does not belong to the user');
         }
     }
-
     /**
      * Placeholder for setting the arrival date later (this can be added outside this service)
      *
