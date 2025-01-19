@@ -42,35 +42,25 @@ class Order extends Model
         // check the markets table attribute: 'has_active_collectors'
         // it is needed to determine the state of the API sent to the delivery service
         // in deliveries table: 'delivery_requires_collection' , T | F based on this
-        //'market_has_collector',  // *backend*,
         'is_collector_available',
-       // 'self_pickup_requires_collector', // *backend* not sure how to use it
-
-       // 'delivery_requires_collection', // *backend* not sure how to use it
 
         'retrieval_otp', // *backend* from otp service
         'retrieval_otp_expires_at', // *backend* from otp service
     ];
 
-    protected $casts = [
-        //'order_date' => 'datetime',
-        'total_amount' => 'decimal:2',
-        'retrieval_otp' => 'integer',
-    ];
+    // protected $casts = [
+    //     //'order_date' => 'datetime',
+    //     'total_amount' => 'decimal:2',
+    //     'retrieval_otp' => 'integer',
+    // ];
 
-    protected $with = ['user', 'market', 'status', 'address', 'transaction'];
+    //protected $with = ['user', 'market', 'status', 'address', 'transaction'];
 
     protected static function boot()
     {
         parent::boot();
 
         Order::observe(classes: OrderObserver::class);
-
-        // static::creating(function ($order) {
-        //     if (is_null($order->order_date)) {
-        //         $order->order_date = now(); // Automatically sets order_date to current timestamp
-        //     }
-        // });
     }
 
 
@@ -117,36 +107,36 @@ class Order extends Model
     }
 
     // Scopes
-    public function scopeByUser($query, $userId)
-    {
-        return $query->where('user_id', $userId);
-    }
+    // public function scopeByUser($query, $userId)
+    // {
+    //     return $query->where('user_id', $userId);
+    // }
 
-    public function scopeByStatus($query, $statusId)
-    {
-        return $query->where('order_status_id', $statusId);
-    }
+    // public function scopeByStatus($query, $statusId)
+    // {
+    //     return $query->where('order_status_id', $statusId);
+    // }
 
-    // Accessors
-    public function getFormattedOrderDateAttribute()
-    {
-        return $this->arrival_date->format('Y-m-d');
-    }
+    // // Accessors
+    // public function getFormattedOrderDateAttribute()
+    // {
+    //     return $this->arrival_date->format('Y-m-d');
+    // }
 
-    public function getFormattedTotalAmountAttribute()
-    {
-        return '$' . number_format($this->total_amount, 2);
-    }
+    // public function getFormattedTotalAmountAttribute()
+    // {
+    //     return '$' . number_format($this->total_amount, 2);
+    // }
 
-    // Accessor for order_date
-    public function getOrderDateAttribute($value)
-    {
-        return Carbon::parse($value)->format('M d, Y H:i');
-    }
+    // // Accessor for order_date
+    // public function getOrderDateAttribute($value)
+    // {
+    //     return Carbon::parse($value)->format('M d, Y H:i');
+    // }
 
-    // Accessor for total_amount
-    public function getTotalAmountAttribute($value)
-    {
-        return number_format($value, 2);
-    }
+    // // Accessor for total_amount
+    // public function getTotalAmountAttribute($value)
+    // {
+    //     return number_format($value, 2);
+    // }
 }

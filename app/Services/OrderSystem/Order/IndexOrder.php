@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Order;
+namespace App\Services\OrderSystem\Order;
 
 use App\Models\Order;
 use App\Http\Resources\Order\OrderResource;

@@ -14,13 +14,18 @@ Route::middleware('auth:sanctum')->group(function () {
     // Show orders
     Route::get('orders', [OrderController::class, 'index']);
 
-});
-
-Route::middleware(['auth:sanctum', 'admin.only'])->group(function () {
-
-    // Show a specific order
-    Route::get('order/{orderId}', [OrderController::class, 'show']);
-    // Delete a specific order
-    Route::delete('order/{orderId}', [OrderController::class, 'destroy']);
+        // Show a specific order
+        Route::get('order/{orderId}', [OrderController::class, 'show']);
+        // Delete a specific order
+        Route::delete('order/{orderId}', [OrderController::class, 'destroy']);
 
 });
+
+// Route::middleware(['auth:sanctum', 'admin.only'])->group(function () {
+
+//     // Show a specific order
+//     Route::get('order/{orderId}', [OrderController::class, 'show']);
+//     // Delete a specific order
+//     Route::delete('order/{orderId}', [OrderController::class, 'destroy']);
+
+// });

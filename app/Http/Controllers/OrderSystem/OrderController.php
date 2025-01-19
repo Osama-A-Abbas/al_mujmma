@@ -5,14 +5,14 @@ namespace App\Http\Controllers\OrderSystem;
 use App\Http\Controllers\Controller;
 
 use Illuminate\Http\Request;
-use App\Http\Requests\Order\FilterOrderRequest;
+use App\Http\Requests\OrderSystem\Order\FilterOrderRequest;
 use App\Http\Requests\OrderSystem\Order\OrderRequest;
 
-use App\Services\Order\IndexOrder;
-use App\Services\Order\ShowOrder;
+use App\Services\OrderSystem\Order\IndexOrder;
+use App\Services\OrderSystem\Order\ShowOrder;
 use App\Services\OrderSystem\Order\CreateOrder;
-use App\Services\Order\UpdateOrder;
-use App\Services\Order\DeleteOrder;
+use App\Services\OrderSystem\Order\UpdateOrder;
+use App\Services\OrderSystem\Order\DeleteOrder;
 
 class OrderController extends Controller
 {
@@ -62,19 +62,20 @@ class OrderController extends Controller
      */
     public function store(OrderRequest $request)
     {
-        {
-            try {
-                // Pass the validated request to the service method
-                $order = $createOrder->execute($request);
+        // {
+        //     try {
+        //         // Pass the validated request to the service method
+        //         $order = $this->createOrder->execute($request);
 
-                // Return the created order as a response
-                return response()->json(['order' => $order], 201);
+        //         // Return the created order as a response
+        //         return response()->json(['order' => $order], 201);
 
-            } catch (\Exception $e) {
-                // Handle error
-                return response()->json(['error' => $e->getMessage()], 400);
-            }
-        }
+        //     } catch (\Exception $e) {
+        //         // Handle error
+        //         return response()->json(['error' => $e->getMessage()], 400);
+        //     }
+        // }
+        return $this->createOrder->execute($request);
     }
 
     /**

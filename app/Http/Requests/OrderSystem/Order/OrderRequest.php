@@ -27,7 +27,7 @@ class OrderRequest extends FormRequest
     public function rules()
     {
         return [
-            'market_id' => 'required|exists:markets,id',
+            //'market_id' => 'required|exists:markets,id',
 
             'address_id' => 'required|exists:addresses,id',
 
@@ -50,13 +50,13 @@ class OrderRequest extends FormRequest
     public function messages()
     {
         return [
-            'market_id.required' => 'Market ID is required.',
+           // 'market_id.required' => 'Market ID is required.',
             'address_id.required' => 'Address ID is required.',
             'payment_method_id.required' => 'Payment method ID is required.',
             'receiving_method.required' => 'Delivery method is required.',
             'shopping_cart_id.required' => 'Shopping cart ID is required.',
 
-            'market_id.exists' => 'The selected market does not exist.',
+            //'market_id.exists' => 'The selected market does not exist.',
             'address_id.exists' => 'The selected address does not exist.',
             'shopping_cart_id.exists' => 'The selected shopping cart does not exist.',
 

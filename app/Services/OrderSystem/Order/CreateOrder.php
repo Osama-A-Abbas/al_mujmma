@@ -2,63 +2,58 @@
 
 namespace App\Services\OrderSystem\Order;
 
-use App\Models\PaymentMethod;
 use App\Models\Address;
-use App\Models\Market;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use App\Http\Requests\Order\OrderRequest;
-use App\Services\Transaction\CreateTransaction;
-//use App\Http\Resources\Order\OrderResource;
-
+use App\Http\Requests\OrderSystem\Order\OrderRequest;
 use App\Models\OrderSystem\Order;
-use App\Models\OrderSystem\OrderItem;
-
 use App\Models\ProductsSystem\ShoppingCartSystem\ShoppingCart;
 use App\Models\User;
-use App\Services\General\OTP\OtpService;
+use App\Models\Delivery; // Import Delivery model for setting the flag
+
 use App\Services\OrderSystem\Delivery\DeliveryService;
+
 use App\Services\Wallet\UpdateWallet;
 use Exception;
 
-class CreateOrder // DONT FORGET TO SET THE arrival_date  @Osama-A-Abbas
+class CreateOrder // DONT FORGET TO SET THE arrival_date @Osama-A-Abbas
 {
-    protected $transactionService;
-    protected $otpService;
-    protected $deliveryService;
     protected $updateWallet;
+    protected $deliveryService;
 
-    public function __construct(CreateTransaction $transactionService,
-    OtpService $otpService, DeliveryService $deliveryService, UpdateWallet $updateWallet)
+    public function __construct(UpdateWallet $updateWallet, DeliveryService $deliveryService)
     {
-        $this->transactionService = $transactionService;
-        $this->otpService = $otpService;
-        $this->deliveryService = $deliveryService;
         $this->updateWallet = $updateWallet;
-
+        $this->deliveryService = $deliveryService;
     }
 
     public function execute(OrderRequest $request)
     {
         DB::beginTransaction();
         try {
-            //get auth user
+            // Get authenticated user
             $user = auth()->user();
 
-            //validate cart ownership
-            $shoppingCart = $this->validateCartOwnership($request->shopping_cart_id, $user->id);
+            // Validate cart ownership
+            $this->validateCartOwnership($request->shopping_cart_id, $user->id);
 
-            //validate address ownership
-            $address = $this->validateAddressOwnership($request->address_id, $user->id);
+            // Validate address ownership
+            $this->validateAddressOwnership($request->address_id, $user->id);
 
-            //check and update wallet balance
+            // Check and update wallet balance
+            $shoppingCart = ShoppingCart::findOrFail($request->shopping_cart_id);  // Fetch cart to get total amount
             $this->updateWallet->deductBalance($user, $shoppingCart->cart_total);
 
-            //create the order
-            $order = $this->createOrder($request, $user, $shoppingCart, $address);
+            // Create the order
+            $order = $this->createOrder($request, $user, $shoppingCart, $request->address_id);
 
-            // The process continues in OrderObserver, setting the OrderItems + deducting the product_item quantity
-            // and setting the retrival_otp, also setting up the delivery
+            // Handle collector availability (pass order to this method)
+            $order = $this->handleCollectorAvailability($request, $shoppingCart->market, $order);
+
+            // Set the arrival date
+            $this->setArrivalDate($order);
+
+            // Process continues in OrderObserver for OTP, setting OrderItems, and delivery setup
 
             DB::commit();
             return $order;
@@ -69,30 +64,113 @@ class CreateOrder // DONT FORGET TO SET THE arrival_date  @Osama-A-Abbas
         }
     }
 
-    public function createOrder(OrderRequest $request, User $user, ShoppingCart $shoppingCart, Address $address): Order
+    /**
+     * Creates the order
+     *
+     * @param OrderRequest $request
+     * @param User $user
+     * @param ShoppingCart $shoppingCart
+     * @param Address $address
+     * @return Order
+     */
+    public function createOrder(OrderRequest $request, User $user, ShoppingCart $shoppingCart, $address_id): Order
     {
         $order = Order::create([
             'user_id' => $user->id,
             'market_id' => $shoppingCart->market_id,
             'total_amount' => $shoppingCart->cart_total,
-            'status_id' => 16, //pending
+            'status_id' => 16, // Pending
             'receiving_method' => $request->receiving_method,
-            'payment_method_id' => $request->payment_method_id, // 3 only for now (only wallet)
-            'address_id' => $address->id,
+            'payment_method_id' => $request->payment_method_id, // Only wallet for now (ID 3)
+            'address_id' => $address_id,
         ]);
+
         return $order;
     }
-    protected function validateCartOwnership(ShoppingCart $shopping_cart_id, User $user_id){
-        if ($shopping_cart_id->user_id !== $user_id) {
-            throw new Exception('Cart does not Exist or does not belong to user');
+
+    /**
+     * Handle collector availability based on receiving method and market's active collectors
+     *
+     * @param OrderRequest $request
+     * @param Market $market
+     * @param Order $order
+     * @return Order
+     * @throws Exception
+     */
+    protected function handleCollectorAvailability(OrderRequest $request, $market, Order $order): Order
+    {
+        if ($market->has_active_collectors) {
+            // Case 1: Market has active collectors, process self-pickup or delivery as usual
+            if ($request->receiving_method == 'self_pickup') {
+                // No change needed, collectors available for pickup
+                $order->is_collector_available = true;
+            } elseif ($request->receiving_method == 'delivery') {
+                // No change needed, collectors available for delivery as well
+                $order->is_collector_available = true;
+            }
+        } else {
+            // Case 2: Market has no active collectors
+            if ($request->receiving_method == 'delivery') {
+                // Delivery requires collection, so we need to set the flag in Delivery model
+                $order->is_collector_available = false;
+                // Update the delivery model with a flag to indicate the need for collection
+                $this->deliveryService->setDeliveryRequiresCollection($order);
+            } elseif ($request->receiving_method == 'self_pickup') {
+                // Self-pickup is not possible without active collectors, so we should cancel the order creation
+                throw new Exception('Self-pickup option is not available as there are no active collectors in this market. Please choose delivery.');
+            }
         }
-        return $shopping_cart_id;
+
+        // Return the modified order
+        return $order;
     }
 
-    protected function validateAddressOwnership(Address $address_id, User $user_id){
-        if ($address_id->user_id !== $user_id) {
-            throw new Exception('Address does not Exist or does not belong to user');
+    /**
+     * Validate shopping cart ownership
+     *
+     * @param int $shopping_cart_id
+     * @param int $user_id
+     * @return void
+     */
+    protected function validateCartOwnership(int $shopping_cart_id, int $user_id): void
+    {
+        $shoppingCartExists = ShoppingCart::where('user_id', $user_id)
+            ->where('id', $shopping_cart_id)
+            ->exists();
+
+        if (!$shoppingCartExists) {
+            throw new Exception('Cart does not exist or does not belong to the user');
         }
-        return $address_id;
+    }
+
+    /**
+     * Validate address ownership
+     *
+     * @param int $address_id
+     * @param int $user_id
+     * @return void
+     */
+    protected function validateAddressOwnership(int $address_id, int $user_id): void
+    {
+        $addressExists = Address::where('user_id', $user_id)
+            ->where('id', $address_id)
+            ->exists();
+
+        if (!$addressExists) {
+            throw new Exception('Address does not exist or does not belong to the user');
+        }
+    }
+
+    /**
+     * Placeholder for setting the arrival date later (this can be added outside this service)
+     *
+     * @param Order $order
+     * @return void
+     */
+    protected function setArrivalDate(Order $order): void
+    {
+        // Logic to set the arrival date goes here, like $order->arrival_date = now();
+        $order->arrival_date = now(); // Example: set arrival date as current time
+        $order->save();
     }
 }

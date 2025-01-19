@@ -22,20 +22,12 @@ class OrderObserver
     // In an observer
     public function creating(Order $order)
     {
-        //check if market has active collectors
-        if ($order->market->has_active_collectors) {
-            // true: market has active collectors, DELIVERY GUY ONLY DELIVERS
-            $order->is_collector_available = true;
-        } else {
-            // false: market has NO active collectors, DELIVERY GUY COLLECTS AND DELIVERS
-            $order->is_collector_available = false;
-        }
-        $order->save();
+
     }
 
     public function created(Order $order)
     {
-        $this->otpService->setOrderRetrievalOtp($order);
+       // $this->otpService->setOrderRetrievalOtp($order);
         // TODO: create job + send email later
 
         /////////////////////////////////////////////////////////
@@ -63,14 +55,14 @@ class OrderObserver
             }
 
             // Consider moving the deletion of shoppingCart after the order is completed
-            $shoppingCart->delete(); // Soft delete after processing
+            //$shoppingCart->delete(); // Soft delete after processing
         } else {
             Log::warning("ShoppingCart for Order ID {$order->id} not found.");
         }
 
         // CREATE TRANSACTION HERE !!!!! @Osama-A-Abbas @ny0y
 
-        
+
         //هنا ضيف الخوارزمية الي تحل مشكلة تقسيم الطلبات بين الكوليكترز التابعين لنفس المتجر
 
 

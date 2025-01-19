@@ -42,19 +42,13 @@ return new class extends Migration
             $table->enum('receiving_method', ['self_pickup', 'delivery'])->comment('self_pickup or delivery')->nullable();
 
             //Indicates whether the market had a collector when the order was placed (true or false).
-           //$table->boolean('market_has_collector')->default(true); // check if market has collector during order setup process, if (market->has_active_collectors == false).....
            $table->boolean('is_collector_available')->default(true); // check if market has collector during order setup process, if (market->has_active_collectors == false).....
-
-            //yes if self_pickup needs a collector; warn users if unavailable.
-            //$table->boolean('self_pickup_requires_collector')->default(true);  // set up during order setup process,
-
-            //yes if the delivery service needs to collect items; inform the delivery API.
-            //$table->boolean('delivery_requires_collection')->default(true);
 
             $table->integer('retrieval_otp')->nullable();
             $table->timestamp('retrieval_otp_expires_at')->nullable();
 
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
