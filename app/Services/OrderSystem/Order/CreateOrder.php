@@ -48,9 +48,10 @@ class CreateOrder // DONT FORGET TO SET THE arrival_date @Osama-A-Abbas
             $order = $this->createOrder($request, $user, $shoppingCart);
 
             // Handle collector availability (pass order to this method)
-            $order = $this->handleCollectorAvailability($request, $shoppingCart->market, $order);
+           // $order = $this->handleCollectorAvailability($request, $shoppingCart->market, $order);
 
             // Process continues in OrderObserver for OTP, setting OrderItems, and delivery setup
+            $order->save();
 
             DB::commit();
             return $order;
@@ -67,7 +68,6 @@ class CreateOrder // DONT FORGET TO SET THE arrival_date @Osama-A-Abbas
      * @param OrderRequest $request
      * @param User $user
      * @param ShoppingCart $shoppingCart
-     * @param Address $address
      * @return Order
      */
     public function createOrder(OrderRequest $request, User $user, ShoppingCart $shoppingCart): Order

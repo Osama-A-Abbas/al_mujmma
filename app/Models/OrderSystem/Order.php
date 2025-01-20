@@ -19,7 +19,7 @@ class Order extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $table = 'orders';
+    //protected $table = 'orders';
 
     protected $fillable = [
         'user_id', //from *auth*

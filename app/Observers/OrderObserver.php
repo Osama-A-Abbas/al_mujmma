@@ -25,41 +25,41 @@ class OrderObserver
 
     }
 
-    // public function created(Order $order)
-    // {
-    //    // $this->otpService->setOrderRetrievalOtp($order);
-    //     // TODO: create job + send email later
+    public function created(Order $order)
+    {
+       // $this->otpService->setOrderRetrievalOtp($order);
+        // TODO: create job + send email later
 
-    //     /////////////////////////////////////////////////////////
-    //     //      Create order items and update product inventory
-    //     /////////////////////////////////////////////////////////
-    //     $shoppingCart = $order->shoppingCart; // Assuming relationship
-    //     if ($shoppingCart) {
-    //         foreach ($shoppingCart->shoppingCartItems as $shoppingCartItem) {
-    //             OrderItem::create([
-    //                 'order_id' => $order->id,
-    //                 'product_item_id' => $shoppingCartItem->product_item_id,
-    //                 'quantity' => $shoppingCartItem->quantity,
-    //                 'total_price' => $shoppingCartItem->cart_item_price,
-    //                 'unit_price' => $shoppingCartItem->cart_item_price,
-    //             ]);
+        /////////////////////////////////////////////////////////
+        //      Create order items and update product inventory
+        /////////////////////////////////////////////////////////
+        $shoppingCart = $order->shoppingCart; // Assuming relationship
+        if ($shoppingCart) {
+            foreach ($shoppingCart->shoppingCartItems as $shoppingCartItem) {
+                OrderItem::create([
+                    'order_id' => $order->id,
+                    'product_item_id' => $shoppingCartItem->product_item_id,
+                    'quantity' => $shoppingCartItem->quantity,
+                    'total_price' => $shoppingCartItem->cart_item_price,
+                   // 'unit_price' => $shoppingCartItem->cart_item_price,
+                ]);
 
-    //             // Reduce product inventory and save
-    //             $productItem = ProductItem::find($shoppingCartItem->product_item_id);
-    //             if ($productItem) {
-    //                 $productItem->quantity -= $shoppingCartItem->quantity;
-    //                 $productItem->save();
-    //             } else {
-    //                 // Log a warning or handle missing product_item
-    //                 Log::warning("ProductItem with ID {$shoppingCartItem->product_item_id} not found.");
-    //             }
-    //         }
+                // Reduce product inventory and save
+                $productItem = ProductItem::find($shoppingCartItem->product_item_id);
+                if ($productItem) {
+                    $productItem->stock_quantity -= $shoppingCartItem->quantity;
+                    $productItem->save();
+                } else {
+                    // Log a warning or handle missing product_item
+                    Log::warning("ProductItem with ID {$shoppingCartItem->product_item_id} not found.");
+                }
+            }
 
-    //         // Consider moving the deletion of shoppingCart after the order is completed
-    //         //$shoppingCart->delete(); // Soft delete after processing
-    //     } else {
-    //         Log::warning("ShoppingCart for Order ID {$order->id} not found.");
-    //     }
+            // Consider moving the deletion of shoppingCart after the order is completed
+            $shoppingCart->delete(); // Soft delete after processing
+        } else {
+            Log::warning("ShoppingCart for Order ID {$order->id} not found.");
+        }
 
     //     // CREATE TRANSACTION HERE !!!!! @Osama-A-Abbas @ny0y
 
@@ -72,4 +72,5 @@ class OrderObserver
     //     // $deliveryService = new DeliveryService();
     //     // $deliveryService->setupDelivery($order);
     // }
+}
 }

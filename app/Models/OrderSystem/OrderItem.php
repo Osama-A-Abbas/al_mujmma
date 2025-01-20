@@ -19,7 +19,7 @@ class OrderItem extends Model
         'order_id',
         'product_item_id',
         'quantity',
-        'unit_price', 
+        'unit_price',
         'total_price',
     ];
 
@@ -47,6 +47,6 @@ class OrderItem extends Model
     // Mutator for total_price
     public function setTotalPriceAttribute()
     {
-        $this->attributes['total_price'] = $this->attributes['quantity'] * $this->attributes['unit_price'];
+        //$this->attributes['total_price'] = $this->attributes['quantity'] * $this->attributes['unit_price'];
     }
 }

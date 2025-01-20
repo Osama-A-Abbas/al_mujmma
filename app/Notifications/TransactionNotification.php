@@ -44,26 +44,26 @@ class TransactionNotification extends Notification
     {
         $subject = '';
         $message = '';
-    
+
         switch ($this->transaction->transaction_type_id) {
             case 1: // Balance Added
                 $subject = 'Balance Added Successfully';
                 $message = "Your wallet balance has been updated successfully.\n"
                     . "Transaction Amount: $" . $this->transaction->amount;
                 break;
-    
-            case 2: // Order Payment
+
+            case 2: // Order Payment  // careful here @ny0y
                 $subject = 'Order Payment Successful';
                 $message = "Your order has been placed successfully.\n"
                     . "Order ID: " . $this->transaction->order_id . "\n"
                     . "Transaction Amount: $" . $this->transaction->amount;
                 break;
-    
+
             default:
                 $subject = 'Transaction Created';
                 $message = "A transaction has been created successfully.";
         }
-    
+
         return (new MailMessage)
             ->subject($subject)
             ->line($message)

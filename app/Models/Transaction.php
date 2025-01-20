@@ -14,7 +14,6 @@ class Transaction extends Model
 
     protected $fillable = [
         'id',
-        //'order_id',
         'user_id',
         'transaction_type_id',
         'status_id',
