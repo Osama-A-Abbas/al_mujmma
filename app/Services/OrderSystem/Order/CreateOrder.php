@@ -19,12 +19,12 @@ use Exception;
 class CreateOrder // DONT FORGET TO SET THE arrival_date @Osama-A-Abbas
 {
     protected $updateWallet;
-    protected $deliveryService;
+   // protected $deliveryService;
 
     public function __construct(UpdateWallet $updateWallet, DeliveryService $deliveryService)
     {
         $this->updateWallet = $updateWallet;
-        $this->deliveryService = $deliveryService;
+      //  $this->deliveryService = $deliveryService;
 
     }
 
@@ -35,7 +35,7 @@ class CreateOrder // DONT FORGET TO SET THE arrival_date @Osama-A-Abbas
             // Get authenticated user
             $user = auth()->user();
 
-            // Validate cart ownership
+            // Validate cart ownership and bring it
             $shoppingCart = $this->validateCartOwnership($request->shopping_cart_id, $user->id);
 
             // Validate address ownership
@@ -45,10 +45,13 @@ class CreateOrder // DONT FORGET TO SET THE arrival_date @Osama-A-Abbas
             $this->updateWallet->deductBalance($user, $shoppingCart->cart_total);
 
             // Create the order
+            $order = new Order();
             $order = $this->createOrder($request, $user, $shoppingCart);
 
-            // Handle collector availability (pass order to this method)
-           // $order = $this->handleCollectorAvailability($request, $shoppingCart->market, $order);
+            $order->save();
+
+           // Handle collector availability (pass order to this method)
+           $order = $this->handleCollectorAvailability($request, $shoppingCart->market, $order);
 
             // Process continues in OrderObserver for OTP, setting OrderItems, and delivery setup
             $order->save();
@@ -86,15 +89,7 @@ class CreateOrder // DONT FORGET TO SET THE arrival_date @Osama-A-Abbas
         return $order;
     }
 
-    /**
-     * Handle collector availability based on receiving method and market's active collectors
-     *
-     * @param OrderRequest $request
-     * @param Market $market
-     * @param Order $order
-     * @return Order
-     * @throws Exception
-     */
+
     protected function handleCollectorAvailability(OrderRequest $request, $market, Order $order): Order
     {
         if ($market->has_active_collectors) {
@@ -112,7 +107,7 @@ class CreateOrder // DONT FORGET TO SET THE arrival_date @Osama-A-Abbas
                 // Delivery requires collection, so we need to set the flag in Delivery model
                 $order->is_collector_available = false;
                 // Update the delivery model with a flag to indicate the need for collection
-                $this->deliveryService->setDeliveryRequiresCollection($order);
+               // $this->deliveryService->setDeliveryRequiresCollection($order);
             } elseif ($request->receiving_method == 'self_pickup') {
                 // Self-pickup is not possible without active collectors, so we should cancel the order creation
                 throw new Exception('Self-pickup option is not available as there are no active collectors in this market. Please choose delivery.');
@@ -124,13 +119,7 @@ class CreateOrder // DONT FORGET TO SET THE arrival_date @Osama-A-Abbas
     }
 
 
-    /**
-     * Validate shopping cart ownership
-     *
-     * @param int $shopping_cart_id
-     * @param int $user_id
-     * @return ShoppingCart
-     */
+
     protected function validateCartOwnership(int $shopping_cart_id, int $user_id): ShoppingCart
     {
         $shoppingCart = ShoppingCart::where('user_id', $user_id)
@@ -144,25 +133,7 @@ class CreateOrder // DONT FORGET TO SET THE arrival_date @Osama-A-Abbas
         return $shoppingCart;
     }
 
-    /**
-     * Validate address ownership
-     *
-     * @param int $address_id
-     * @param int $user_id
-     * @return Address
-     */
-    // protected function validateAddressOwnership(int $address_id, int $user_id): Address
-    // {
-    //     $address = Address::where('user_id', $user_id)
-    //         ->where('id', $address_id)
-    //         ->firstOrFail();
 
-    //     if (!$address) {
-    //         throw new Exception('Address does not exist or does not belong to the user');
-    //     }
-
-    //     return $address;
-    // }
 
     protected function validateAddressOwnership(int $address_id, int $user_id): void
     {
@@ -174,16 +145,12 @@ class CreateOrder // DONT FORGET TO SET THE arrival_date @Osama-A-Abbas
             throw new Exception('Address does not exist or does not belong to the user');
         }
     }
-    /**
-     * Placeholder for setting the arrival date later (this can be added outside this service)
-     *
-     * @param Order $order
-     * @return void
-     */
-    protected function setArrivalDate(Order $order): void
-    {
-        // Logic to set the arrival date goes here, like $order->arrival_date = now();
-        $order->arrival_date = now(); // Example: set arrival date as current time
-        $order->save();
-    }
+
+
+    // protected function setArrivalDate(Order $order): void
+    // {
+    //     // Logic to set the arrival date goes here, like $order->arrival_date = now();
+    //     $order->arrival_date = now(); // Example: set arrival date as current time
+    //     $order->save();
+    // }
 }

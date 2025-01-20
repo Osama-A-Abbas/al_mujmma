@@ -27,7 +27,7 @@
                 $table->boolean('is_collected')->nullable()->default(false);
 
                 $table->timestamps();
-                $table->softDeletes();
+               // $table->softDeletes();
 
             });
         }

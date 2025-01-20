@@ -17,7 +17,7 @@ use Carbon\Carbon;
 
 class Order extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory; //, SoftDeletes;
 
     //protected $table = 'orders';
 

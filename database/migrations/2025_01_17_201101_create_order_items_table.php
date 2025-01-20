@@ -29,7 +29,7 @@ return new class extends Migration
             $table->decimal('total_price', 10, 2)->nullable(); // unit_price + taxes = total_price
 
             $table->timestamps();
-            $table->softDeletes();
+           // $table->softDeletes();
 
         });
     }

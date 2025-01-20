@@ -48,7 +48,7 @@ return new class extends Migration
             $table->timestamp('retrieval_otp_expires_at')->nullable();
 
             $table->timestamps();
-            $table->softDeletes();
+           // $table->softDeletes();
         });
     }
 

@@ -12,7 +12,7 @@ use App\Http\Requests\Order\OrderRequest;
 use App\Services\Transaction\CreateTransaction;
 use App\Http\Resources\Order\OrderResource;
 
-class CreateOrder
+class CreateOrder3
 {
     protected $transactionService;
 

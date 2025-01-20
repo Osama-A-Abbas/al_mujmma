@@ -56,7 +56,7 @@ class OrderObserver
             }
 
             // Consider moving the deletion of shoppingCart after the order is completed
-            $shoppingCart->delete(); // Soft delete after processing
+            //$shoppingCart->delete(); // Soft delete after processing
         } else {
             Log::warning("ShoppingCart for Order ID {$order->id} not found.");
         }

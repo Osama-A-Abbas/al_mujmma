@@ -26,7 +26,7 @@ return new class extends Migration
             $table->decimal('cart_total', 10, 2)->nullable();
 
             $table->timestamps();
-            $table->softDeletes();
+          //  $table->softDeletes();
         });
     }
 
