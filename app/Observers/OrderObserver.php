@@ -116,9 +116,9 @@ class OrderObserver
      *
      * @param Order $order
      */
-    // protected function setupDelivery(Order $order): void
-    // {
-    //     $deliveryService = resolve(DeliveryService::class);
-    //     $deliveryService->setupDelivery($order);
-    // }
+    protected function setupDelivery(Order $order): void
+    {
+        $deliveryService = resolve(DeliveryService::class);
+        //$deliveryService->setupDelivery($order);
+    }
 }

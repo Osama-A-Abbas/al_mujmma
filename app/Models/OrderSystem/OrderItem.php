@@ -12,7 +12,7 @@ class OrderItem extends Model
     use HasFactory;
 
     // Define the table name if it differs from the pluralized model name
-    protected $table = 'order_items';
+    //protected $table = 'order_items';
 
     // Mass assignable attributes
     protected $fillable = [
@@ -45,8 +45,8 @@ class OrderItem extends Model
     }
 
     // Mutator for total_price
-    public function setTotalPriceAttribute()
-    {
-        //$this->attributes['total_price'] = $this->attributes['quantity'] * $this->attributes['unit_price'];
-    }
+    // public function setTotalPriceAttribute()
+    // {
+    //     //$this->attributes['total_price'] = $this->attributes['quantity'] * $this->attributes['unit_price'];
+    // }
 }

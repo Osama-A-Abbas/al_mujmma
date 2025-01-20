@@ -30,7 +30,6 @@ class CreateOrder
     public function __construct(UpdateWallet $updateWallet, DeliveryService $deliveryService)
     {
         $this->updateWallet = $updateWallet;
-        $this->deliveryService = $deliveryService;
     }
 
     /**
@@ -52,7 +51,7 @@ class CreateOrder
             $this->updateWallet->deductBalance($user, $shoppingCart->cart_total);
 
             $order = $this->createOrder($request, $user, $shoppingCart);
-           // $order = $this->handleCollectorAvailability($request, $shoppingCart->market, $order);
+            $order = $this->handleCollectorAvailability($request, $shoppingCart->market, $order);
 
             $order->save();
 
@@ -103,7 +102,6 @@ class CreateOrder
         } else {
             if ($request->receiving_method === 'delivery') {
                 $order->is_collector_available = false;
-                //$this->deliveryService->setDeliveryRequiresCollection($order);
             } elseif ($request->receiving_method === 'self_pickup') {
                 throw new Exception('Self-pickup option is unavailable due to no active collectors in this market.');
             }

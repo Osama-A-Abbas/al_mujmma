@@ -56,13 +56,12 @@ class Order extends Model
 
     //protected $with = ['user', 'market', 'status', 'address', 'transaction'];
 
+
     protected static function boot()
     {
         parent::boot();
-
-        Order::observe(classes: OrderObserver::class);
+        static::observe(OrderObserver::class);
     }
-
 
     // Relationships
     public function user()
@@ -77,28 +76,22 @@ class Order extends Model
 
     public function status()
     {
-        return $this->belongsTo(Status::class, 'status_id');
+        return $this->hasMany(Status::class, 'status_id');
     }
 
     public function address()
     {
-        return $this->belongsTo(Address::class);
+        return $this->hasOne(Address::class);
     }
 
     public function transaction()
     {
-        return $this->belongsTo(Transaction::class, 'transaction_id');
+        return $this->hasOne(Transaction::class, 'transaction_id');
     }
 
     public function paymentMethod()
     {
-        return $this->belongsTo(PaymentMethod::class);
-    }
-
-
-    public function orderItems()
-    {
-        return $this->hasMany(OrderItem::class);
+        return $this->hasOne(PaymentMethod::class);
     }
 
     public function shoppingCart()
