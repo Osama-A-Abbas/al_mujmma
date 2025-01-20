@@ -14,6 +14,9 @@ use App\Services\OrderSystem\Order\CreateOrder;
 use App\Services\OrderSystem\Order\UpdateOrder;
 use App\Services\OrderSystem\Order\DeleteOrder;
 
+use Illuminate\Http\JsonResponse;
+use Exception;
+
 class OrderController extends Controller
 {
     protected $indexOrder;
@@ -39,45 +42,39 @@ class OrderController extends Controller
     /**
      * Display a listing of orders with optional filters.
      */
-    public function index(FilterOrderRequest $request)
+    // public function index(FilterOrderRequest $request)
+    // {
+    //     try {
+    //         // Extract filters and per_page value
+    //         $perPage = $request->input('per_page', 20);
+    //         $filters = $request->validated();
+
+    //         // Fetch filtered and paginated orders
+    //         $orders = $this->indexOrder->getAllOrders($filters, $perPage);
+
+    //         // Return a successful JSON response
+    //         return response()->json($orders, 200);
+    //     } catch (\Exception $e) {
+    //         // Handle unexpected exceptions
+    //         return response()->json(['message' => $e->getMessage()], $e->getCode() ?: 500);
+    //     }
+    // }
+
+       /**
+     * Store a newly created order.
+     *
+     * @param OrderRequest $request
+     * @return JsonResponse
+     */
+    public function store(OrderRequest $request): JsonResponse
     {
         try {
-            // Extract filters and per_page value
-            $perPage = $request->input('per_page', 20);
-            $filters = $request->validated();
-
-            // Fetch filtered and paginated orders
-            $orders = $this->indexOrder->getAllOrders($filters, $perPage);
-
-            // Return a successful JSON response
-            return response()->json($orders, 200);
-        } catch (\Exception $e) {
-            // Handle unexpected exceptions
-            return response()->json(['message' => $e->getMessage()], $e->getCode() ?: 500);
+            $order = $this->createOrder->execute($request);
+            return response()->json(['order' => $order], 201);
+        } catch (Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 400);
         }
     }
-
-    /**
-     * Create a new order.
-     */
-    public function store(OrderRequest $request)
-    {
-        // {
-        //     try {
-        //         // Pass the validated request to the service method
-        //         $order = $this->createOrder->execute($request);
-
-        //         // Return the created order as a response
-        //         return response()->json(['order' => $order], 201);
-
-        //     } catch (\Exception $e) {
-        //         // Handle error
-        //         return response()->json(['error' => $e->getMessage()], 400);
-        //     }
-        // }
-        return $this->createOrder->execute($request);
-    }
-
     /**
      * Display the specified order.
      */
