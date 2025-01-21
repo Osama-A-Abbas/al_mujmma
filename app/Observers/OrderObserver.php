@@ -9,6 +9,7 @@ use App\Services\General\OTP\OtpService;
 use App\Services\OrderSystem\Delivery\DeliveryService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use App\Jobs\Order\SendorderEmail;
 
 /**
  * Observer for handling order lifecycle events.
@@ -52,6 +53,9 @@ class OrderObserver
             $this->reduceProductInventory($order);
             $this->deleteShoppingCart($order);
         });
+
+        SendOrderEmail::dispatch($order);
+
 
         // Consider moving delivery setup to a dedicated job for better performance
         //$this->setupDelivery($order);
