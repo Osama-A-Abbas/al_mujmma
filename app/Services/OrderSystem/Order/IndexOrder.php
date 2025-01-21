@@ -2,7 +2,7 @@
 
 namespace App\Services\OrderSystem\Order;
 
-use App\Models\Order;
+use App\Models\OrderSystem\Order;
 use App\Http\Resources\Order\OrderResource;
 
 class IndexOrder
