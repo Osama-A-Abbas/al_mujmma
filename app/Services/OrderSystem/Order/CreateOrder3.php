@@ -62,9 +62,10 @@ class CreateOrder3
                 'retrieval_otp' => $validated['retrieval_otp'] ?? null,
             ]);
 
+            
             // Create the transaction after the order is saved and get the order ID
             $transactionData = $this->prepareTransactionData(
-                $order->id,  // Now using the newly created order ID
+                orderId: $order->id,  // Now using the newly created order ID
                 $user->id,
                 $validated['total_amount'],
                 $paymentMethod->id ?? null

@@ -3,6 +3,7 @@
 namespace App\Services\OrderSystem\Order;
 
 use App\Models\Address;
+use App\Models\Transaction;
 use App\Models\OrderSystem\Order;
 use App\Models\ProductsSystem\ShoppingCartSystem\ShoppingCart;
 use App\Models\User;
@@ -48,9 +49,9 @@ class CreateOrder
             $shoppingCart = $this->validateCartOwnership($request->shopping_cart_id, $user->id);
             $this->validateAddressOwnership($request->address_id, $user->id);
 
-            $this->updateWallet->deductBalance($user, $shoppingCart->cart_total);
+            $transactionId = $this->updateWallet->deductBalance($user, $shoppingCart->cart_total);
 
-            $order = $this->createOrder($request, $user, $shoppingCart);
+            $order = $this->createOrder($request, $user, $shoppingCart, $transactionId);
             $order = $this->handleCollectorAvailability($request, $shoppingCart->market, $order);
 
             $order->save();
@@ -72,12 +73,13 @@ class CreateOrder
      * @param ShoppingCart $shoppingCart
      * @return Order
      */
-    private function createOrder($request, User $user, ShoppingCart $shoppingCart): Order
+    private function createOrder($request, User $user, ShoppingCart $shoppingCart, int $transactionId): Order
     {
         $order = new Order();
         $order->user_id = $user->id;
         $order->market_id = $shoppingCart->market_id;
         $order->shopping_cart_id = $shoppingCart->id;
+        $order->transaction_id = $transactionId;
         $order->total_amount = $shoppingCart->cart_total;
         $order->status_id = 16; // Pending
         $order->receiving_method = $request->receiving_method;

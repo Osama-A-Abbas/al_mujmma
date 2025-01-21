@@ -48,7 +48,7 @@ class UpdateWallet
             $this->updateWalletBalance($wallet, $amountToAdd);
 
             // Prepare transaction data
-            $transactionData = $this->prepareTransactionData($user->id, $amountToAdd, $request->payment_method_id);
+            $transactionData = $this->prepareTransactionData($user->id, $amountToAdd, $request->payment_method_id,1, 'Balance added to wallet');
 
             // Create transaction and send notification
             $transaction = $this->transactionService->createTransaction($transactionData);
@@ -89,19 +89,17 @@ class UpdateWallet
      * @param int $paymentMethodId
      * @return array
      */
-    protected function prepareTransactionData(int $userId, float $amount, int $paymentMethodId): array
+    protected function prepareTransactionData(int $userId, float $amount, int $paymentMethodId, int $transactionType, String $description): array
     {
         return [
             'user_id' => $userId,
-            'transaction_type_id' => 1, // Adding balance
+            'transaction_type_id' => $transactionType, // Adding balance
             'status_id' => 19,          // Pending
             'amount' => $amount,
-            'description' => 'Balance added to wallet',
+            'description' => $description,
             'payment_method_id' => $paymentMethodId,
         ];
     }
-
-
 
     //custome method to deduct balance from the wallet balance
     //this method is invoked as part of the order process. check the order service
@@ -109,10 +107,19 @@ class UpdateWallet
     {
         if ($user->wallet->balance < $amount) {
             throw new \Exception('Insufficient balance');
-//            abort(400, 'Insufficient balance');
+            // abort(400, 'Insufficient balance');
         }
         $user->wallet->balance -= $amount;
         $user->wallet->save();
+
+        // Prepare transaction data
+        $transactionData = $this->prepareTransactionData($user->id, $amount, 3,2, 'Balance deduct to wallet');
+
+        // Create transaction and send notification
+        $transaction = $this->transactionService->createTransaction($transactionData);
+        
+        // Return the transaction ID
+        return $transaction->id;
         //@ny0y NOTIFCATION HERE OF DUDUCTED BALANCE
         
         //possibly return a response + notification to indicate the deduction + new balance
