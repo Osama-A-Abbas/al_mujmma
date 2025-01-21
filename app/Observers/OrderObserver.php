@@ -70,8 +70,10 @@ class OrderObserver
                 OrderItem::create([
                     'order_id' => $order->id,
                     'product_item_id' => $item->product_item_id,
+                    'status_id' => 16, // Order status for processing
                     'quantity' => $item->quantity,
-                    'total_price' => $item->cart_item_price,
+                    'unit_price' => $item->cart_item_price,
+                    'total_price' => $item->cart_item_price * $item->quantity,
                 ]);
             }
         } else {
@@ -79,22 +81,44 @@ class OrderObserver
         }
     }
 
+
     /**
      * Reduces the inventory of products based on the ordered items.
      *
-     * @param Order $order
+     * For each ordered item, this method decrements the stock quantity of the
+     * associated product item by the ordered quantity. If the product item is
+     * not found, a log warning is triggered.
+     *
+     * @param Order $order The order containing the ordered items to reduce inventory for.
      */
     protected function reduceProductInventory(Order $order): void
-    {
-        foreach ($order->shoppingCart->shoppingCartItems as $item) {
-            $productItem = ProductItem::find($item->product_item_id);
-            if ($productItem) {
-                $productItem->decrement('stock_quantity', $item->quantity);
-            } else {
-                Log::warning("ProductItem with ID {$item->product_item_id} not found.");
-            }
+{
+    foreach ($order->shoppingCart->shoppingCartItems as $item) {
+        $productItem = $item->productItem; // Using relationship instead of find
+        if ($productItem) {
+            $productItem->decrement('stock_quantity', $item->quantity);
+        } else {
+            Log::warning("ProductItem with ID {$item->product_item_id} not found.");
         }
     }
+}
+
+    // /**
+    //  * Reduces the inventory of products based on the ordered items.
+    //  *
+    //  * @param Order $order
+    //  */
+    // protected function reduceProductInventory(Order $order): void
+    // {
+    //     foreach ($order->shoppingCart->shoppingCartItems as $item) {
+    //         $productItem = ProductItem::find($item->product_item_id);
+    //         if ($productItem) {
+    //             $productItem->decrement('stock_quantity', $item->quantity);
+    //         } else {
+    //             Log::warning("ProductItem with ID {$item->product_item_id} not found.");
+    //         }
+    //     }
+    // }
 
     /**
      * Deletes the shopping cart after processing the order.

@@ -59,11 +59,11 @@ class Order extends Model
     //protected $with = ['user', 'market', 'status', 'address', 'transaction'];
 
 
-    // protected static function boot()
-    // {
-    //    // parent::boot();
-    //     //static::observe(OrderObserver::class);
-    // }
+    protected static function boot()
+    {
+       parent::boot();
+       static::observe(OrderObserver::class);
+    }
 
     // Relationships
     public function user()

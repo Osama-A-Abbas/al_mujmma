@@ -74,19 +74,10 @@ class CreateOrder
      */
     private function createOrder($request, User $user, ShoppingCart $shoppingCart): Order
     {
-        // return Order::create([
-        //     'user_id' => $user->id,
-        //     'market_id' => $shoppingCart->market_id,
-        //     //'shopping_cart_id' => $shoppingCart->id,
-        //     'total_amount' => $shoppingCart->cart_total,
-        //     'status_id' => 16, // Pending
-        //     'receiving_method' => $request->receiving_method,
-        //     'payment_method_id' => $request->payment_method_id,
-        //     'address_id' => $request->address_id,    
-        // ]);
         $order = new Order();
         $order->user_id = $user->id;
         $order->market_id = $shoppingCart->market_id;
+        $order->shopping_cart_id = $shoppingCart->id;
         $order->total_amount = $shoppingCart->cart_total;
         $order->status_id = 16; // Pending
         $order->receiving_method = $request->receiving_method;
