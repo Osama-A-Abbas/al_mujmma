@@ -34,14 +34,14 @@ class Delivery extends Model
     }
 
     // Accessor for delivery_date
-    public function getDeliveryDateAttribute($value)
-    {
-        return Carbon::parse($value)->diffForHumans();
-    }
+    // public function getDeliveryDateAttribute($value)
+    // {
+    //    // return Carbon::parse($value)->diffForHumans();
+    // }
 
-    // Mutator for delivery_fee
-    public function setDeliveryFeeAttribute($value)
-    {
-        $this->attributes['delivery_fee'] = round($value, 2);
-    }
+    // // Mutator for delivery_fee
+    // public function setDeliveryFeeAttribute($value)
+    // {
+    //    // $this->attributes['delivery_fee'] = round($value, 2);
+    // }
 }

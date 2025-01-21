@@ -17,9 +17,9 @@ use Carbon\Carbon;
 
 class Order extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory; //, SoftDeletes;
 
-    protected $table = 'orders';
+    //protected $table = 'orders';
 
     protected $fillable = [
         'user_id', //from *auth*
@@ -48,21 +48,22 @@ class Order extends Model
         'retrieval_otp_expires_at', // *backend* from otp service
     ];
 
-    // protected $casts = [
-    //     //'order_date' => 'datetime',
-    //     'total_amount' => 'decimal:2',
-    //     'retrieval_otp' => 'integer',
-    // ];
+    protected $casts = [
+        'arrival_date' => 'datetime',
+        'total_amount' => 'decimal:2',
+        'retrieval_otp' => 'integer',
+        'retrieval_otp_expires_at' => 'datetime',
+    ];
+
 
     //protected $with = ['user', 'market', 'status', 'address', 'transaction'];
 
+
     protected static function boot()
     {
-        parent::boot();
-
-        Order::observe(classes: OrderObserver::class);
+       parent::boot();
+       static::observe(OrderObserver::class);
     }
-
 
     // Relationships
     public function user()
@@ -93,12 +94,6 @@ class Order extends Model
     public function paymentMethod()
     {
         return $this->belongsTo(PaymentMethod::class);
-    }
-
-
-    public function orderItems()
-    {
-        return $this->hasMany(OrderItem::class);
     }
 
     public function shoppingCart()

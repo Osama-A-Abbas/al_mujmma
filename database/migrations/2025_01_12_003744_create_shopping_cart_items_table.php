@@ -28,6 +28,8 @@ return new class extends Migration
             $table->decimal('cart_item_price', 10, 2)->nullable();
 
             $table->timestamps();
+           // $table->softDeletes();
+
         });
     }
 

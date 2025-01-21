@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Services\OrderSystem\Delivery;
-//@Osama-A-Abbas
+
 use App\Models\OrderSystem\Delivery;
 use App\Models\OrderSystem\Order;
 use App\Models\ProductsSystem\CategorySystem\ProductCategory;

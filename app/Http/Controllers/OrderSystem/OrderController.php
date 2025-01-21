@@ -14,6 +14,9 @@ use App\Services\OrderSystem\Order\CreateOrder;
 use App\Services\OrderSystem\Order\UpdateOrder;
 use App\Services\OrderSystem\Order\DeleteOrder;
 
+use Illuminate\Http\JsonResponse;
+use Exception;
+
 class OrderController extends Controller
 {
     protected $indexOrder;
@@ -57,27 +60,21 @@ class OrderController extends Controller
         }
     }
 
-    /**
-     * Create a new order.
+       /**
+     * Store a newly created order.
+     *
+     * @param OrderRequest $request
+     * @return JsonResponse
      */
-    public function store(OrderRequest $request)
+    public function store(OrderRequest $request): JsonResponse
     {
-        // {
-        //     try {
-        //         // Pass the validated request to the service method
-        //         $order = $this->createOrder->execute($request);
-
-        //         // Return the created order as a response
-        //         return response()->json(['order' => $order], 201);
-
-        //     } catch (\Exception $e) {
-        //         // Handle error
-        //         return response()->json(['error' => $e->getMessage()], 400);
-        //     }
-        // }
-        return $this->createOrder->execute($request);
+        try {
+            $order = $this->createOrder->execute($request);
+            return response()->json(['order' => $order], 201);
+        } catch (Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 400);
+        }
     }
-
     /**
      * Display the specified order.
      */

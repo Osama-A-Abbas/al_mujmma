@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Order;
+namespace App\Services\OrderSystem\Order;
 
 use App\Models\Order;
 use App\Models\PaymentMethod;
@@ -8,11 +8,11 @@ use App\Models\Address;
 use App\Models\Market;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use App\Http\Requests\Order\OrderRequest;
+use App\Http\Requests\OrderSystem\Order\OrderRequest;
 use App\Services\Transaction\CreateTransaction;
 use App\Http\Resources\Order\OrderResource;
 
-class CreateOrder
+class CreateOrder3
 {
     protected $transactionService;
 

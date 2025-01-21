@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests\OrderSystem\Order;
 
-use App\Models\ProductsSystem\ShoppingCartSystem\ShoppingCart;
 use Illuminate\Foundation\Http\FormRequest;
 
 class OrderRequest extends FormRequest
@@ -14,9 +13,8 @@ class OrderRequest extends FormRequest
      */
     public function authorize()
     {
-        // If you need to add some authorization logic, do it here.
-        // For now, we will allow all requests.
-        return auth()->check() && (auth()->user()->isCustomer());
+        // Allow only authenticated customers to make this request.
+        return auth()->check() && auth()->user()->isCustomer();
     }
 
     /**
@@ -27,20 +25,12 @@ class OrderRequest extends FormRequest
     public function rules()
     {
         return [
-            //'market_id' => 'required|exists:markets,id',
-
             'address_id' => 'required|exists:addresses,id',
-
-            // 'payment_method_id' => 'required|exists:payment_methods,id',
-            'payment_method_id' => 'required|integer|in:3', //only 3 for now (3 == wallet)
-
+            'payment_method_id' => 'required|integer|in:3', // Only wallet (3) is accepted.
             'receiving_method' => 'required|string|in:self_pickup,delivery',
-
             'shopping_cart_id' => 'required|exists:shopping_carts,id',
-
         ];
     }
-
 
     /**
      * Get custom messages for validator errors.
@@ -50,23 +40,19 @@ class OrderRequest extends FormRequest
     public function messages()
     {
         return [
-           // 'market_id.required' => 'Market ID is required.',
             'address_id.required' => 'Address ID is required.',
-            'payment_method_id.required' => 'Payment method ID is required.',
-            'receiving_method.required' => 'Delivery method is required.',
-            'shopping_cart_id.required' => 'Shopping cart ID is required.',
-
-            //'market_id.exists' => 'The selected market does not exist.',
             'address_id.exists' => 'The selected address does not exist.',
-            'shopping_cart_id.exists' => 'The selected shopping cart does not exist.',
 
-            'payment_method_id.in' => 'Sorry, the current accepted payment method is wallet (3) only',
+            'payment_method_id.required' => 'Payment method ID is required.',
             'payment_method_id.integer' => 'Payment method ID must be a valid integer.',
+            'payment_method_id.in' => 'Currently, only the wallet payment method (ID 3) is accepted.',
 
-            'receiving_method.string' => 'Delivery method is required.',
-            'receiving_method.string' => 'Delivery method is required.',
-            'receiving_method.in' => 'Accepted delivery methods are: self_pickup or delivery',
+            'receiving_method.required' => 'Receiving method is required.',
+            'receiving_method.string' => 'Receiving method must be a valid string.',
+            'receiving_method.in' => 'Accepted receiving methods are: self_pickup or delivery.',
 
+            'shopping_cart_id.required' => 'Shopping cart ID is required.',
+            'shopping_cart_id.exists' => 'The selected shopping cart does not exist.',
         ];
     }
 }

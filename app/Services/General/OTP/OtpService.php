@@ -46,12 +46,12 @@ class OtpService
         return $user;
     }
 
-    public function setOrderRetrievalOtp (Order $order): Order
+    public function setOrderRetrievalOtp (Order $order)
     {
         $order->retrieval_otp = $this->generateOtp();
         $order->retrieval_otp_expires_at = $this->generateOrderOtpExpiry();
         $order->save();  //!!!generated otp is not saved here, remeber to save it when ever you call it!!!
-        return $order;
+        //return $order;
     }
 
     /**
