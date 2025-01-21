@@ -132,28 +132,42 @@ class StatusSeeder extends Seeder
             [
                 'status_name' => 'pending',
                 'status_description' => 'The order is awaiting confirmation.',
-                'status_type_id' => 5, // order_status
+                'status_type_id' => 5, // order_status // also order item
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
                 'status_name' => 'processed',
                 'status_description' => 'The order is being prepared.',
-                'status_type_id' => 5, // order_status
+                'status_type_id' => 5, // order_status // also order item
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
                 'status_name' => 'shipped',
                 'status_description' => 'The order has been shipped.',
-                'status_type_id' => 5, // order_status
+                'status_type_id' => 5, // order_status // also order item
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
                 'status_name' => 'delivered',
                 'status_description' => 'The order has been delivered to the customer.',
-                'status_type_id' => 5, // order_status
+                'status_type_id' => 5, // order_status // also order item
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'canceled',
+                'status_description' => 'The order has been shipped.',
+                'status_type_id' => 5, // order_status // also order item
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'returned',
+                'status_description' => 'The order has been delivered to the customer.',
+                'status_type_id' => 5, // order_status // also order item
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
@@ -187,7 +201,7 @@ class StatusSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
-            [                
+            [
                 'status_name' => 'completed',
                 'status_description' => 'Transaction has been successfully completed.',
                 'status_type_id' => 7, // Transaction status
@@ -222,7 +236,7 @@ class StatusSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
-            [                
+            [
                 'status_name' => 'completed',
                 'status_description' => 'Order has been successfully completed.',
                 'status_type_id' => 8, // Order status

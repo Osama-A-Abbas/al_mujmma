@@ -45,6 +45,7 @@ class FilterMarketsRequest extends FormRequest
 
             'number_of_collectors' => 'sometimes|integer|min:0|max:500',
 
+            'per_page' => 'sometimes|integer|min:1|max:100',
 
         ];
 
