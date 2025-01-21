@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\OrderSystem;
+
+use App\Http\Controllers\Controller;
 
 use App\Models\OrderSystem\Delivery;
 use Illuminate\Http\Request;

@@ -15,13 +15,13 @@ return new class extends Migration
             $table->id();
 
             $table->unsignedBigInteger('user_id')->index()->nullable();
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('set null');
 
             $table->unsignedBigInteger('market_id')->index()->nullable();
-            $table->foreign('market_id')->references('id')->on('markets')->onDelete('cascade');
+            $table->foreign('market_id')->references('id')->on('markets')->onDelete('set null');
 
             $table->unsignedBigInteger('status_id')->index()->nullable(); //order status 16,17,18,19
-            $table->foreign('status_id')->references('id')->on('statuses')->onDelete('cascade');
+            $table->foreign('status_id')->references('id')->on('statuses')->onDelete('set null');
 
             $table->unsignedBigInteger('address_id')->index()->nullable();
             $table->foreign('address_id')->references('id')->on('addresses')->onDelete('set null');
@@ -30,11 +30,11 @@ return new class extends Migration
             $table->foreign('transaction_id')->references('id')->on('transactions')->onDelete('set null');
 
             $table->unsignedBigInteger('payment_method_id')->index()->nullable();
-            $table->foreign('payment_method_id')->references('id')->on('payment_methods')->onDelete('cascade');
+            $table->foreign('payment_method_id')->references('id')->on('payment_methods')->onDelete('set null');
 
 
             $table->unsignedBigInteger('shopping_cart_id')->index()->nullable();
-            $table->foreign('shopping_cart_id')->references('id')->on('shopping_carts')->onDelete('cascade');
+            $table->foreign('shopping_cart_id')->references('id')->on('shopping_carts')->onDelete('set null');
 
             $table->timestamp('arrival_date')->nullable();
 

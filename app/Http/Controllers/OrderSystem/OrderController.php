@@ -42,23 +42,23 @@ class OrderController extends Controller
     /**
      * Display a listing of orders with optional filters.
      */
-    // public function index(FilterOrderRequest $request)
-    // {
-    //     try {
-    //         // Extract filters and per_page value
-    //         $perPage = $request->input('per_page', 20);
-    //         $filters = $request->validated();
+    public function index(FilterOrderRequest $request)
+    {
+        try {
+            // Extract filters and per_page value
+            $perPage = $request->input('per_page', 20);
+            $filters = $request->validated();
 
-    //         // Fetch filtered and paginated orders
-    //         $orders = $this->indexOrder->getAllOrders($filters, $perPage);
+            // Fetch filtered and paginated orders
+            $orders = $this->indexOrder->getAllOrders($filters, $perPage);
 
-    //         // Return a successful JSON response
-    //         return response()->json($orders, 200);
-    //     } catch (\Exception $e) {
-    //         // Handle unexpected exceptions
-    //         return response()->json(['message' => $e->getMessage()], $e->getCode() ?: 500);
-    //     }
-    // }
+            // Return a successful JSON response
+            return response()->json($orders, 200);
+        } catch (\Exception $e) {
+            // Handle unexpected exceptions
+            return response()->json(['message' => $e->getMessage()], $e->getCode() ?: 500);
+        }
+    }
 
        /**
      * Store a newly created order.

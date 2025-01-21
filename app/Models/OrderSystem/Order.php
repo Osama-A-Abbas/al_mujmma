@@ -48,20 +48,22 @@ class Order extends Model
         'retrieval_otp_expires_at', // *backend* from otp service
     ];
 
-    // protected $casts = [
-    //     //'order_date' => 'datetime',
-    //     'total_amount' => 'decimal:2',
-    //     'retrieval_otp' => 'integer',
-    // ];
+    protected $casts = [
+        'arrival_date' => 'datetime',
+        'total_amount' => 'decimal:2',
+        'retrieval_otp' => 'integer',
+        'retrieval_otp_expires_at' => 'datetime',
+    ];
+
 
     //protected $with = ['user', 'market', 'status', 'address', 'transaction'];
 
 
-    protected static function boot()
-    {
-        parent::boot();
-        static::observe(OrderObserver::class);
-    }
+    // protected static function boot()
+    // {
+    //    // parent::boot();
+    //     //static::observe(OrderObserver::class);
+    // }
 
     // Relationships
     public function user()
@@ -76,22 +78,22 @@ class Order extends Model
 
     public function status()
     {
-        return $this->hasMany(Status::class, 'status_id');
+        return $this->belongsTo(Status::class, 'status_id');
     }
 
     public function address()
     {
-        return $this->hasOne(Address::class);
+        return $this->belongsTo(Address::class);
     }
 
     public function transaction()
     {
-        return $this->hasOne(Transaction::class, 'transaction_id');
+        return $this->belongsTo(Transaction::class, 'transaction_id');
     }
 
     public function paymentMethod()
     {
-        return $this->hasOne(PaymentMethod::class);
+        return $this->belongsTo(PaymentMethod::class);
     }
 
     public function shoppingCart()

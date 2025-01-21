@@ -35,11 +35,11 @@ class CreateOrder
     /**
      * Main method to execute the order creation process.
      *
-     * @param OrderRequest $request
+     //* @param OrderRequest $request
      * @return Order
      * @throws Exception
      */
-    public function execute(OrderRequest $request): Order
+    public function execute($request): Order
     {
         DB::beginTransaction();
         try {
@@ -67,35 +67,45 @@ class CreateOrder
     /**
      * Creates a new order instance with validated data.
      *
-     * @param OrderRequest $request
+    // * @param OrderRequest $request
      * @param User $user
      * @param ShoppingCart $shoppingCart
      * @return Order
      */
-    private function createOrder(OrderRequest $request, User $user, ShoppingCart $shoppingCart): Order
+    private function createOrder($request, User $user, ShoppingCart $shoppingCart): Order
     {
-        return Order::create([
-            'user_id' => $user->id,
-            'market_id' => $shoppingCart->market_id,
-            'shopping_cart_id' => $shoppingCart->id,
-            'total_amount' => $shoppingCart->cart_total,
-            'status_id' => 16, // Pending
-            'receiving_method' => $request->receiving_method,
-            'payment_method_id' => $request->payment_method_id,
-            'address_id' => $request->address_id,
-        ]);
+        // return Order::create([
+        //     'user_id' => $user->id,
+        //     'market_id' => $shoppingCart->market_id,
+        //     //'shopping_cart_id' => $shoppingCart->id,
+        //     'total_amount' => $shoppingCart->cart_total,
+        //     'status_id' => 16, // Pending
+        //     'receiving_method' => $request->receiving_method,
+        //     'payment_method_id' => $request->payment_method_id,
+        //     'address_id' => $request->address_id,    
+        // ]);
+        $order = new Order();
+        $order->user_id = $user->id;
+        $order->market_id = $shoppingCart->market_id;
+        $order->total_amount = $shoppingCart->cart_total;
+        $order->status_id = 16; // Pending
+        $order->receiving_method = $request->receiving_method;
+        $order->payment_method_id = $request->payment_method_id;
+        $order->address_id = $request->address_id;
+
+        return $order;
     }
 
     /**
      * Handles collector availability for the order.
      *
-     * @param OrderRequest $request
+     //* @param OrderRequest $request
      * @param mixed $market
      * @param Order $order
      * @return Order
      * @throws Exception
      */
-    private function handleCollectorAvailability(OrderRequest $request, $market, Order $order): Order
+    private function handleCollectorAvailability($request, $market, Order $order): Order
     {
         if ($market->has_active_collectors) {
             $order->is_collector_available = true;

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\OrderSystem\Order;
+namespace App\Http\Requests\OrderSystem\Order;
 
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -11,7 +11,7 @@ class FilterOrderRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,17 @@ class FilterOrderRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            //'market_id' => 'required|exists:markets,id',
+
+            'address_id' => 'required|exists:addresses,id',
+
+            // 'payment_method_id' => 'required|exists:payment_methods,id',
+            'payment_method_id' => 'required|integer|in:3', //only 3 for now (3 == wallet)
+
+            'receiving_method' => 'required|string|in:self_pickup,delivery',
+
+            'shopping_cart_id' => 'required|exists:shopping_carts,id',
+
         ];
     }
 }

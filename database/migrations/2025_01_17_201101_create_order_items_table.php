@@ -18,11 +18,11 @@ return new class extends Migration
             $table->foreign('order_id')->references('id')->on('orders')->onDelete('cascade');
 
             $table->unsignedBigInteger('product_item_id')->index()->nullable();
-            $table->foreign('product_item_id')->references('id')->on('product_items')->onDelete('cascade');
+            $table->foreign('product_item_id')->references('id')->on('product_items')->onDelete('set null');
 
             // the order_item can have status too since a user may return or have issue with 1 order_item
             $table->unsignedBigInteger('status_id')->index()->nullable();
-            $table->foreign('status_id')->references('id')->on('statuses')->onDelete('cascade');
+            $table->foreign('status_id')->references('id')->on('statuses')->onDelete('set null');
 
             $table->integer('quantity')->default(1);
             $table->decimal('unit_price', 10, 2)->nullable();

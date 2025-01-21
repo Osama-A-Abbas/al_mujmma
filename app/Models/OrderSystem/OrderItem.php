@@ -23,6 +23,12 @@ class OrderItem extends Model
         'total_price',
     ];
 
+    protected $casts = [
+        'unit_price' => 'decimal:2',
+        'total_price' => 'decimal:2',
+        'quantity' => 'integer',
+    ];
+
     /**
      * Define the relationship between OrderItem and Order.
      */
@@ -36,12 +42,12 @@ class OrderItem extends Model
      */
     public function productItem()
     {
-        return $this->belongsTo(ProductItem::class);
+        return $this->belongsTo(ProductItem::class, 'product_item_id');
     }
 
     public function status()
     {
-        return $this->belongsTo(Status::class);
+        return $this->belongsTo(Status::class, 'status_id');
     }
 
     // Mutator for total_price
