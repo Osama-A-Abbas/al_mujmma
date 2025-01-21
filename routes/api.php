@@ -48,6 +48,8 @@ require __DIR__.'/ProductsSystem/ShoppingCartSystem/shopping_cart.php';
 
 //Order System
 require __DIR__.'/OrderSystem/delivery-service-provider.php';
+require __DIR__.'/OrderSystem/order.php';
+require __DIR__.'/OrderSystem/order-items.php';
 
 
 require __DIR__.'/user-operations/address.php';
@@ -56,4 +58,4 @@ require __DIR__.'/user-operations/transaction.php';
 
 require __DIR__.'/user-operations/wallet.php';
 
-require __DIR__.'/user-operations/order.php';
+

@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
+use App\Models\OrderSystem\Order;
 use App\Observers\UserObserver;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -126,6 +127,7 @@ class User extends Authenticatable
     {
         return $this->user_type_id === 1;
     }
+
     public function isMarket()
     {
         return $this->user_type_id === 3;
