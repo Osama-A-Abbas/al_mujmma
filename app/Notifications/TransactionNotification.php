@@ -21,6 +21,7 @@ class TransactionNotification extends Notification
     public function __construct($transaction)
     {
         $this->transaction = $transaction;
+
     }
 
     /**
@@ -42,26 +43,25 @@ class TransactionNotification extends Notification
      */
     public function toMail($notifiable)
     {
+
         $subject = '';
         $message = '';
 
         switch ($this->transaction->transaction_type_id) {
             case 1: // Balance Added
                 $subject = 'Balance Added Successfully';
-                $message = "Your wallet balance has been updated successfully.\n"
-                    . "Transaction Amount: $" . $this->transaction->amount;
+                $message = "Your wallet has been credited with $" . $this->transaction->amount . ".";
                 break;
 
-            case 2: // Order Payment  // careful here @ny0y
-                $subject = 'Order Payment Successful';
-                $message = "Your order has been placed successfully.\n"
-                    . "Order ID: " . $this->transaction->order_id . "\n"
-                    . "Transaction Amount: $" . $this->transaction->amount;
+            case 2: // Deduct Balance
+                $subject = 'Balance Deducted';
+                $message = "An amount of $" . $this->transaction->amount . " has been deducted from your wallet.\n"
+                    . "Remaining Balance: $" . ($this->transaction->user->wallet->balance ?? 'N/A');
                 break;
 
             default:
-                $subject = 'Transaction Created';
-                $message = "A transaction has been created successfully.";
+                $subject = 'Transaction Notification';
+                $message = "A transaction has been processed. Please check your transaction history.";
         }
 
         return (new MailMessage)
@@ -71,6 +71,7 @@ class TransactionNotification extends Notification
             ->line('Transaction Date: ' . $this->transaction->created_at->format('Y-m-d H:i:s'))
             ->line('Thank you for using our service!');
     }
+
 
     /**
      * Get the database representation of the notification.

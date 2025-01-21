@@ -2,7 +2,7 @@
 
 namespace App\Jobs\Transaction;
 
-use App\Mail\TransactionMail;
+use App\Mail\TransactionMail; 
 use App\Models\Transaction;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
