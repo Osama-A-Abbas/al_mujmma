@@ -3,6 +3,7 @@
 namespace App\Services\ProductsSystem\ProductSystem\ProductItem;
 
 use App\Models\ProductsSystem\ProductSystem\ProductItem;
+use App\Http\Resources\ProductsSystem\Products\ProductItemResource;
 
 class ShowProductItem
 {
@@ -14,7 +15,9 @@ class ShowProductItem
 
             return response()->json([
                 'success' => true,
-                'data' => $productItem,
+                'data' => new ProductItemResource($productItem),
+                //'data' => $productItem,
+
             ], 200);
 
         } catch (\Exception $e) {

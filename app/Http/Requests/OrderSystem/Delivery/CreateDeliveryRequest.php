@@ -28,6 +28,8 @@ class CreateDeliveryRequest  extends FormRequest
             'delivery_fee' => 'required|numeric|min:0|max:100',
 
             'delivery_service_provider_id' => 'required|exists:delivery_service_providers,id',
+            'api_auth_token' => 'required|string',
+            
             'delivery_requires_collection' => 'required|boolean',
         ];
     }

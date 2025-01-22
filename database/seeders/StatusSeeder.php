@@ -171,7 +171,27 @@ class StatusSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
-
+            [
+                'status_name' => 'completed',
+                'status_description' => 'Order has been successfully completed.',
+                'status_type_id' => 8, // Order status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'failed',
+                'status_description' => 'Order failed due to an error or cancellation.',
+                'status_type_id' => 8, // Order status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'refunded',
+                'status_description' => 'Order has been refunded to the user.',
+                'status_type_id' => 8, // Order status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
             // delivery_status
             [
                 'status_name' => 'in_transit',
@@ -230,37 +250,44 @@ class StatusSeeder extends Seeder
                 'updated_at' => now(),
             ],
             [
-                'status_name' => 'pending',
-                'status_description' => 'Order is pending and awaiting approval.',
-                'status_type_id' => 8, // Order status
+                'status_name' => 'accepted',
+                'status_description' => 'Order Accepted by Collector.',
+                'status_type_id' => 8, // Transaction status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'being_collected',
+                'status_description' => 'The Order Is Being Collected.',
+                'status_type_id' => 8, // Transaction status
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'status_name' => 'ready',
+                'status_description' => 'The Order Is ready for pickup or delivery.',
+                'status_type_id' => 8, // Transaction status
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
                 'status_name' => 'completed',
-                'status_description' => 'Order has been successfully completed.',
-                'status_type_id' => 8, // Order status
+                'status_description' => 'The order is completed and was picked up by delivery or the customer.',
+                'status_type_id' => 8, // Transaction status
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
                 'status_name' => 'failed',
-                'status_description' => 'Order failed due to an error or cancellation.',
-                'status_type_id' => 8, // Order status
+                'status_description' => 'The Order Failed.',
+                'status_type_id' => 8, // Transaction status
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
-                'status_name' => 'refunded',
-                'status_description' => 'Order has been refunded to the user.',
-                'status_type_id' => 8, // Order status
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'status_name' => 'canceled',
-                'status_description' => 'Order has been canceled by the user or admin.',
-                'status_type_id' => 8, // Order status
+                'status_name' => 'Order Ready For Pickup',
+                'status_description' => 'The Order Failed.',
+                'status_type_id' => 5, // Transaction status
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
