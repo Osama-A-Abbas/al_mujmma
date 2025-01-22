@@ -4,6 +4,7 @@ namespace App\Models\ProductsSystem\ProductSystem;
 
 use App\Models\ProductsSystem\CategorySystem\MarketCategory;
 use App\Models\ProductsSystem\CategorySystem\MarketSubcategory;
+use App\Models\ProductsSystem\CategorySystem\ProductCategory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -35,5 +36,10 @@ class Product extends Model
     public function brand()
     {
         return $this->belongsTo(Brand::class);
+    }
+
+    public function productCategory()
+    {
+        return $this->belongsTo(ProductCategory::class);
     }
 }

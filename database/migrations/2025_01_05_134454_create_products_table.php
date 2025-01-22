@@ -16,6 +16,7 @@ return new class extends Migration
             $table->id();
 
             $table->string('product_name')->unique();
+
             $table->text('product_description')->nullable();
             $table->text('care_instructions')->nullable();
             $table->text('about')->nullable();

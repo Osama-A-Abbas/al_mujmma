@@ -14,6 +14,8 @@ use App\Http\Requests\ProductsSystem\ProductSystem\ProductItem\CreateProductItem
 use App\Http\Requests\ProductsSystem\ProductSystem\ProductItem\UpdateProductItemRequest;
 use App\Http\Requests\ProductsSystem\ProductSystem\ProductItem\FilterProductItemRequest;
 
+use App\Http\Resources\ProductsSystem\Products\ProductItemResource;
+
 class ProductItemController extends Controller
 {
     protected $indexProductItem;
@@ -32,20 +34,49 @@ class ProductItemController extends Controller
         $this->updateProductItem = $updateProductItem;
     }
 
-    public function index(FilterProductItemRequest $request)
-    {
-        try {
-            $perPage = $request->input('per_page', 20);
-            $filters = collect($request->validated())->except('per_page')->toArray();
-            $response = $this->indexProductItem->execute($filters, $perPage);
 
-            return response()->json($response, 200);
-        } catch (\RuntimeException $e) {
-            return response()->json(['message' => $e->getMessage()], $e->getCode());
-        } catch (\Exception $e) {
-            return response()->json(['message' => 'An unexpected error occurred.'], 500);
-        }
+
+    public function index(FilterProductItemRequest $request)
+{
+    try {
+        $perPage = $request->input('per_page', 20);
+        $filters = collect($request->validated())->except('per_page')->toArray();
+        $response = $this->indexProductItem->execute($filters, $perPage);
+
+        return response()->json([
+            'data' => $response->items(), // Paginated items
+            'pagination' => [
+                'total' => $response->total(),
+                'per_page' => $response->perPage(),
+                'current_page' => $response->currentPage(),
+                'last_page' => $response->lastPage(),
+            ],
+        ], 200);
+    } catch (\RuntimeException $e) {
+        return response()->json(['message' => $e->getMessage()], $e->getCode() ?: 400);
+    } catch (\Exception $e) {
+        return response()->json(['message' => 'An unexpected error occurred.'], 500);
     }
+}
+
+
+
+
+
+    // public function index(FilterProductItemRequest $request)
+    // {
+    //     try {
+    //         $perPage = $request->input('per_page', 20);
+    //         $filters = collect($request->validated())->except('per_page')->toArray();
+    //         $response = $this->indexProductItem->execute($filters, $perPage);
+
+    //         return response()->json($response, 200);
+    //     } catch (\RuntimeException $e) {
+    //         return response()->json(['message' => $e->getMessage()], $e->getCode());
+    //     } catch (\Exception $e) {
+    //         return response()->json(['message' => 'An unexpected error occurred.'], 500);
+    //     }
+    // }
 
     public function store(CreateProductItemRequest $request)
     {

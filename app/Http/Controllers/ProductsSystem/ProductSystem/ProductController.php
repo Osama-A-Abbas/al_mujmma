@@ -14,6 +14,7 @@ use App\Http\Requests\ProductsSystem\ProductSystem\Product\UpdateProductRequest;
 use App\Http\Requests\ProductsSystem\ProductSystem\Product\FilterProductsRequest;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class ProductController extends Controller
 {
@@ -38,24 +39,55 @@ class ProductController extends Controller
         $this->updateProduct = $updateProduct;
 
     }
+
+
     public function index(FilterProductsRequest $request)
-    {
-        try {
-            // Get per_page separately, with a default of 20
-            $perPage = $request->input('per_page', 20);
+{
+    try {
+        // Extract per_page and filters
+        $perPage = $request->input('per_page', 20);
+        $filters = collect($request->validated())->except('per_page')->toArray();
 
-            // Exclude per_page from the filters
-            $filters = collect($request->validated())->except('per_page')->toArray();
+        // Call the service
+        $response = $this->indexProducts->execute($filters, $perPage);
 
-            $response = $this->indexProducts->execute($filters, $perPage);
-
-            return response()->json($response, 200);
-        } catch (\RuntimeException $e) {
-            return response()->json(['message' => $e->getMessage()], $e->getCode());
-        } catch (\Exception $e) {
-            return response()->json(['message' => 'An unexpected error occurred.'], 500);
-        }
+        // Return structured response
+        return response()->json([
+            'success' => true,
+            'data' => $response->items(),
+            'meta' => [
+                'total' => $response->total(),
+                'current_page' => $response->currentPage(),
+                'filters_applied' => $filters,
+            ]
+        ], 200);
+    } catch (\RuntimeException $e) {
+        return response()->json(['success' => false, 'message' => $e->getMessage()], $e->getCode());
+    } catch (\Exception $e) {
+        // Log unexpected errors for debugging
+        Log::error('Unexpected error in IndexProducts', ['error' => $e->getMessage()]);
+        return response()->json(['success' => false, 'message' => 'An unexpected error occurred.'], 500);
     }
+}
+
+    // public function index(FilterProductsRequest $request)
+    // {
+    //     try {
+    //         // Get per_page separately, with a default of 20
+    //         $perPage = $request->input('per_page', 20);
+
+    //         // Exclude per_page from the filters
+    //         $filters = collect($request->validated())->except('per_page')->toArray();
+
+    //         $response = $this->indexProducts->execute($filters, $perPage);
+
+    //         return response()->json($response, 200);
+    //     } catch (\RuntimeException $e) {
+    //         return response()->json(['message' => $e->getMessage()], $e->getCode());
+    //     } catch (\Exception $e) {
+    //         return response()->json(['message' => 'An unexpected error occurred.'], 500);
+    //     }
+    // }
 
 
     public function store(CreateProductRequest $request)

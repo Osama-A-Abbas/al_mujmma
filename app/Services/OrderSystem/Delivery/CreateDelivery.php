@@ -3,26 +3,58 @@
 namespace App\Services\OrderSystem\Delivery;
 
 use App\Models\OrderSystem\Delivery;
+use App\Http\Requests\OrderSystem\Delivery\CreateDeliveryRequest;
+use App\Models\OrderSystem\DeliveryServiceProvider;
 use App\Models\OrderSystem\Order;
-use App\Models\ProductsSystem\CategorySystem\ProductCategory;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class CreateDelivery
 {
 
-       /**
-     * Set the delivery_requires_collection flag in the Delivery model
-     *
-     * @param Order $order
-     * @return void
-     */
-    public function setDeliveryRequiresCollection(Order $order)
+    public function execute(CreateDeliveryRequest $request)
     {
-        $delivery = new Delivery();
-        $delivery->order_id = $order->id;
-        $delivery->delivery_requires_collection = true; // Set flag for collection required
-        $delivery->save();
+        try {
+            DB::beginTransaction();
+
+            // Validate the order exists
+            $order = Order::find($request->order_id);
+            if (!$order) {
+                throw new \RuntimeException('The specified order was not found.');
+            }
+
+            // Validate the delivery service provider exists and matches the provided API token
+            $deliveryServiceProvider = DeliveryServiceProvider::where('id', $request->delivery_service_provider_id)
+                ->where('api_auth_token', $request->api_auth_token)
+                ->first();
+            if (!$deliveryServiceProvider) {
+                throw new \RuntimeException('Invalid delivery service provider or authentication token.');
+            }
+
+            // Create and populate the Delivery instance
+            $delivery = new Delivery();
+            $delivery->order_id = $request->order_id;
+            $delivery->delivery_date = $request->delivery_date;
+            $delivery->delivery_fee = $request->delivery_fee;
+            $delivery->delivery_service_provider_id = $deliveryServiceProvider->id;
+            $delivery->delivery_requires_collection = !$order->is_collector_available;
+
+            // Save the delivery
+            $delivery->save();
+
+            DB::commit();
+            return $delivery;
+        } catch (\Exception $e) {
+            DB::rollBack(); // Rollback the transaction on error
+            Log::error('Error creating delivery', [
+                'order_id' => $request->order_id,
+                'delivery_service_provider_id' => $request->delivery_service_provider_id,
+                'error' => $e->getMessage()
+            ]);
+
+            // Throw a generic runtime exception with a user-friendly message
+            throw new \RuntimeException('An error occurred while processing the delivery. Please try again later.');
+        }
     }
 
 
