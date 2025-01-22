@@ -5,7 +5,7 @@ namespace App\Services\OrderSystem\Delivery;
 use App\Models\ProductsSystem\CategorySystem\ProductCategory;
 
 
-class IndexDeliveries
+class IndexDelivery
 {
     public function execute(array $filters, int $perPage = 20)
     {

@@ -4,6 +4,7 @@ namespace App\Models\OrderSystem;
 
 use App\Models\Collector;
 use App\Models\Status;
+use App\Observers\OrderForCollectorObserver;
 use Illuminate\Database\Eloquent\Model;
 
 class OrderForCollector extends Model
@@ -14,6 +15,12 @@ class OrderForCollector extends Model
         'status_id',
         'is_collected'
     ];
+
+    protected static function boot()
+    {
+       parent::boot();
+       static::observe(OrderForCollectorObserver::class);
+    }
 
     // Relations
     public function order()
@@ -30,4 +37,6 @@ class OrderForCollector extends Model
     {
         return $this->belongsTo(Status::class);
     }
+
+
 }

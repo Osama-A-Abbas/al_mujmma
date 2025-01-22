@@ -4,7 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use App\Models\Order;
+use App\Models\OrderSystem\Order;
 
 class OrderSeeder extends Seeder
 {

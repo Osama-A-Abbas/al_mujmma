@@ -3,49 +3,121 @@
 namespace App\Http\Controllers\OrderSystem;
 
 use App\Http\Controllers\Controller;
-
-use App\Models\OrderSystem\OrderForCollector;
 use Illuminate\Http\Request;
+use App\Http\Requests\OrderSystem\OrderForCollector\FilterOrderForCollectorRequest;
+use App\Http\Requests\OrderSystem\OrderForCollector\OrderForCollectorRequest;
+use App\Models\OrderSystem\OrderForCollector;
+use App\Services\OrderSystem\OrderForCollector\IndexOrderForCollector;
+use App\Services\OrderSystem\OrderForCollector\ShowOrderForCollector;
+use App\Services\OrderSystem\OrderForCollector\CreateOrderForCollector;
+use App\Services\OrderSystem\OrderForCollector\UpdateOrderForCollector;
+use App\Services\OrderSystem\OrderForCollector\DeleteOrderForCollector;
+
+use Illuminate\Http\JsonResponse;
+use Exception;
 
 class OrderForCollectorController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
+    protected $indexOrderForCollector;
+    protected $createOrderForCollector;
+    protected $showOrderForCollector;
+    protected $updateOrderForCollector;
+    protected $deleteOrderForCollector;
+
+    public function __construct(
+        IndexOrderForCollector $indexOrderForCollector,
+        CreateOrderForCollector $createOrderForCollector,
+        ShowOrderForCollector $showOrderForCollector,
+        UpdateOrderForCollector $updateOrderForCollector,
+        DeleteOrderForCollector $deleteOrderForCollector
+    ) {
+        $this->indexOrderForCollector = $indexOrderForCollector;
+        $this->createOrderForCollector = $createOrderForCollector;
+        $this->showOrderForCollector = $showOrderForCollector;
+        $this->updateOrderForCollector = $updateOrderForCollector;
+        $this->deleteOrderForCollector = $deleteOrderForCollector;
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Display a listing of orders for collectors with optional filters.
      */
-    public function store(Request $request)
+    public function index(FilterOrderForCollectorRequest $request)
     {
-        //
+        try {
+            $perPage = $request->input('per_page', 20);
+            $filters = $request->validated();
+
+            $orders = $this->indexOrderForCollector->getAllOrders($filters, $perPage);
+
+            return response()->json($orders, 200);
+        } catch (Exception $e) {
+            return response()->json(['message' => $e->getMessage()], $e->getCode() ?: 500);
+        }
     }
 
     /**
-     * Display the specified resource.
+     * Store a newly created order for collector.
+     *
+     * @param OrderForCollectorRequest $request
+     * @return JsonResponse
      */
-    public function show(OrderForCollector $orderForCollector)
+    public function store(OrderForCollectorRequest $request): JsonResponse
     {
-        //
+        try {
+            $orderForCollector = $this->createOrderForCollector->execute($request);
+            return response()->json(['Order For Collector' => $orderForCollector], 201);
+        } catch (Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 400);
+        }
     }
 
     /**
-     * Update the specified resource in storage.
+     * Display the specified order for collector.
      */
-    public function update(Request $request, OrderForCollector $orderForCollector)
+    public function show(OrderForCollector $orderForCollectorId)
     {
-        //
+        try {
+            $order = $this->showOrderForCollector->showOrder($orderForCollectorId);
+
+            if (!$order) {
+                return response()->json(['message' => 'Order for collector not found.'], 404);
+            }
+
+            return response()->json($order, 200);
+        } catch (Exception $e) {
+            return response()->json(['message' => $e->getMessage()], $e->getCode() ?: 500);
+        }
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Update the specified order for collector.
      */
-    public function destroy(OrderForCollector $orderForCollector)
+    public function update(OrderForCollectorRequest $request, OrderForCollector $orderForCollectorId)
     {
-        //
+        try {
+            $orderData = $request->validated();
+            $updatedOrder = $this->updateOrderForCollector->updateOrder($orderData, $orderForCollectorId);
+
+            return response()->json([
+                'message' => 'Order for collector updated successfully.',
+                'data' => $updatedOrder
+            ], 200);
+        } catch (Exception $e) {
+            return response()->json(['message' => $e->getMessage()], $e->getCode() ?: 500);
+        }
+    }
+
+    /**
+     * Remove the specified order for collector from storage.
+     */
+    public function destroy(OrderForCollector $orderForCollectorId)
+    {
+        try {
+            $this->deleteOrderForCollector->deleteOrder($orderForCollectorId);
+
+            return response()->json(['message' => 'Order for collector deleted successfully.'], 200);
+        } catch (Exception $e) {
+            return response()->json(['message' => $e->getMessage()], $e->getCode() ?: 500);
+        }
     }
 }
