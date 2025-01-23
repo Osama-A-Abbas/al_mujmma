@@ -2,21 +2,21 @@
 
 namespace App\Services\OrderSystem\Delivery;
 
-use App\Models\ProductsSystem\CategorySystem\ProductCategory;
+use App\Models\OrderSystem\Delivery;
 
 class ShowDelivery
 {
-    public function execute($product_category_id)
+    public function execute($deliveryId)
     {
         try {
-            $productCategory = ProductCategory::findOrFail($product_category_id);
+            $delivery = Delivery::findOrFail($deliveryId);
 
             return response()->json([
                 'success' => true,
-                'data' => $productCategory,
+                'data' => $delivery,
             ],  200);
         } catch (\Exception $e) {
-            return response()->json(['message' => 'Product Category not found.'], 404);
+            return response()->json(['message' => 'Delivery not found.'], 404);
         }
     }
 }

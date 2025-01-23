@@ -22,13 +22,8 @@ class UpdateDeliveryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'category_name' => 'sometimes|string|max:255',
-            'category_description' => 'sometimes|string|max:500',
-            'category_image' => 'sometimes|image|mimes:jpeg,png,jpg,gif|max:2048',
-           // 'size_category_id' => 'sometimes|exists:size_categories,id',
-
-            // ⏬THE ONES with null here are the parent categories⏬
-            'parent_category_id' => 'sometimes|nullable|exists:product_categories,id',
+            'delivery_date' => 'sometimes|date',
+            'status_id' => 'required|in:33,25,26,27,28', //33 = accepted, 25 = in_transit, 26 = delivered, 27 = failed, 32 = cancelled
         ];
     }
 
@@ -40,19 +35,9 @@ class UpdateDeliveryRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'category_name.string' => 'The category name must be a valid string.',
-            'category_name.max' => 'The category name may not be greater than 255 characters.',
+            'status_id.in' => 'The status ID must be one of the following: 33, 25, 26, 27, 28.',
 
-            'category_description.string' => 'The category description must be a valid string.',
-            'category_description.max' => 'The category description may not be greater than 500 characters.',
-
-            'category_image.image' => 'The uploaded file must be an image.',
-            'category_image.mimes' => 'The image must be a file of type: jpeg, png, jpg, gif.',
-            'category_image.max' => 'The image size may not exceed 2MB.',
-
-            'size_category_id.exists' => 'The selected size category ID does not exist.',
-
-            'parent_category_id.exists' => 'The selected parent category ID does not exist.',
+            'delivery_date.date' => 'The delivery date must be a valid date.',
         ];
     }
 }

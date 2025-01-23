@@ -3,7 +3,6 @@
 namespace App\Models\OrderSystem;
 
 use App\Models\Status;
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 class Delivery extends Model
@@ -14,7 +13,7 @@ class Delivery extends Model
         'delivery_date',
         'delivery_fee',
         'delivery_service_provider_id',
-        'delivery_requires_collection'
+        'delivery_requires_collection',
     ];
 
     // Relations
@@ -33,15 +32,15 @@ class Delivery extends Model
         return $this->belongsTo(DeliveryServiceProvider::class, 'delivery_service_provider_id');
     }
 
-    // Accessor for delivery_date
-    // public function getDeliveryDateAttribute($value)
-    // {
-    //    // return Carbon::parse($value)->diffForHumans();
-    // }
+    // Scope for filtering by date range
+    public function scopeFilterByDateRange($query, $from, $to)
+    {
+        return $query->whereBetween('delivery_date', [$from, $to]);
+    }
 
-    // // Mutator for delivery_fee
-    // public function setDeliveryFeeAttribute($value)
-    // {
-    //    // $this->attributes['delivery_fee'] = round($value, 2);
-    // }
+    // Scope for filtering by fee range
+    public function scopeFilterByFeeRange($query, $min, $max)
+    {
+        return $query->whereBetween('delivery_fee', [$min, $max]);
+    }
 }
