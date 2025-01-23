@@ -3,13 +3,11 @@
 namespace App\Services\OrderSystem\Order;
 
 use App\Models\Address;
-use App\Models\Transaction;
 use App\Models\OrderSystem\Order;
 use App\Models\ProductsSystem\ShoppingCartSystem\ShoppingCart;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use App\Http\Requests\OrderSystem\Order\OrderRequest;
 use App\Services\Wallet\UpdateWallet;
 use App\Services\OrderSystem\Delivery\DeliveryService;
 use Exception;
@@ -20,7 +18,6 @@ use Exception;
 class CreateOrder
 {
     protected UpdateWallet $updateWallet;
-    protected DeliveryService $deliveryService;
 
     /**
      * CreateOrder constructor.
@@ -28,7 +25,7 @@ class CreateOrder
      * @param UpdateWallet $updateWallet
      * @param DeliveryService $deliveryService
      */
-    public function __construct(UpdateWallet $updateWallet, DeliveryService $deliveryService)
+    public function __construct(UpdateWallet $updateWallet)
     {
         $this->updateWallet = $updateWallet;
     }

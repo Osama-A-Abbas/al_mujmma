@@ -48,7 +48,7 @@ class DeliveryController extends Controller
             $perPage = $request->input('per_page', 20);
             $filters = $request->validated();
 
-            $deliveries = $this->indexDelivery->getAllDeliveries($filters, $perPage);
+            $deliveries = $this->indexDelivery->execute($filters, $perPage);
 
             return response()->json($deliveries, 200);
         } catch (Exception $e) {
@@ -75,7 +75,7 @@ class DeliveryController extends Controller
     public function show(int $deliveryId)
     {
         try {
-            $delivery = $this->showDelivery->showDelivery($deliveryId);
+            $delivery = $this->showDelivery->execute($deliveryId);
 
             if (!$delivery) {
                 return response()->json(['message' => 'Delivery not found.'], 404);
@@ -93,8 +93,7 @@ class DeliveryController extends Controller
     public function update(UpdateDeliveryRequest $request, int $deliveryId)
     {
         try {
-            $deliveryData = $request->validated();
-            $updatedDelivery = $this->updateDelivery->updateDelivery($deliveryData, $deliveryId);
+            $updatedDelivery = $this->updateDelivery->execute($request, $deliveryId);
 
             return response()->json([
                 'message' => 'Delivery updated successfully.',
@@ -111,7 +110,7 @@ class DeliveryController extends Controller
     public function destroy(int $deliveryId)
     {
         try {
-            $this->deleteDelivery->deleteDelivery($deliveryId);
+            $this->deleteDelivery->execute($deliveryId);
 
             return response()->json(['message' => 'Delivery deleted successfully.'], 200);
         } catch (Exception $e) {

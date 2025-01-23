@@ -1,5 +1,5 @@
 <?php
-//use App\Http\Requests\ProductsSystem\ProductCategory\FilterProductCategoryRequest
+
 namespace App\Http\Requests\OrderSystem\Delivery;
 
 use Illuminate\Foundation\Http\FormRequest;
@@ -16,50 +16,45 @@ class FilterDeliveryRequest extends FormRequest
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
         return [
-            'category_name' => 'sometimes|string|max:255',
-            'category_description' => 'sometimes|string|max:500',
-            'category_image' => 'sometimes|image|mimes:jpeg,png,jpg,gif|max:2048',
-            // 'size_category_id' => 'sometimes|exists:size_categories,id',
+            'order_id' => 'sometimes|exists:orders,id',
+            'status_id' => 'sometimes|exists:statuses,id',
 
-            'per_page' => 'sometimes|integer|min:1|max:100', // Pagination
+            'delivery_date_from' => 'sometimes|date',
+            'delivery_date_to' => 'sometimes|date|after_or_equal:delivery_date_from',
 
-            // ⏬THE ONES with null here are the parent categories⏬
-            'parent_category_id' => 'sometimes|nullable|exists:product_categories,id',
+            'delivery_fee_min' => 'sometimes|numeric|min:0',
+            'delivery_fee_max' => 'sometimes|numeric|min:0|gte:delivery_fee_min',
+
+            'delivery_service_provider_id' => 'sometimes|exists:delivery_service_providers,id',
+            'delivery_requires_collection' => 'sometimes|boolean',
+
+            'per_page' => 'sometimes|integer|min:1|max:100',
         ];
     }
 
-
     /**
-     * Get the custom error messages for validation rules.
-     *
-     * @return array<string, string>
+     * Get custom error messages for validation rules.
      */
     public function messages(): array
     {
         return [
-            'category_name.string' => 'The category name must be a valid string.',
-            'category_name.max' => 'The category name may not be greater than 255 characters.',
+            'order_id.exists' => 'The selected order ID does not exist.',
+            'status_id.exists' => 'The selected status ID does not exist.',
 
-            'category_description.string' => 'The category description must be a valid string.',
-            'category_description.max' => 'The category description may not be greater than 500 characters.',
+            'delivery_date_from.date' => 'The delivery date (from) must be a valid date.',
+            'delivery_date_to.date' => 'The delivery date (to) must be a valid date.',
+            'delivery_date_to.after_or_equal' => 'The delivery date (to) must be after or equal to the delivery date (from).',
 
-            'category_image.image' => 'The uploaded file must be an image.',
-            'category_image.mimes' => 'The image must be a file of type: jpeg, png, jpg, gif.',
-            'category_image.max' => 'The image size may not exceed 2MB.',
+            'delivery_fee_min.numeric' => 'The minimum delivery fee must be a number.',
+            'delivery_fee_max.numeric' => 'The maximum delivery fee must be a number.',
+            'delivery_fee_max.gte' => 'The maximum delivery fee must be greater than or equal to the minimum delivery fee.',
 
-            'size_category_id.exists' => 'The selected size category ID does not exist.',
-
-            'parent_category_id.exists' => 'The selected parent category ID does not exist.',
-
-            'per_page.integer' => 'The per page value must be an integer.',
-            'per_page.min' => 'The per page value must be at least 1.',
-            'per_page.max' => 'The per page value may not exceed 100.',
+            'delivery_service_provider_id.exists' => 'The selected delivery service provider ID does not exist.',
+            'delivery_requires_collection.boolean' => 'The delivery requires collection field must be true or false.',
         ];
     }
 }

@@ -6,7 +6,6 @@ use App\Models\OrderSystem\Order;
 use App\Models\OrderSystem\OrderItem;
 use App\Models\ProductsSystem\ProductSystem\ProductItem;
 use App\Services\General\OTP\OtpService;
-use App\Services\OrderSystem\Delivery\DeliveryService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Jobs\Order\SendorderEmail;
@@ -29,16 +28,6 @@ class OrderObserver
     }
 
     /**
-     * Handle the creating event for the order.
-     *
-     * @param Order $order
-     */
-    public function creating(Order $order)
-    {
-        // Additional logic before creating the order (if needed)
-    }
-
-    /**
      * Handle the created event for the order.
      *
      * @param Order $order
@@ -55,10 +44,6 @@ class OrderObserver
         });
 
         SendOrderEmail::dispatch($order);
-
-
-        // Consider moving delivery setup to a dedicated job for better performance
-        //$this->setupDelivery($order);
     }
 
     /**
@@ -107,23 +92,6 @@ class OrderObserver
     }
 }
 
-    // /**
-    //  * Reduces the inventory of products based on the ordered items.
-    //  *
-    //  * @param Order $order
-    //  */
-    // protected function reduceProductInventory(Order $order): void
-    // {
-    //     foreach ($order->shoppingCart->shoppingCartItems as $item) {
-    //         $productItem = ProductItem::find($item->product_item_id);
-    //         if ($productItem) {
-    //             $productItem->decrement('stock_quantity', $item->quantity);
-    //         } else {
-    //             Log::warning("ProductItem with ID {$item->product_item_id} not found.");
-    //         }
-    //     }
-    // }
-
     /**
      * Deletes the shopping cart after processing the order.
      *
@@ -139,14 +107,4 @@ class OrderObserver
         }
     }
 
-    /**
-     * Setups delivery for the order using DeliveryService.
-     *
-     * @param Order $order
-     */
-    protected function setupDelivery(Order $order): void
-    {
-        $deliveryService = resolve(DeliveryService::class);
-        //$deliveryService->setupDelivery($order);
-    }
 }

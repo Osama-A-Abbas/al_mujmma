@@ -51,6 +51,7 @@ require __DIR__.'/OrderSystem/delivery-service-provider.php';
 require __DIR__.'/OrderSystem/order.php';
 require __DIR__.'/OrderSystem/order-items.php';
 require __DIR__.'/OrderSystem/order-for-collector.php';
+require __DIR__.'/OrderSystem/delivery.php';
 
 
 
