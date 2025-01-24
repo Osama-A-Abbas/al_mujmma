@@ -54,7 +54,7 @@ class ShoppingCartController extends Controller
         if ($shoppingCart) {
             return response()->json([
                 'success' => true,
-                'data' =>  $shoppingCart,
+                'data' =>  new ShoppingCartResource ($shoppingCart),
             ], 200);
         }
 

@@ -20,14 +20,34 @@ class ShowShoppingCart
         try {
             // Check if user is a regular customer
             if ($user->isCustomer()) {
-                return ShoppingCart::where('user_id', $user->id)
-                                   ->where('id', $shopping_cart_id)
-                                   ->firstOrFail();
+                $shoppingCart = ShoppingCart::with([
+                    'market',
+                    'shoppingCartItems.productItem.images',
+                    'shoppingCartItems.productItem.product',
+                    'shoppingCartItems.productItem.product.productCategory',
+                    'shoppingCartItems.productItem.product.brand',
+                    'shoppingCartItems.productItem.images'
+                ])
+                ->where('user_id', $user->id)
+                ->where('id', $shopping_cart_id)
+                ->firstOrFail();
+
+                return $shoppingCart;
             }
 
             // Check if user is an admin
             if ($user->isAdmin()) {
-                return ShoppingCart::findOrFail($shopping_cart_id);
+                $shoppingCart = ShoppingCart::with([
+                    'market',
+                    'shoppingCartItems.productItem.images',
+                    'shoppingCartItems.productItem.product',
+                    'shoppingCartItems.productItem.product.productCategory',
+                    'shoppingCartItems.productItem.product.brand',
+                    'shoppingCartItems.productItem.images'
+                ])
+                ->findOrFail($shopping_cart_id);
+
+                return $shoppingCart;
             }
 
             // Optionally handle other roles if needed
