@@ -18,9 +18,7 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('phone', 12);
-            //$table->enum('account_status', ['active', 'inactive', 'suspended'])->default('active');
             $table->integer('otp_generated')->nullable();
-            // $table->integer('otp_entered')->nullable(); //Not needed for now, Delete it later
             $table->timestamp('otp_expires_at')->nullable();
             $table->rememberToken();
             $table->timestamps();
