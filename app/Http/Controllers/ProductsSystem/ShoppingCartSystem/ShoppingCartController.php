@@ -41,7 +41,9 @@ class ShoppingCartController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $shoppingCarts,
+            'data' => ShoppingCartResource::collection($shoppingCarts),
+           // 'data' => $shoppingCarts,
+
         ], 200);
     }
 
@@ -52,7 +54,7 @@ class ShoppingCartController extends Controller
         if ($shoppingCart) {
             return response()->json([
                 'success' => true,
-                'data' =>  $shoppingCart,
+                'data' =>  new ShoppingCartResource ($shoppingCart),
             ], 200);
         }
 
