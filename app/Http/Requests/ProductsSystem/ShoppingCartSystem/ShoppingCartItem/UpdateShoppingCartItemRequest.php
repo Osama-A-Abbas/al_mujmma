@@ -27,24 +27,9 @@ class UpdateShoppingCartItemRequest extends FormRequest
             'status_id' => 'required|integer|in:10,11,12', // Ensure status is valid.
             'quantity' => 'required|integer|min:1|max:30', // Allow up to 30 items per cart.
             'increment' => 'sometimes|boolean', // Increment flag (true/false)
+            'decrement' => 'sometimes|boolean',
         ];
     }
-
-    /**
-     * Add custom validation after the basic rules.
-     */
-    // protected function withValidator($validator)
-    // {
-    //     $validator->after(function ($validator) {
-    //         // Fetch the cart item to validate against the product stock
-    //         $shoppingCartItemId = $this->route('shopping_cart_item'); // Assuming shopping_cart_item is a route parameter
-    //         $productItem = ProductItem::find(optional($this->getShoppingCartItem($shoppingCartItemId))->product_item_id);
-
-    //         if ($productItem && $this->quantity->$productItem->stock_quantity) {
-    //             $validator->errors()->add('quantity', 'The requested quantity exceeds the available stock.');
-    //         }
-    //     });
-    // }
 
     protected function withValidator($validator)
 {
@@ -57,15 +42,44 @@ class UpdateShoppingCartItemRequest extends FormRequest
             $productItem = $shoppingCartItem->productItem; // Assuming ShoppingCartItem has a 'productItem' relation
             $currentQuantity = $shoppingCartItem->quantity;
 
-            // New requested quantity (either replaces or adds to existing quantity based on your decision)
+            // New requested quantity
             $newQuantity = $this->input('quantity');
 
             if ($productItem && ($newQuantity > $productItem->stock_quantity)) {
                 $validator->errors()->add('quantity', 'The total quantity exceeds the available stock.');
             }
         }
+
+        // Ensure increment and decrement are not both true
+        $increment = $this->input('increment');
+        $decrement = $this->input('decrement');
+
+        if ($increment && $decrement) {
+            $validator->errors()->add('increment', 'Increment and decrement cannot both be true.');
+        }
     });
 }
+
+//     protected function withValidator($validator)
+// {
+//     $validator->after(function ($validator) {
+//         // Fetch the shopping cart item being updated
+//         $shoppingCartItemId = $this->route('shopping_cart_item'); // Assuming 'shopping_cart_item' is a route parameter
+//         $shoppingCartItem = \App\Models\ProductsSystem\ShoppingCartSystem\ShoppingCartItem::find($shoppingCartItemId);
+
+//         if ($shoppingCartItem) {
+//             $productItem = $shoppingCartItem->productItem; // Assuming ShoppingCartItem has a 'productItem' relation
+//             $currentQuantity = $shoppingCartItem->quantity;
+
+//             // New requested quantity (either replaces or adds to existing quantity based on your decision)
+//             $newQuantity = $this->input('quantity');
+
+//             if ($productItem && ($newQuantity > $productItem->stock_quantity)) {
+//                 $validator->errors()->add('quantity', 'The total quantity exceeds the available stock.');
+//             }
+//         }
+//     });
+// }
 
     /**
      * Custom messages for validation rules.

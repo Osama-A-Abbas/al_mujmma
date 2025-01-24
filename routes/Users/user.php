@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\General\StatusController;
 use App\Http\Controllers\Users\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,3 +18,10 @@ Route::middleware(['auth:sanctum', 'admin.or.owner'])->group(function () {
 Route::middleware(['auth:sanctum', 'owner.only'])->group(function () {
     Route::put('/users/{id}', [UserController::class, 'update']); // Update user by ID
 });
+
+
+
+//user statuses
+
+Route::get('/statuses', [StatusController::class, 'index']); // List all statuses
+Route::get('/status/{id}', [StatusController::class, 'show']); // List all statuses
