@@ -41,20 +41,20 @@ class UpdateWallet
             return response()->json(['error' => 'Invalid amount'], 400);
         }
 
-        DB::beginTransaction();
+       // DB::beginTransaction();
 
         try {
             // Update wallet balance
             $this->updateWalletBalance($wallet, $amountToAdd);
 
             // Prepare transaction data
-            $transactionData = $this->prepareTransactionData($user->id, $amountToAdd, $request->payment_method_id,1, 'Balance added to wallet');
+            $transactionData = $this->prepareTransactionData($user->id, $amountToAdd, 3,1, 'Balance added to wallet');
 
             // Create transaction and send notification
             $transaction = $this->transactionService->createTransaction($transactionData);
 
             // Commit transaction if everything is successful
-            DB::commit();
+           // DB::commit();
 
             return response()->json([
                 'wallet' => new WalletResource($wallet),
@@ -117,11 +117,11 @@ class UpdateWallet
 
         // Create transaction and send notification
         $transaction = $this->transactionService->createTransaction($transactionData);
-        
+
         // Return the transaction ID
         return $transaction->id;
         //@ny0y NOTIFCATION HERE OF DUDUCTED BALANCE
-        
+
         //possibly return a response + notification to indicate the deduction + new balance
         // make a transaction too
     }

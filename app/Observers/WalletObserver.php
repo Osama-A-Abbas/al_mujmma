@@ -4,9 +4,20 @@ namespace App\Observers;
 
 use App\Models\Wallet;
 use App\Services\Transaction\TransactionNotificationService;
+use App\Services\Transaction\CreateTransaction;
+
 
 class WalletObserver
 {
+
+    protected $transactionService;
+
+    public function __construct(CreateTransaction $transactionService)
+    {
+        $this->transactionService = $transactionService;
+    }
+
+
     /**
      * Handle the Wallet "created" event.
      */
@@ -33,6 +44,12 @@ class WalletObserver
         //         }
         //     }
         // }
+
+                // Prepare transaction data
+              //  $transactionData = $this->prepareTransactionData($wallet->user->id, $wallet->balance, 3,1, 'Balance added to wallet');
+
+                // Create transaction and send notification
+               // $transaction = $this->transactionService->createTransaction($transactionData);
     }
 
     /**
