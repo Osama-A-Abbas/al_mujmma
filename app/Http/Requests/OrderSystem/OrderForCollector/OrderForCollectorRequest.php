@@ -28,9 +28,7 @@ class OrderForCollectorRequest extends FormRequest
     {
         return [
             'order_id' => 'required|exists:orders,id',
-            // 'collector_id' => 'required|exists:collectors,id',
-            // 'status_id' => 'required|exists:statuses,id',
-            // 'is_collected' => 'required|boolean',
+            'auto_replacement' => 'required|boolean'
         ];
     }
 

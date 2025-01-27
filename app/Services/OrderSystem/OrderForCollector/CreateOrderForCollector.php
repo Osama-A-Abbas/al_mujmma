@@ -43,6 +43,7 @@ class CreateOrderForCollector
             $orderForCollector->collector_id = $collector->id;
             $orderForCollector->status_id = 33; // accepted by collector
             $orderForCollector->is_collected = false;
+            $orderForCollector->auto_replacement = $request->auto_replacement;
             $orderForCollector->save();
 
             DB::commit();

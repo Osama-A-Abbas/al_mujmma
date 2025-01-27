@@ -19,7 +19,7 @@ class CollectorIndexResource extends JsonResource
             // *$this* : represents the current Collector Model.
             // ->user : represents the relationship between the Collector Model and the User Model
             // once you are there, you can access the data in the users_table
-            'Collector_Info:' => [
+            'Collector_Info' => [
                 'collector_id' => $this->id,
                 'date_of_birth' => $this->date_of_birth,
                 'identification_number' => $this->identification_number,

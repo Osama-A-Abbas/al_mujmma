@@ -17,7 +17,7 @@ Route::middleware(['auth:sanctum', 'market.and.admin.only'])->group(function () 
     Route::get('/collectors', [CollectorController::class, 'index']); // List all collectors
 });
 
-Route::middleware(['auth:sanctum', 'admin.or.collector'])->group(function () {
+Route::middleware(['auth:sanctum', 'admin.or.collector.or.market'])->group(function () {
     // Delete market by ID
     Route::delete('/collectors/{id}', [CollectorController::class, 'destroy']); // Delete collector by ID
 
