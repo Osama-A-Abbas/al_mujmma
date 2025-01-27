@@ -5,37 +5,59 @@ namespace App\Services\OrderSystem\Order;
 use App\Models\OrderSystem\Order;
 use App\Http\Resources\Order\OrderResource;
 
-
 class IndexOrder
 {
-    public function getAllOrders(array $filters, int $perPage)
+    public function getAllOrders(array $filters, int $perPage = 20)
     {
         $user = auth()->user(); // Get the authenticated user
-        $query = Order::query()->with('orderItems');
 
-        // Role-based access control
+        // Initialize the query
+        $query = Order::query();
+
+        // Apply role-based access control
+        $this->applyRoleBasedAccess($query, $user);
+
+        // Apply filters
+        $this->applyFilters($query, $filters);
+
+        // Paginate and return orders as a resource collection
+        $orders = $query->paginate($perPage);
+
+        return OrderResource::collection($orders);
+    }
+
+    /**
+     * Apply role-based access control to the query.
+     */
+    private function applyRoleBasedAccess($query, $user)
+    {
         if ($user->isAdmin()) {
-            // Admin can see everything, no restrictions
-        } elseif ($user->isCustomer()) {
-            // Customers can only see their own orders
+            // Admin has no restrictions
+            return;
+        }
+
+        if ($user->isCustomer()) {
+            // Customers can only view their own orders
             $query->where('user_id', $user->id);
         } elseif ($user->isMarket()) {
-            // Markets can only see orders related to their market
+            // Markets can only view orders related to their market
             if ($user->market) {
                 $query->where('market_id', $user->market->id);
             } else {
-                // If the market doesn't exist, return an empty result
-                return OrderResource::collection(collect([]));
+                // Return empty results for markets without an associated market
+                throw new \RuntimeException('No associated market found for the user.', 404);
             }
-        } elseif ($user->isCollector()) {
-            $query->where('market_id', $user->collector->market_id);
-
         } else {
-            // Default case for unauthorized roles: return an empty result
-            return OrderResource::collection(collect([]));
+            // Restrict access for unauthorized roles
+            throw new \RuntimeException('Unauthorized access.', 403);
         }
+    }
 
-        // Define filter handling logic
+    /**
+     * Apply filters to the query.
+     */
+    private function applyFilters($query, array $filters)
+    {
         $filterMappings = [
             'market_id' => '=',
             'status_id' => '=',
@@ -50,7 +72,6 @@ class IndexOrder
             'receiving_method' => '='
         ];
 
-        // Apply filters
         foreach ($filters as $key => $value) {
             if ($value !== null && isset($filterMappings[$key])) {
                 $operator = $filterMappings[$key];
@@ -62,7 +83,7 @@ class IndexOrder
                 } elseif ($key === 'total_amount_max') {
                     $query->where('total_amount', $operator, $value);
                 } elseif ($key === 'date_from') {
-                    $query->where('created_at', $operator, $value); // Assuming order creation date
+                    $query->where('created_at', $operator, $value);
                 } elseif ($key === 'date_to') {
                     $query->where('created_at', $operator, $value);
                 } else {
@@ -70,11 +91,5 @@ class IndexOrder
                 }
             }
         }
-
-        // Paginate and return orders as a resource collection
-        $orders = $query->paginate($perPage);
-
-        return OrderResource::collection($orders);
     }
 }
-

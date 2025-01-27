@@ -13,7 +13,8 @@ class OrderForCollector extends Model
         'order_id',
         'collector_id',
         'status_id',
-        'is_collected'
+        'is_collected',
+        'auto_replacement'
     ];
 
     protected static function boot()
@@ -37,6 +38,4 @@ class OrderForCollector extends Model
     {
         return $this->belongsTo(Status::class);
     }
-
-
 }
