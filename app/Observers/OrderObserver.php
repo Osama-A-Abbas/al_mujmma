@@ -8,7 +8,7 @@ use App\Models\ProductsSystem\ProductSystem\ProductItem;
 use App\Services\General\OTP\OtpService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use App\Jobs\Order\SendorderEmail;
+use App\Jobs\Order\SendOrderEmail;
 
 /**
  * Observer for handling order lifecycle events.
