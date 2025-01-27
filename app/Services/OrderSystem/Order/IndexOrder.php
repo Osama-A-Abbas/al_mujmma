@@ -27,6 +27,9 @@ class IndexOrder
                 // If the market doesn't exist, return an empty result
                 return OrderResource::collection(collect([]));
             }
+        } elseif ($user->isCollector()) {
+            $query->where('market_id', $user->collector->market_id);
+
         } else {
             // Default case for unauthorized roles: return an empty result
             return OrderResource::collection(collect([]));
