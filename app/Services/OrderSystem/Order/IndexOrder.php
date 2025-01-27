@@ -12,7 +12,7 @@ class IndexOrder
         $user = auth()->user(); // Get the authenticated user
 
         // Initialize the query
-        $query = Order::query();
+        $query = Order::query()->with(['orderItems', 'address']);
 
         // Apply role-based access control
         $this->applyRoleBasedAccess($query, $user);
@@ -23,7 +23,8 @@ class IndexOrder
         // Paginate and return orders as a resource collection
         $orders = $query->paginate($perPage);
 
-        return OrderResource::collection($orders);
+        //return OrderResource::collection($orders);
+        return $orders;
     }
 
     /**
