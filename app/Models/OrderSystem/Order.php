@@ -101,6 +101,10 @@ class Order extends Model
         return $this->belongsTo(ShoppingCart::class, 'shopping_cart_id');
     }
 
+    public function orderItems()
+    {
+        return $this->hasMany(OrderItem::class);
+    }
     // Scopes
     // public function scopeByUser($query, $userId)
     // {
