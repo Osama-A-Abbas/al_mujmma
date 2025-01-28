@@ -7,6 +7,9 @@ use App\Models\Status;
 use App\Observers\OrderForCollectorObserver;
 use Illuminate\Database\Eloquent\Model;
 
+// order for collector, collector is a main user of the system that works in a specific market and collects
+// the order's items from the market and perpares them for either self-pickup or delivery
+// this model represent the order that the collector will recive and collect
 class OrderForCollector extends Model
 {
     protected $fillable = [
