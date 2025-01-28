@@ -43,7 +43,7 @@ class IndexOrder
         } elseif ($user->isMarket()) {
             // Markets can only view orders related to their market
             if ($user->market) {
-                $query->where('market_id', $user->market->id);
+                $query->where('market_id', $user->market->id)->where('status_id', 16);
             } else {
                 // Return empty results for markets without an associated market
                 throw new \RuntimeException('No associated market found for the user.', 404);
