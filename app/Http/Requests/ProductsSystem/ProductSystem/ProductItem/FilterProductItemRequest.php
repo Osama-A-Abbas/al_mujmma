@@ -26,7 +26,6 @@ class FilterProductItemRequest extends FormRequest
             'sale_price' => 'sometimes|nullable|numeric|min:0|max:1000000',
             'stock_quantity' => 'sometimes|nullable|integer|min:0|max:1000000',
             'barcode_image' => 'sometimes|nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-
             'market_id' => 'sometimes|integer|exists:markets,id',
             'product_id' => 'sometimes|integer|exists:products,id',
             'per_page' => 'sometimes|integer|min:1|max:100', // Pagination

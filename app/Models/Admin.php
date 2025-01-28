@@ -19,7 +19,7 @@ class Admin extends Model
 
     protected $fillable = [
         'user_id',
-        'pin_number'
+        //'pin_number'
     ];
 
     /**
@@ -29,7 +29,7 @@ class Admin extends Model
      */
     protected $hidden = [
         'user_id',
-        'pin_number',
+        //'pin_number',
     ];
 
     public function user(): BelongsTo

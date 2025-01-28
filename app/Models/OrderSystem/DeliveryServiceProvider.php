@@ -4,6 +4,7 @@ namespace App\Models\OrderSystem;
 
 use Illuminate\Database\Eloquent\Model;
 
+// the delivery providers
 class DeliveryServiceProvider extends Model
 {
     protected $fillable = [

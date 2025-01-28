@@ -5,6 +5,8 @@ namespace App\Models\OrderSystem;
 use App\Models\Status;
 use Illuminate\Database\Eloquent\Model;
 
+//this model represents a delivery of an order, or more specially a delivery simulation
+// 
 class Delivery extends Model
 {
     protected $fillable = [
