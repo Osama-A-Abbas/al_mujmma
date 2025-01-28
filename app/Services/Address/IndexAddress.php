@@ -20,7 +20,7 @@ class IndexAddress
             // Role-based access control
             if ($user->isAdmin()) {
                 // Admin can access all addresses
-            } elseif ($user->isCustomer()) {
+            } elseif ($user->isCustomer() || $user->isMarket() || $user->isCollector()) {
                 // Customers can only access their own addresses
                 $query->where('user_id', $user->id);
             } else {
