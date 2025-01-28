@@ -48,18 +48,15 @@ class IndexOrder
                 // Return empty results for markets without an associated market
                 throw new \RuntimeException('No associated market found for the user.', 404);
             }
-        } elseif () {
+        } elseif ($user->isCollector()) {
             // Collectors can only view orders related to their market
-            if ($user->isCollector()) {
-                if ($user->collector) {
-                    $query->where('market_id', $user->collector->market_id);
-                } else {
-                    // Return empty results for collectors without an associated market
-                    throw new \RuntimeException('No  Orders found for the associated market  for the collector.', 404);
-                }
+            if ($user->collector) {
+                $query->where('market_id', $user->collector->market_id);
+            } else {
+                // Return empty results for collectors without an associated market
+                throw new \RuntimeException('No  Orders found for the associated market  for the collector.', 404);
             }
-        }
-        else {
+        } else {
             // Restrict access for unauthorized roles
             throw new \RuntimeException('Unauthorized access.', 403);
         }
