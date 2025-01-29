@@ -61,14 +61,17 @@ class OrderForCollectorController extends Controller
      * @param OrderForCollectorRequest $request
      * @return JsonResponse
      */
-    public function store(OrderForCollectorRequest $request): JsonResponse
+    public function store(OrderForCollectorRequest $request)
     {
-        try {
-            $orderForCollector = $this->createOrderForCollector->execute($request);
-            return response()->json(['Order For Collector' => $orderForCollector], 201);
-        } catch (Exception $e) {
-            return response()->json(['error' => $e->getMessage()], 400);
-        }
+        // try {
+        //     $orderForCollector = $this->createOrderForCollector->execute($request);
+        //     return response()->json(['Order For Collector' => $orderForCollector], 201);
+        // } catch (Exception $e) {
+        //     return response()->json(['error' => $e->getMessage()], 400);
+        // }
+
+        return $this->createOrderForCollector->execute($request);
+
     }
 
     /**

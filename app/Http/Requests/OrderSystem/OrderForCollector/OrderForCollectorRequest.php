@@ -28,7 +28,7 @@ class OrderForCollectorRequest extends FormRequest
     {
         return [
             'order_id' => 'required|exists:orders,id',
-            'auto_replacement' => 'required|boolean'
+            'auto_replacement' => 'sometimes|boolean'
         ];
     }
 
