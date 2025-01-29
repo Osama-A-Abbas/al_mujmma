@@ -23,8 +23,6 @@
                 $table->unsignedBigInteger('status_id')->index()->nullable();
                 $table->foreign('status_id')->references('id')->on('statuses')->onDelete('cascade');
 
-                $table->boolean('auto_replacement')->default(true);
-
                 //
                 $table->boolean('is_collected')->default(false);
 
