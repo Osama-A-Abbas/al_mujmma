@@ -45,7 +45,7 @@ class OrderItemController extends Controller
             $filters = $request->validated();
 
             // Fetch filtered and paginated orders
-            $orders = $this->indexOrderItems->getAllOrders($filters, $perPage);
+            $orders = $this->indexOrderItems->execute($filters, $perPage);
 
             // Return a successful JSON response
             return response()->json($orders, 200);

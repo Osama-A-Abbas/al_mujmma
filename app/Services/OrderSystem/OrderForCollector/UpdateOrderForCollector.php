@@ -5,10 +5,11 @@ use App\Models\OrderSystem\OrderForCollector;
 use App\Models\OrderSystem\Order;
 use Illuminate\Support\Facades\DB;
 use App\Http\Requests\OrderSystem\OrderForCollector\OrderForCollectorRequest;
+use App\Http\Requests\OrderSystem\OrderForCollector\UpdateOrderForCollectorRequest;
 
 class UpdateOrderForCollector
 {
-    public function updateOrder(OrderForCollectorRequest $request, OrderForCollector $orderForCollector)
+    public function updateOrder(UpdateOrderForCollectorRequest $request, OrderForCollector $orderForCollector)
     {
         DB::beginTransaction();
 

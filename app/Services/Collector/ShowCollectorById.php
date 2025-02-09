@@ -28,6 +28,4 @@ class ShowCollectorById
 
         return new CollectorIndexResource($collector);
     }
-
-
 }

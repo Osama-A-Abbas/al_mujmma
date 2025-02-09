@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Requests\OrderSystem\OrderForCollector\FilterOrderForCollectorRequest;
 use App\Http\Requests\OrderSystem\OrderForCollector\OrderForCollectorRequest;
+use App\Http\Requests\OrderSystem\OrderForCollector\UpdateOrderForCollectorRequest;
 use App\Models\OrderSystem\OrderForCollector;
 use App\Services\OrderSystem\OrderForCollector\IndexOrderForCollector;
 use App\Services\OrderSystem\OrderForCollector\ShowOrderForCollector;
@@ -47,7 +48,7 @@ class OrderForCollectorController extends Controller
             $perPage = $request->input('per_page', 20);
             $filters = $request->validated();
 
-            $orders = $this->indexOrderForCollector->getAllOrders($filters, $perPage);
+            $orders = $this->indexOrderForCollector->execute($filters, $perPage);
 
             return response()->json($orders, 200);
         } catch (Exception $e) {
@@ -80,7 +81,7 @@ class OrderForCollectorController extends Controller
     public function show(OrderForCollector $orderForCollectorId)
     {
         try {
-            $order = $this->showOrderForCollector->showOrder($orderForCollectorId);
+            $order = $this->showOrderForCollector->show($orderForCollectorId);
 
             if (!$order) {
                 return response()->json(['message' => 'Order for collector not found.'], 404);
@@ -95,7 +96,7 @@ class OrderForCollectorController extends Controller
     /**
      * Update the specified order for collector.
      */
-    public function update(OrderForCollectorRequest $request, OrderForCollector $orderForCollectorId)
+    public function update(UpdateOrderForCollectorRequest $request, OrderForCollector $orderForCollectorId)
     {
         try {
             $orderData = $request->validated();
