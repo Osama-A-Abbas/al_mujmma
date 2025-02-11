@@ -8,7 +8,7 @@ use App\Http\Resources\Order\OrderResource;
 
 class IndexOrderItems
 {
-    public function getAllOrderItems(array $filters, int $perPage)
+    public function execute(array $filters, int $perPage)
     {
         $user = auth()->user(); // Get the authenticated user
         $query = OrderItem::query();

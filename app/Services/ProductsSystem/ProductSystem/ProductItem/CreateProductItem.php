@@ -18,8 +18,7 @@ class CreateProductItem
             $productItem->original_price = $request->original_price;
             $productItem->sale_price = $request->sale_price;
             $productItem->stock_quantity = $request->stock_quantity;
-            //$productItem->market_id = $request->market_id; //!!!changed here!!!
-            $productItem->market_id = $market->id;  // instead get market id from the token
+            $productItem->market_id = $market->id;  // get market id from the token
             $productItem->product_id = $request->product_id;
 
             // Save the model first to get the ID
