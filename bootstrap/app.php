@@ -25,6 +25,9 @@ return Application::configure(basePath: dirname(__DIR__))
             \Illuminate\Routing\Middleware\ThrottleRequests::class,
         ]);
 
+        //this fixes the csrf error, we simply exclude the api routes from csrf token validation
+        $middleware->validateCsrfTokens(except: ['api/*']);
+
         // Custome middleware are registered here ⬇
         $middleware->alias([
             'verified' => \App\Http\Middleware\EnsureEmailIsVerified::class,

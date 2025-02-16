@@ -19,7 +19,6 @@ class DeleteUser
      */
     public function execute(int $id)
     {
-
         // Find the user or throw a 404 if not found
         $user = User::findOrFail($id);
 
@@ -31,12 +30,5 @@ class DeleteUser
             'deleted_user_info' => $user,
             'deleted_by' => Auth::user()->only(['id', 'name', 'email', 'user_type_id', 'status_id']),
         ];
-    }
-
-    private function isAdmin($user)
-    {
-        // '===' is used for strict comparison and returns a *boolean value: true or false*
-        return $user->user_type_id === 4 && $user->status_id === 1;
-                            // admin && active
     }
 }
