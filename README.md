@@ -15,6 +15,8 @@ Enables users to compare product prices, discounts, and availability across bran
 Delivery Service: Orders are delivered directly to customers' doorsteps.
 Self-Pickup: Customers can pre-order groceries and collect them at their convenience.
 
+
+
 🔸 👨‍💼 Collector Role – Efficient Order Handling
 Introduces Collectors (Order Pickers) who work inside supermarkets to fulfill online orders.
 The system notifies the assigned collector once an order is placed, ensuring faster order processing.
