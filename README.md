@@ -98,6 +98,7 @@ I led requirement analysis & gathering, system & database design, and system spe
 🔹 Phase 2 – Backend Development & Implementation
 I focused on Backend implementation using Laravel (PHP), refining the system and database design, developing RESTful API, and server administration & deployment.
 
+
 Team Members:
 
 Ahmed Al-Malki: Led early UI/UX, contributed to documentation, implemented (addresses, payments, notifications) features on the backend, and managed the team on Phase 2.
