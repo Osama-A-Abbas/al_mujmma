@@ -79,3 +79,8 @@ API Documentation:
 ![image](https://github.com/user-attachments/assets/bc161579-c8f4-4d84-8a79-ff8016409627)
 
 Detailed Documentation is provided in Postman: https://almujmma.postman.co/workspace/Al-Mujmma-Workspace~83a50b84-67d9-44ee-8e14-ce1565f7c057/collection/36834603-2ade5a70-9a5e-45fd-a536-a0835c3d6751?action=share&creator=36834603&active-environment=36834603-41fa978b-d3b3-43e2-aad5-a1ca4fb641c8
+
+=====================================================================================
+
+Project Documentation: https://www.canva.com/design/DAGQt8qm8t8/nVlkk9JYJZ3g1tn-KslQwA/view?utm_content=DAGQt8qm8t8&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h9e1d1a50fd
+
