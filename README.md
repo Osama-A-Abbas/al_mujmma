@@ -15,6 +15,8 @@ Enables users to compare product prices, discounts, and availability across bran
 Delivery Service: Orders are delivered directly to customers' doorsteps.
 Self-Pickup: Customers can pre-order groceries and collect them at their convenience.
 
+![image](https://github.com/user-attachments/assets/acb55b35-672c-4e2f-af77-34bfc8ea3ac1)
+
 
 
 🔸 👨‍💼 Collector Role – Efficient Order Handling
