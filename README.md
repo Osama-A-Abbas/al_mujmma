@@ -1,66 +1,109 @@
+![image](https://github.com/user-attachments/assets/09180581-5d72-4370-a895-9fff983714ad)
+
+Al-Mujamma is an innovative e-commerce platform that integrates multiple supermarkets and household stores into a single, seamless system. It empowers users to browse various markets, compare prices, and make informed purchasing decisions based on location, availability, and promotions.
+
+🔹 Key Features & Offerings:
+
+🔸 🛍️ Unified Marketplace & Price Comparison
+Aggregates multiple supermarkets and household stores into one centralized platform.
+Enables users to compare product prices, discounts, and availability across branches.
+
+![ألصفحة الرئيسية-2](https://github.com/user-attachments/assets/0768e30f-a75b-42c5-bac5-30ce5438b9b3)
+
+
+🔸 🚚 Order Fulfillment Options
+Delivery Service: Orders are delivered directly to customers' doorsteps.
+Self-Pickup: Customers can pre-order groceries and collect them at their convenience.
+
+![image](https://github.com/user-attachments/assets/acb55b35-672c-4e2f-af77-34bfc8ea3ac1)
+
+
+
+🔸 👨‍💼 Collector Role – Efficient Order Handling
+Introduces Collectors (Order Pickers) who work inside supermarkets to fulfill online orders.
+The system notifies the assigned collector once an order is placed, ensuring faster order processing.
+
+🔸 🌉 Al-Mujamma as an Intermediary
+Acts as a bridge between supermarkets and collectors, streamlining communication.
+Supermarkets can either hire their own collectors or use Al-Mujamma’s workforce.
+
+![image](https://github.com/user-attachments/assets/ddad9034-e8b9-4e59-b9b1-ac6693c5ea9a)
+
+
+🔸 📦 Advanced Order & Inventory Management
+Offers a comprehensive order management system for seamless tracking and processing.
+Provides a market product management system for inventory control and customization.
+
+
+=====================================================================================
+
+Backend was developed By:
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
 
-## About Laravel
+General System Overview system:
+![Al-Mujmma-database-FINAL-Perpetrations (5)](https://github.com/user-attachments/assets/f17e5b3c-0f02-42e2-8276-b2ed88ccec36)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+=====================================================================================
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Models Overview:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+![image](https://github.com/user-attachments/assets/ec5e0709-fa0f-473f-ba84-3ee50a5f4a41)                                                    ![image](https://github.com/user-attachments/assets/14a4536a-b1cf-432c-808b-f09ce0eebe9d)  
+                                                                        ![image](https://github.com/user-attachments/assets/d5cfdabc-2aff-4bfc-aad1-250ab723e742)
 
-## Learning Laravel
+=====================================================================================
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Used Layerd-N-Architrue by Implementing Controller / Service or Action classes method
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+![image](https://github.com/user-attachments/assets/078d1888-96bf-4880-831c-c617b02ef164)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-## Laravel Sponsors
+Controllers only call the Service/Action class; the Service class contains the business logic. We further implemented Abstract classes, which only perform one action, e.g, ShowUser, CreateOrder...etc, while Service Classes contain the more general functions such as OTP Service.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+![image](https://github.com/user-attachments/assets/4d6362fc-58aa-4d7c-9aa2-b1b64ab4f32d)
 
-### Premium Partners
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+=====================================================================================
 
-## Contributing
+Database Overview:
+![Al-Mujmma-database](https://github.com/user-attachments/assets/38a8d048-edd5-4436-b352-bf0f43502216)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+=====================================================================================
+Backend Content:
+![Laravel Backend Project Size](https://github.com/user-attachments/assets/5e2306dc-b95e-4b2d-bd95-50592fc881fd)
 
-## Code of Conduct
+=====================================================================================
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+API Documentation:
 
-## Security Vulnerabilities
+![image](https://github.com/user-attachments/assets/bc161579-c8f4-4d84-8a79-ff8016409627)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Detailed Documentation is provided in Postman: https://almujmma.postman.co/workspace/Al-Mujmma-Workspace~83a50b84-67d9-44ee-8e14-ce1565f7c057/collection/36834603-2ade5a70-9a5e-45fd-a536-a0835c3d6751?action=share&creator=36834603&active-environment=36834603-41fa978b-d3b3-43e2-aad5-a1ca4fb641c8
 
-## License
+=====================================================================================
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Project Documentation: https://www.canva.com/design/DAGQt8qm8t8/nVlkk9JYJZ3g1tn-KslQwA/view?utm_content=DAGQt8qm8t8&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h9e1d1a50fd
+
+=====================================================================================
+
+Contributions & Collaboration:
+
+Osama Abbas
+
+👨‍💻 My Contributions:
+
+🔹 Phase 1 – System Design & Planning
+I led requirement analysis & gathering, system & database design, and system specification & documentation, in Addition to team & project management.
+
+🔹 Phase 2 – Backend Development & Implementation
+I focused on Backend implementation using Laravel (PHP), refining the system and database design, developing RESTful API, and server administration & deployment.
+
+
+Team Members:
+
+Ahmed Al-Malki: Led early UI/UX, contributed to documentation, implemented (addresses, payments, notifications) features on the backend, and managed the team on Phase 2.
+
+Alwai Alwani: Designed and implemented the UI in Angular, contributing significantly to documentation.
+
+Bader Alsamri: Primary frontend developer, responsible for functionality and API integration in Angular.
+
