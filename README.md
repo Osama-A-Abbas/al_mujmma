@@ -57,6 +57,9 @@ Used Layerd-N-Architrue by Implementing Controller / Service or Action classes m
 
 ![image](https://github.com/user-attachments/assets/078d1888-96bf-4880-831c-c617b02ef164)
 
-Controllers only calls Service/Action class
+
+Controllers only call the Service/Action class; the Service class contains the business logic. We further implemented Abstract classes, which only perform one action, e.g, ShowUser, CreateOrder...etc, while Service Classes contain the more general functions such as OTP Service.
+
+![image](https://github.com/user-attachments/assets/4d6362fc-58aa-4d7c-9aa2-b1b64ab4f32d)
 
 
