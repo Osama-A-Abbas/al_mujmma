@@ -43,3 +43,10 @@ Backend was developed By:
 
 General System Overview system:
 ![Al-Mujmma-database-FINAL-Perpetrations (5)](https://github.com/user-attachments/assets/f17e5b3c-0f02-42e2-8276-b2ed88ccec36)
+
+=====================================================================================
+Models Overview:
+![image](https://github.com/user-attachments/assets/ec5e0709-fa0f-473f-ba84-3ee50a5f4a41)  ![image](https://github.com/user-attachments/assets/14a4536a-b1cf-432c-808b-f09ce0eebe9d)   ![image](https://github.com/user-attachments/assets/d5cfdabc-2aff-4bfc-aad1-250ab723e742)
+
+
+
