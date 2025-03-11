@@ -27,6 +27,9 @@ The system notifies the assigned collector once an order is placed, ensuring fas
 Acts as a bridge between supermarkets and collectors, streamlining communication.
 Supermarkets can either hire their own collectors or use Al-Mujamma’s workforce.
 
+![image](https://github.com/user-attachments/assets/ddad9034-e8b9-4e59-b9b1-ac6693c5ea9a)
+
+
 🔸 📦 Advanced Order & Inventory Management
 Offers a comprehensive order management system for seamless tracking and processing.
 Provides a market product management system for inventory control and customization.
