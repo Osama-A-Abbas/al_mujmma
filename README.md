@@ -92,11 +92,15 @@ Osama Abbas
 👨‍💻 My Contributions:
 🔹 Phase 1 – System Design & Planning
 I led requirement analysis & gathering, system & database design, and system specification & documentation, in Addition to team & project management.
+
 🔹 Phase 2 – Backend Development & Implementation
 I focused on Backend implementation using Laravel (PHP), refining the system and database design, developing RESTful API, and server administration & deployment.
 
 Team Members:
+
 Ahmed Al-Malki: Led early UI/UX, contributed to documentation, implemented (addresses, payments, notifications) features on the backend, and managed the team on Phase 2.
+
 Alwai Alwani: Designed and implemented the UI in Angular, contributing significantly to documentation.
+
 Bader Alsamri: Primary frontend developer, responsible for functionality and API integration in Angular.
 
