@@ -96,10 +96,10 @@ Osama Abbas
 👨‍💻 My Contributions:
 
 🔹 Phase 1 – System Design & Planning
-I led requirement analysis & gathering, system & database design, and system specification & documentation, in Addition to team & project management.
+I led requirement analysis & gathering, system & database design, and specification & documentation, in Addition to team & project management.
 
 🔹 Phase 2 – Backend Development & Implementation
-I focused on Backend implementation using Laravel (PHP), refining the system and database design, developing RESTful API, and server administration & deployment.
+I focused on Backend implementation using Laravel (PHP), refining the system and database design, and developing RESTful API. In addition to server setup, administration, and deployment.
 
 
 Team Members:
