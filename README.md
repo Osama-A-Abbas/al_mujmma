@@ -66,7 +66,7 @@ Controllers only call the Service/Action class; the Service class contains the b
 =====================================================================================
 
 Database Overview:
-![Al-Mujmma_database](https://github.com/user-attachments/assets/6a7696c0-671b-45ae-8a51-9f0c6498b7c7)
+![Al-Mujmma-database](https://github.com/user-attachments/assets/fee13afb-6da0-4b3b-980a-0ef4fbe1bd60)
 
 =====================================================================================
 Backend Content:
