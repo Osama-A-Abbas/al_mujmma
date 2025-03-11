@@ -91,6 +91,7 @@ Contributions & Collaboration:
 Osama Abbas
 
 👨‍💻 My Contributions:
+
 🔹 Phase 1 – System Design & Planning
 I led requirement analysis & gathering, system & database design, and system specification & documentation, in Addition to team & project management.
 
