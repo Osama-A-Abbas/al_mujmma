@@ -66,11 +66,7 @@ Controllers only call the Service/Action class; the Service class contains the b
 =====================================================================================
 
 Database Overview:
-
 ![Al-Mujmma-database-FINAL-Perpetrations (11)](https://github.com/user-attachments/assets/b968a7f5-01ca-4a4c-b3bf-41e417c68c86)
-
 =====================================================================================
-
 Backend Content:
-
 ![Laravel Backend Project Size](https://github.com/user-attachments/assets/5e2306dc-b95e-4b2d-bd95-50592fc881fd)
