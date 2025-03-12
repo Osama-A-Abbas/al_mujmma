@@ -20,8 +20,8 @@ Self-Pickup: Customers can pre-order groceries and collect them at their conveni
 
 
 🔸 👨‍💼 Collector Role – Efficient Order Handling
-Introduces Collectors (Order Pickers) who work inside supermarkets to fulfill online orders.
-The system notifies the assigned collector once an order is placed, ensuring faster order processing.
+Introduces Collectors who work inside supermarkets, and their sole mission is to gather the order items and prepare them for either “delivery” or “customer pickup” 
+
 
 🔸 🌉 Al-Mujamma as an Intermediary
 Acts as a bridge between supermarkets and collectors, streamlining communication.
