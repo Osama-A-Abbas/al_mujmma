@@ -41,7 +41,7 @@ Backend was developed By:
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 
-General System Overview system:
+System Overview:
 ![Al-Mujmma-database-FINAL-Perpetrations (5)](https://github.com/user-attachments/assets/f17e5b3c-0f02-42e2-8276-b2ed88ccec36)
 
 =====================================================================================
